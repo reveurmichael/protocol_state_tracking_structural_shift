@@ -1,0 +1,245 @@
+{
+  "dataset": "protocol_state_tracking_v1",
+  "generation_seed": 20260814,
+  "supervisions": [
+    "final_answer",
+    "full_snapshot",
+    "compact_delta",
+    "shuffled_delta"
+  ],
+  "splits": {
+    "train": 1626,
+    "dev": 360,
+    "test_id": 360,
+    "test_family_ood": 1200,
+    "test_length_ood": 220
+  },
+  "checks": {
+    "strict_json_targets": true,
+    "same_input_across_conditions": true,
+    "protocol_overlap_count": 0,
+    "broken_pair_count": 0
+  },
+  "files": [
+    {
+      "path": "audit_summary.json",
+      "bytes": 1613,
+      "sha256": "669a3a52cc8e9766bbcea2d226b5578bf55ccde6db437d94c4b957371e4fd5d8"
+    },
+    {
+      "path": "chat/compact_delta/dev.jsonl",
+      "bytes": 376381,
+      "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+    },
+    {
+      "path": "chat/compact_delta/test_family_ood.jsonl",
+      "bytes": 1249320,
+      "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+    },
+    {
+      "path": "chat/compact_delta/test_id.jsonl",
+      "bytes": 364258,
+      "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+    },
+    {
+      "path": "chat/compact_delta/test_length_ood.jsonl",
+      "bytes": 264107,
+      "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+    },
+    {
+      "path": "chat/compact_delta/train.jsonl",
+      "bytes": 1678330,
+      "sha256": "d40676c8aeeadee63c49379e361de57e082afba87aa77d1df2babff11dca300d"
+    },
+    {
+      "path": "chat/final_answer/dev.jsonl",
+      "bytes": 311160,
+      "sha256": "c87db397a4971159affcc54a4e5efd61a565016a2a35b1989d86115250036f9f"
+    },
+    {
+      "path": "chat/final_answer/test_family_ood.jsonl",
+      "bytes": 1010763,
+      "sha256": "c1c94641f5c3f420037ba72997ce2dd24062ac2d3516bcb318b28a99cdbe93a0"
+    },
+    {
+      "path": "chat/final_answer/test_id.jsonl",
+      "bytes": 300586,
+      "sha256": "abc170a9de3aa6b77e38f7bc4cf535c8f22688bbceb27489efc12c99c26f7375"
+    },
+    {
+      "path": "chat/final_answer/test_length_ood.jsonl",
+      "bytes": 203240,
+      "sha256": "660b73c93ba5d92ef601037e5ba6a63e31cba244557f1df13d20eabbcc727328"
+    },
+    {
+      "path": "chat/final_answer/train.jsonl",
+      "bytes": 1392147,
+      "sha256": "f2fe1533f16202d58ee95946da2b4618c7904b808dd3a26323b89f13a82e9321"
+    },
+    {
+      "path": "chat/full_snapshot/dev.jsonl",
+      "bytes": 336086,
+      "sha256": "96d86d280bbdfde81a2a0923b297af197adc96a01b0b45e99a5f33847fb84a4e"
+    },
+    {
+      "path": "chat/full_snapshot/test_family_ood.jsonl",
+      "bytes": 1097293,
+      "sha256": "027ba593234d51bc30a2dfe6300881272d9d3cabe58c854975688d159c3fd3f1"
+    },
+    {
+      "path": "chat/full_snapshot/test_id.jsonl",
+      "bytes": 325260,
+      "sha256": "809549328bd5ec7463039a7bbd2285a3a56b543902b960d86aaa8d6982750324"
+    },
+    {
+      "path": "chat/full_snapshot/test_length_ood.jsonl",
+      "bytes": 221891,
+      "sha256": "4b88ba7b78cda7ca2a520f3bdf1b7afe3ada83ea71dddb704dcf7a0ce10c29f9"
+    },
+    {
+      "path": "chat/full_snapshot/train.jsonl",
+      "bytes": 1503360,
+      "sha256": "abe90f94e2f6eba9fb78f6e93ab01446476440c7ffd4766f304aa097a9ebf933"
+    },
+    {
+      "path": "chat/shuffled_delta/dev.jsonl",
+      "bytes": 376741,
+      "sha256": "b72348e3b1836743c4b188d8dfefaaf7a105401fbe57b6207ed961b5916169b5"
+    },
+    {
+      "path": "chat/shuffled_delta/test_family_ood.jsonl",
+      "bytes": 1250520,
+      "sha256": "cb16f774b3251b2be496bfb93d1c70333e4ca8c631404ff814fef961056f7d94"
+    },
+    {
+      "path": "chat/shuffled_delta/test_id.jsonl",
+      "bytes": 364618,
+      "sha256": "049a3eb9e04ecd34b1790b8247337400cc47660250e8cebbd08e31688b3b03ca"
+    },
+    {
+      "path": "chat/shuffled_delta/test_length_ood.jsonl",
+      "bytes": 264327,
+      "sha256": "1c58674b8896bca87e97ff53739d2b39568374e24ee1591212775c698d2bdc82"
+    },
+    {
+      "path": "chat/shuffled_delta/train.jsonl",
+      "bytes": 1679956,
+      "sha256": "bb11cc82c8b3d31326efb7a199e5188ed6b456f524149cfc40789596699c31ba"
+    },
+    {
+      "path": "generation_config.yaml",
+      "bytes": 206,
+      "sha256": "469be7a89be53f71dd90ecb6f4157feadb74e411b1f8a25ac738dfb520ac4180"
+    },
+    {
+      "path": "protocols.jsonl",
+      "bytes": 161420,
+      "sha256": "576bf919825a339ce226399aebd853d7289e12f15dcf97a304ff07a3ba6b241e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 964,
+      "sha256": "afa35a2e8a5c2ab03a40a997208d0f54c88f64a6d02860f5177b19296d688b33"
+    },
+    {
+      "path": "supervision/compact_delta/dev.jsonl",
+      "bytes": 342541,
+      "sha256": "85fff841315b859149302477056ca8b7d9a2ac54cfd7558a69d25d7e7ea5e8c6"
+    },
+    {
+      "path": "supervision/compact_delta/test_family_ood.jsonl",
+      "bytes": 1150986,
+      "sha256": "c6fe9efca89825104b08a0234b164cac7d0e7a441f0bbb985a6e12b0d23cec0a"
+    },
+    {
+      "path": "supervision/compact_delta/test_id.jsonl",
+      "bytes": 331858,
+      "sha256": "e3e35b385115a97246c20c1e19989558719484cb0551de10e1de0a922a04adca"
+    },
+    {
+      "path": "supervision/compact_delta/test_length_ood.jsonl",
+      "bytes": 246133,
+      "sha256": "2983430aed28b680b20db64ec2077f0db61442e0f8f585d89aca0d8c890b232f"
+    },
+    {
+      "path": "supervision/compact_delta/train.jsonl",
+      "bytes": 1528738,
+      "sha256": "e5abf6c3aba1002d1f4d87aeeca57378dd7a8b7589c8caedb8d8f6120744c5fb"
+    },
+    {
+      "path": "supervision/final_answer/dev.jsonl",
+      "bytes": 276960,
+      "sha256": "3036da859b767f5c1b2c388cba3c912ad330b49efb700094163c9ea877d75a2b"
+    },
+    {
+      "path": "supervision/final_answer/test_family_ood.jsonl",
+      "bytes": 911229,
+      "sha256": "ff0ed9daf485956f6df0c87e5de6d3750fb9ec5db4314f278a282d2a50b88049"
+    },
+    {
+      "path": "supervision/final_answer/test_id.jsonl",
+      "bytes": 267826,
+      "sha256": "051636943b0806f97c07e9d5ba5983b946831b95f7db1a2815c25c343d267718"
+    },
+    {
+      "path": "supervision/final_answer/test_length_ood.jsonl",
+      "bytes": 185046,
+      "sha256": "f0a81df1011c3f0ef37b4345a4dffb92c6af728912346d930b79ab1deb97a6a2"
+    },
+    {
+      "path": "supervision/final_answer/train.jsonl",
+      "bytes": 1240929,
+      "sha256": "660ca6a48b6653a57d7070532232fc1c5afbc696499cc946c72f568cbbb83966"
+    },
+    {
+      "path": "supervision/full_snapshot/dev.jsonl",
+      "bytes": 302246,
+      "sha256": "5cd7b91e1ef109e89c7d631f2caa150413bda818287783a29c0b84cddcffb8a3"
+    },
+    {
+      "path": "supervision/full_snapshot/test_family_ood.jsonl",
+      "bytes": 998959,
+      "sha256": "c38bd3984f13c6f560186ef6346f4c99b65497d323eca1961af59ac4fe736ae8"
+    },
+    {
+      "path": "supervision/full_snapshot/test_id.jsonl",
+      "bytes": 292860,
+      "sha256": "3d038ddcd8679be48b505ac4307808add7f5b64f7d80f280830d2297c6766d75"
+    },
+    {
+      "path": "supervision/full_snapshot/test_length_ood.jsonl",
+      "bytes": 203917,
+      "sha256": "7bfa2d711789de22026b3fe9a70126e8fff760d655e87262872630639a22c3df"
+    },
+    {
+      "path": "supervision/full_snapshot/train.jsonl",
+      "bytes": 1353768,
+      "sha256": "66f0bc9b80395b35dfcced857e0c3d947dd98a8d3c7165f623124eff4daf7cc4"
+    },
+    {
+      "path": "supervision/shuffled_delta/dev.jsonl",
+      "bytes": 343261,
+      "sha256": "6ce434b6e8f188214c4d7e920ac3ed20b238c98658721fe4f402a1be84e3d1a2"
+    },
+    {
+      "path": "supervision/shuffled_delta/test_family_ood.jsonl",
+      "bytes": 1153386,
+      "sha256": "b8757f3676e0f9b763f5f6ad410fde0a1cad2a4f7fd5d5da28d43712abbc10fc"
+    },
+    {
+      "path": "supervision/shuffled_delta/test_id.jsonl",
+      "bytes": 332578,
+      "sha256": "5424e1f941c8d9829f395894a3b30f571641567e1c41eaef59990af6a6361c55"
+    },
+    {
+      "path": "supervision/shuffled_delta/test_length_ood.jsonl",
+      "bytes": 246573,
+      "sha256": "d23abe034ac03abe17407dec74f508c163af960147e6aba97b93a3af70caebbf"
+    },
+    {
+      "path": "supervision/shuffled_delta/train.jsonl",
+      "bytes": 1531990,
+      "sha256": "f7ca50cffbe4687fcca54755b6b298eb7dba248824853d6c7c17340cc86d739e"
+    }
+  ]
+}

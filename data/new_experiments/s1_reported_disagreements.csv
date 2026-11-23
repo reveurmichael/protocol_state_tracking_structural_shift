@@ -1,0 +1,16 @@
+archive_checkpoint,run,split,all_inputs_per_run,records_correct_judgment_wrong,records_wrong_judgment_correct,source_status
+seed42,1,ID,360,2,0,reported_server_summary_not_full_raw_audit
+seed43,2,ID,360,2,0,reported_server_summary_not_full_raw_audit
+seed44,3,ID,360,0,0,reported_server_summary_not_full_raw_audit
+seed45,4,ID,360,1,0,reported_server_summary_not_full_raw_audit
+seed46,5,ID,360,0,0,reported_server_summary_not_full_raw_audit
+seed42,1,Family,1200,3,69,reported_server_summary_not_full_raw_audit
+seed43,2,Family,1200,5,38,reported_server_summary_not_full_raw_audit
+seed44,3,Family,1200,116,55,reported_server_summary_not_full_raw_audit
+seed45,4,Family,1200,6,98,reported_server_summary_not_full_raw_audit
+seed46,5,Family,1200,9,198,reported_server_summary_not_full_raw_audit
+seed42,1,Length,220,1,27,reported_server_summary_not_full_raw_audit
+seed43,2,Length,220,1,17,reported_server_summary_not_full_raw_audit
+seed44,3,Length,220,28,22,reported_server_summary_not_full_raw_audit
+seed45,4,Length,220,3,49,reported_server_summary_not_full_raw_audit
+seed46,5,Length,220,0,63,reported_server_summary_not_full_raw_audit

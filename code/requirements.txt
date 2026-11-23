@@ -1,0 +1,8 @@
+# CPU analysis and figure generation; model execution has separate recorded dependencies.
+numpy>=2.0
+matplotlib>=3.9
+pydantic>=2.10,<3
+networkx>=3.4
+PyYAML>=6.0
+
+# See benchmark/pyproject.toml and frozen experiment configurations for GPU reruns.

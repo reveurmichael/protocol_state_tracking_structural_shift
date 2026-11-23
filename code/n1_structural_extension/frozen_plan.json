@@ -1,0 +1,2040 @@
+{
+  "plan_hash": "afd79325c9d79fe3420ff782508d8216fd19652d3ff24321e0a07dfacef0fd73",
+  "plan": {
+    "stage": "N1_structural_extension_confirmation",
+    "version": 1,
+    "status": "DATA_AND_ANALYSIS_PLAN_FROZEN_RUNNER_PENDING",
+    "data_files": {
+      "audited_candidates.jsonl": {
+        "sha256": "252e7f9ac5f6b5bf40c0f5e9d261bdfd16b8883dc1504bfec99cb790df8ee666",
+        "bytes": 1025871
+      },
+      "inputs.jsonl": {
+        "sha256": "64cc9b60797cdde21cdd03399a0ec039c5e2fcb81fdf92f783482af8381e24df",
+        "bytes": 775247
+      },
+      "precision_scenarios.json": {
+        "sha256": "c2afb088d3ca502904209fd326a485c10c459f9f7dbe317b66cfb6249df90fc3",
+        "bytes": 2001
+      },
+      "protocol_groups.json": {
+        "sha256": "f789afeccc0c5daaa948d3e1d7cc439c11b6c70c126d1ab2ab2bb63c62fc1981",
+        "bytes": 57891
+      },
+      "protocols.jsonl": {
+        "sha256": "83b4c14dba94215ba48e0ecf3f4663e288d7b0b9d2664c34818010252ddb8e82",
+        "bytes": 79948
+      },
+      "references.jsonl": {
+        "sha256": "d4ce72c1c6ff55de8e541baed2c7944b5847f5205a0b9f1753568ea8c11ccf20",
+        "bytes": 348911
+      },
+      "source_row_map.json": {
+        "sha256": "2465a10b6cb5e4455befaf7efb27b3e967522238fdf3d4e5592a55f94c5a6f70",
+        "bytes": 291075
+      },
+      "tokenization_checks.json": {
+        "sha256": "e628833629a2c615826380d1b3d0d67506c41ac66cc752f8c5f5df5dcc183081",
+        "bytes": 264707
+      }
+    },
+    "source_binding": {
+      "n1_3_report": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/report.json",
+        "bytes": 220870,
+        "sha256": "d76ba791965cd9c0180b8ec477fd83b8556d3d0310afe6d47de75abda1128103"
+      },
+      "n1_3_manifest": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/sha256sums.txt",
+        "bytes": 729,
+        "sha256": "c0591a62bd3bce00494acd766505007d90190b13c3d8bb13f582e4c8f5bdeab6"
+      },
+      "e3_model_scorer_identity": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/plan.json",
+        "bytes": 23408,
+        "sha256": "5178faea021bd0526b735cd01f5cce6ffef219218f0dbfe5df1b7692793fd5c5"
+      },
+      "all_bound_files": [
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/report.json",
+          "bytes": 220870,
+          "sha256": "d76ba791965cd9c0180b8ec477fd83b8556d3d0310afe6d47de75abda1128103"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/sha256sums.txt",
+          "bytes": 729,
+          "sha256": "c0591a62bd3bce00494acd766505007d90190b13c3d8bb13f582e4c8f5bdeab6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/bound_id_v2_transitions_only.json",
+          "bytes": 387147,
+          "sha256": "988354e5858cbdc46f673f7d90f52b559b05509d4a03594d8442b04d1c5d9836"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/legacy_alphabet_compatibility.json",
+          "bytes": 205695,
+          "sha256": "43351991a92a7ff565627eb36e28b3ab63a7c7cdc2db43abdfd3d272ae411937"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/legacy_compact_metadata_compatibility.json",
+          "bytes": 2219401,
+          "sha256": "73d03e6fd71fe3135bf73d2db64fc1c13183260c9a5e8a07053c1c8b1b343c48"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/schema_metadata.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/source_errors.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/summary.txt",
+          "bytes": 2992,
+          "sha256": "b2f12e6dbd83130153286b0704eedf3c257cde577f3d406f449336664360f8f9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_sources_tokens_lw3wgnhv/tokenization_checks.json",
+          "bytes": 264707,
+          "sha256": "e628833629a2c615826380d1b3d0d67506c41ac66cc752f8c5f5df5dcc183081"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/report.json",
+          "bytes": 9629,
+          "sha256": "96abd9f1f4e99dc3fbd71a2d4a67ccba8e7f4709af19edb429e5bf54413cc3fa"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_N1_check_sources_and_tokens_v5.py",
+          "bytes": 68856,
+          "sha256": "d8f48a950e699aff70385c84bdb2113cc25c03507f1256269bedbd4d86060cca"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_N1_build_feasibility.py",
+          "bytes": 32576,
+          "sha256": "102be065671f908b67aacd736152bff1a16eff1af0320088b50203fa9d5a32f3"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_overlap_t8tnf1lq/report.json",
+          "bytes": 31476,
+          "sha256": "da1f599ab90b5f0b3297d2220ed0df9f35f36b123fda3559e65205bc89695afe"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_inventory_xci97xag/inventory.json",
+          "bytes": 176167,
+          "sha256": "309c14e3d2fabee1bdd0a2b72701e1a35ce392b5d62d2ad330ddb9b874a3dfdf"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_N1_audit_overlap.py",
+          "bytes": 18968,
+          "sha256": "752b72aeb0cd9836ba664208135516dba89a31c03e04efde18c19cb4c2a9b2ca"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_N1_inventory.py",
+          "bytes": 18987,
+          "sha256": "f19b8a09fd3c8fb6d4ed156b72e052366c2a00b3b35a64c096046a5fe77813f7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/protocols.jsonl",
+          "bytes": 161420,
+          "sha256": "576bf919825a339ce226399aebd853d7289e12f15dcf97a304ff07a3ba6b241e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/train.jsonl",
+          "bytes": 1678330,
+          "sha256": "d40676c8aeeadee63c49379e361de57e082afba87aa77d1df2babff11dca300d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/test_id.jsonl",
+          "bytes": 364258,
+          "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/test_family_ood.jsonl",
+          "bytes": 1249320,
+          "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/test_length_ood.jsonl",
+          "bytes": 264107,
+          "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/src/protocol_state_tracking/models.py",
+          "bytes": 8840,
+          "sha256": "b4b9045fcbcc9e35d0f71116868a3fb917bc6497fd88cb5981224da9b1e6c25e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/src/protocol_state_tracking/interpreter.py",
+          "bytes": 3051,
+          "sha256": "1e48f72d5f5f4f602d74cbb801597e95d3b9cdee475f4b8a91368968ebc2a107"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/src/protocol_state_tracking/rendering.py",
+          "bytes": 2530,
+          "sha256": "bbea28080e30c7c2447b5c99fef855bf345b7f76c98be59b46a55572a207544e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/src/protocol_state_tracking/__init__.py",
+          "bytes": 51,
+          "sha256": "81122f1d1c32ae412158e6526b6665b459ea62c7943ae95b79f37e21c37c4b51"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/README_NOT_FOR_INFERENCE.txt",
+          "bytes": 192,
+          "sha256": "fe4068fcc26e2a3c21e96c81bd1478c9a32cdce1dbc719e7f571017b09731fbf"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/candidate_inputs.jsonl",
+          "bytes": 1025871,
+          "sha256": "252e7f9ac5f6b5bf40c0f5e9d261bdfd16b8883dc1504bfec99cb790df8ee666"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/candidate_protocols.jsonl",
+          "bytes": 79948,
+          "sha256": "83b4c14dba94215ba48e0ecf3f4663e288d7b0b9d2664c34818010252ddb8e82"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/capacity_and_pairs.json",
+          "bytes": 702031,
+          "sha256": "bddc77e2028ac78dbd0f226a88e9de7f41e74a63154984208ad30fd11671f52e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/summary.txt",
+          "bytes": 1298,
+          "sha256": "c5e6a8c23ff7d7bc4b843916456c09bbc76f339491f949a417af4602c90f157d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_id_eval_20261021_v2.jsonl",
+          "bytes": 473486,
+          "sha256": "8aec0f61d2678468bd38e0b70166f45eb5ea02c2d5a93baa93a483fe83b05d5b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1_pilot_1434qhe7/manifest.json",
+          "bytes": 43441,
+          "sha256": "2185bfa761409630d011c15988c53055b21b3aa25589289930de7a202ca6b19e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1_pilot_1434qhe7/pilot.jsonl",
+          "bytes": 318552,
+          "sha256": "b6233f85de0c99d5273957212eae7904dccaf8f267cedcac87dfd519615af69e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1_pilot_1434qhe7/protocol_groups.json",
+          "bytes": 149740,
+          "sha256": "e8c235e411853aa05d916dab47d22fe89d849e1c630d2de5072e1553aa04571f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1_lookup_1434qhe7_v1/manifest.json",
+          "bytes": 45972,
+          "sha256": "004939d1bb93306bbed7dd44f0830fa00cd3fec9f46a81966401cca3bdc0461a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1_lookup_1434qhe7_v1/pilot.jsonl",
+          "bytes": 316680,
+          "sha256": "b3ca8829feed31243633a590afe93cfd9b11cb657a567bb0e6a1f2493c76a5e5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1c_history_hints_1434qhe7_v1/design.json",
+          "bytes": 5759,
+          "sha256": "e6ea773bda9053a3b535160c0fae4083f84429d468cec4624daf9fef3ee04c52"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1c_history_hints_1434qhe7_v1/initial_hint/pilot.jsonl",
+          "bytes": 372984,
+          "sha256": "a859754f78dbadd042791a86476c7ef2104b59bea74130cf40265b82e908a4b5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1c_history_hints_1434qhe7_v1/initial_hint/manifest.json",
+          "bytes": 48825,
+          "sha256": "56e94bcba977af380c65f9c28b8dc3245a2f023d703f3d348f2a47d79a4fe039"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1c_history_hints_1434qhe7_v1/state_hint/pilot.jsonl",
+          "bytes": 371928,
+          "sha256": "b582eb2ef659676e39a0737f1ef63dd97596cb4fbf358fc11bbd405f9d355c44"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e1c_history_hints_1434qhe7_v1/state_hint/manifest.json",
+          "bytes": 48437,
+          "sha256": "dc3766aa3d3a5a9bc17eddb6bf07ee8577d717a0da3fca956bfeb25d7245511a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/design.json",
+          "bytes": 6373,
+          "sha256": "34043027363ad0217fca6f30c275c8e61bbfb2829b4c6c20aeebc949e3aee470"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/protocol_groups.json",
+          "bytes": 2051425,
+          "sha256": "c142a1a8151143ed711800d759d45deb3000f9911a64e0adc5e71c1156c9db61"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/source_binding.json",
+          "bytes": 538193,
+          "sha256": "7fa8cb091a32e132427d18fcffdf2cab4656b904f9d99ad4aba672f83094d036"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/analysis_plan.json",
+          "bytes": 1418,
+          "sha256": "037a7d2016ee624d88a5d084e7fc1a266fd962e15feb647b8ee504766d541def"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/structure_audit.json",
+          "bytes": 2146,
+          "sha256": "7a19806e6784acf6b91105d49951bb9d9119da8e418df3414e75fbf3c1e71251"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery/history/inputs.jsonl",
+          "bytes": 1271608,
+          "sha256": "ca9f389a6d6d97d4aa3b61ba4f47bd3ff0d00cfa659db31fb5a09e39b223b561"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery/history/tokenization.json",
+          "bytes": 143179,
+          "sha256": "7bff0a158fceca7727e2ef2a1e0dd24644e07289d868029b2b4be1ab2f47cca7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery/history/manifest.json",
+          "bytes": 502,
+          "sha256": "3c90c8aa2fbcd15b51548a254218959e706cefb17cd988dfa1226b6b80270c46"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery/lookup/inputs.jsonl",
+          "bytes": 1255288,
+          "sha256": "de766c81e5b6ceff080a898ee8dcc96f3b6830f309dd6b42037346c86c8ad57e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery/lookup/tokenization.json",
+          "bytes": 148426,
+          "sha256": "b1e40571a0786bdf03f2e5a6cc564393eb042eca45ceece39128896e8a4e0aa0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery/lookup/manifest.json",
+          "bytes": 501,
+          "sha256": "fd3bb5595f782561cb3ec21cff77c3bef8935076be56f80f9265c1102f5b774d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/confirmation/history/inputs.jsonl",
+          "bytes": 2547552,
+          "sha256": "d567bef0c76bfc3b1d14769aa2718085070873b255f5b03ee03a828fb56ba1f7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/confirmation/history/tokenization.json",
+          "bytes": 286156,
+          "sha256": "82a9f089565fd87337cf4f7d3626e305df714a89568f50b3b0b3f0098e4ad67d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/confirmation/history/manifest.json",
+          "bytes": 523,
+          "sha256": "b5bf897053c02c456419706cd1f30dcd1effdd60cef2bc9d61680ddf025e2a40"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/confirmation/lookup/inputs.jsonl",
+          "bytes": 2514912,
+          "sha256": "85524b1d3ded61bea5db12e881617214d38faf9bd910a87d2405dc5987804972"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/confirmation/lookup/tokenization.json",
+          "bytes": 296651,
+          "sha256": "21edcae84ca90a071906237a2d5371b2e81e59681989f1e041f7d14104a66c90"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/confirmation/lookup/manifest.json",
+          "bytes": 522,
+          "sha256": "a8a00ad168fb6666eb741812c74b77bfe95327ab3cedb1dde42e794c5bcd27a9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/split_map.json",
+          "bytes": 54435,
+          "sha256": "a2ec4e514390e13deef0d090b062efe537485ffa804716c0dcc52ecf0645871a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/history_lookup_pairs.json",
+          "bytes": 262659,
+          "sha256": "9411d0b6825fbc1c503d5426289539b877d1d67140c23d857b6e71fbb138d006"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f/discovery_example.json",
+          "bytes": 29930,
+          "sha256": "20d5bd65a2e554a7a64a541d6c7759474401a4085f5419dbbdee19822c771526"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/confirm512_v12_seed42_baseline/run.json",
+          "bytes": 842,
+          "sha256": "d3809a9b7a40b702c7ca611c4585ed17ff9327bd5c3a8f0e9d4efaeef776aa85"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/confirm512_v12_seed42_guarded/run.json",
+          "bytes": 1266,
+          "sha256": "b8981caa233dc285600cbfdecbc48f22791ad2452dd0842dc738e0f8d6b1dcce"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/confirm512_v12_seed43_baseline/run.json",
+          "bytes": 843,
+          "sha256": "1029280a6eeaaeaf0b37e55bbfbfca49452892cc8e7decf23575cbf7d03c8da1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/confirm512_v12_seed43_guarded/run.json",
+          "bytes": 1267,
+          "sha256": "982589e959abfbf1c7e67af73267d2ff29ec4d6570e21d90c2b6732ae68feb9e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/confirm512_v12_seed44_baseline/run.json",
+          "bytes": 843,
+          "sha256": "aa457f3acb20138eef2c2f4549cdec86e774718c73bf8cc8aa6d473b723cea58"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/confirm512_v12_seed44_guarded/run.json",
+          "bytes": 1267,
+          "sha256": "cddd8f515e1e3e8b345bda0f815291b3440cd2b31ada09204a16f6de2bffa17d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/data/examples/protocol_valid.json",
+          "bytes": 501,
+          "sha256": "9c90d12f325f266d2c5bacb0d9b7e4bc0e085817c95e5dde6e301e2db9bac265"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/data/examples/trace_invalid.json",
+          "bytes": 568,
+          "sha256": "42361dd831506f1e4bdd6729979758ebf044e0654c81c8fce2abcc583c123832"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/data/raw/protocols.jsonl",
+          "bytes": 26431,
+          "sha256": "d43cff9bd6f0b205fde98e44b91a4ddf1494bd7146d0f3504904a16c72557ed9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/data/examples/trace_valid.json",
+          "bytes": 752,
+          "sha256": "c5a17b9cd3d7bf55ccb0497ca7e2e2930c16767d693041f3cf4df87bcba193ed"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/data/raw/traces.jsonl",
+          "bytes": 150238,
+          "sha256": "5cdf90419cddb30a9a78dbe80bfc51abcd3fd677ab0b0039601786576e51c79f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/branch_merge_control_probe.jsonl",
+          "bytes": 95293,
+          "sha256": "be3dd36d593e1102a30396a51b090aa8ca5e8b2e84d173daadb47c0a295d17c7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/branch_merge_control_probe_schema_prefix_fixed.jsonl",
+          "bytes": 132349,
+          "sha256": "f5952c8cf3e2e8ff565ff3193eaf3e5c9e2f68275e2b1efe7ca806ba8ae0c5aa"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/branch_merge_random_probe.jsonl",
+          "bytes": 120477,
+          "sha256": "73edc1014730af4cb0d3636e0e6ed1cfb5108e564548639999178b8464ac81fe"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/branch_merge_state_random_probe.jsonl",
+          "bytes": 116251,
+          "sha256": "a483764a2ccaaa0725f126c6d1bb7321bca36c18e89610b922f7ad5ba57871dd"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/eval/diagnostic_runner_joined.jsonl",
+          "bytes": 461202,
+          "sha256": "45877b50a0615cdbefedd9c9b5a55d18e63ade2f06d85add44c9b3925f573a75"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/eval/gold.jsonl",
+          "bytes": 194060,
+          "sha256": "686cbee2aab56c034ef81e63ea1dccea79a0e316162c0e9275175caba4663053"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/raw/traces.jsonl",
+          "bytes": 388582,
+          "sha256": "7365231f90d484e189cc8302d6a0af9d9aca9d1617f4e88a714dcc5c7872c111"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/raw/protocols.jsonl",
+          "bytes": 35155,
+          "sha256": "febafb46d7e90c06420dc023b7d9687b14094ccdb7bec5c1341381627a59d845"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/eval/runner.jsonl",
+          "bytes": 372870,
+          "sha256": "08ebdd8e8cf359bf00f9321b25812420a0221d5162c458ac12dfa6e211d21e97"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/llama31_eval_ready_v1/confirm_eval.jsonl",
+          "bytes": 807600,
+          "sha256": "607754b767f33e0094e836672c1b9d8bd00c7f6a88d56f85566e889e30344c13"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/llama31_eval_ready_v1/manifest.json",
+          "bytes": 1141,
+          "sha256": "9f98f30ebad62c353cdb130c5b5743cc93b9f99c9c343e15f2382064aa36faf2"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/manifest.json",
+          "bytes": 1126,
+          "sha256": "516b5d2fde156383f4f44dfaed920cbe1ed0646814d39d531c6908e1f62d2498"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261001/overlap_report.json",
+          "bytes": 33275,
+          "sha256": "9545690120a1655f2aeaae267c8dcfb47e49f46eee8ba4106dec0e5b7ea28d61"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/eval/diagnostic_runner_joined.jsonl",
+          "bytes": 799472,
+          "sha256": "c9f2e8075110144c713c66281a32d2739bc229511c7138ec4e75e9aba94ef40d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/eval/diagnostic_runner_v12.jsonl",
+          "bytes": 2229402,
+          "sha256": "80d618e25503ad4aedc3a5dc6d76d0cf67be4e83618dce9b27c91a0b7b96fb34"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/eval/gold.jsonl",
+          "bytes": 799472,
+          "sha256": "c9f2e8075110144c713c66281a32d2739bc229511c7138ec4e75e9aba94ef40d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/eval/runner.jsonl",
+          "bytes": 670455,
+          "sha256": "ea6016914cb3351e17327884a3b074a06f99bb0b90e155db15cba110faeb0b94"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/eval/smoke8.jsonl",
+          "bytes": 21593,
+          "sha256": "a726a928a5277fcefb58ba0292900d627656c575f5e6cabb76ba0e4c45d842c3"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/llama31_eval_ready_v1/confirm_eval.jsonl",
+          "bytes": 1706555,
+          "sha256": "ae84fd40000e7543a738a595e5e9fbbb310b29623cf7c2bfbcea0f81ae63d120"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/llama31_eval_ready_v1/manifest.json",
+          "bytes": 1141,
+          "sha256": "9dcc63985dbc943aff342d8473772a5f8fa920b834de874a22759980802d32a3"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/raw/protocols.jsonl",
+          "bytes": 94031,
+          "sha256": "5538ae26f55bae680de7ea2c82eed1805e592f19d57376e503303d2acb08a43b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261003/raw/traces.jsonl",
+          "bytes": 550010,
+          "sha256": "1dd9c7cdf27a37b75b27b5acb0a133f8233fdc38cb5e73b3f72ea20518ab3ba5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/long_short_merge_control_probe.jsonl",
+          "bytes": 92304,
+          "sha256": "e54fbaae5a23c54e5865d6999129dc83fb4b55754efa1007af4024fea2c9e3b4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/long_short_merge_control_probe_schema_prefix_fixed.jsonl",
+          "bytes": 129360,
+          "sha256": "1c7d4c74e03e8f6695fb7f7ef6ae1fd210c8114f4eae5dc0cb548b4067779415"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/long_short_merge_event_neutral_probe.jsonl",
+          "bytes": 91440,
+          "sha256": "4362ffb3b02e81f0d05d10422e49518c82aa5e9352d4c7a1d45441470c516f93"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_control_v1/confirm_eval.jsonl",
+          "bytes": 1088478,
+          "sha256": "755a88b368cb09b32ba1c10e2395e9997d967efc0836a9e3b4d2f4dffbca5e56"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_eval_v1/confirm_eval.jsonl",
+          "bytes": 1373156,
+          "sha256": "a2bd7b640a8eaf5355a94dd5b8babda1d84560a562a96bc511dfb7c0dcbb67ce"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_eval_v1/manifest.json",
+          "bytes": 1186,
+          "sha256": "9504dcc9f5bed949316e1ea529cd9608d917b893435bcff2057db10370af11ab"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_step_events_v1/confirm_eval.jsonl",
+          "bytes": 1008288,
+          "sha256": "758229364c2503fd887d53e59a27b718cf7b0a9b23e6f1b28e74c6c8e0c77402"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_v1/eval/gold.jsonl",
+          "bytes": 137888,
+          "sha256": "0b125f54186eaf852573b2ab24f76ec1f68c83275cd87f058a0b7b5bf3621240"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_v1/raw/traces.jsonl",
+          "bytes": 398678,
+          "sha256": "b03a8aec51e5bad6ecf98e4dabb53c0f671f147e7426f81ee304abd240bf50f1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_v1/raw/protocols.jsonl",
+          "bytes": 75136,
+          "sha256": "8076392ac25dfaf7f2f0a144f0844b5f1f2abf7564cd216f46789cedb32cf646"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_v1/eval/runner.jsonl",
+          "bytes": 555714,
+          "sha256": "16d97bf42d557823cb46c5f8c529062f3e49b0b83da0df7a0a4ee421667fa031"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_branch_confirm_v1/generation_manifest.json",
+          "bytes": 1506,
+          "sha256": "d08ad2c1cfcbb3299fc82dbb14833799b9c9800da565f396e4318293c729fd48"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_control_probe.jsonl",
+          "bytes": 158416,
+          "sha256": "f7c659cc92aa4df27df8bdc40c35ec23e65fa7e7ebc211a8eb94b94b81846642"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_event_neutral_probe.jsonl",
+          "bytes": 146192,
+          "sha256": "21af0174bc7a95625bb154c1f8ddf46d9dccaffb99e487f2494bb2c06f868ee9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_inner_middle_probe.jsonl",
+          "bytes": 158832,
+          "sha256": "d30215d070f32a46fca36ad9d47bf9baaa9d877c32644dbf16e33fc5cc9b80a3"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_probe.jsonl",
+          "bytes": 66432,
+          "sha256": "bc55c25cd45077715b572156bd09307295b400b72445fd1820d3193466884fdc"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_probe_schema_prefix_fixed.jsonl",
+          "bytes": 103488,
+          "sha256": "75149b75203c2b4cbe0059dd5050dc5ddc7a0d782b6547fa27b0e4aac3e6d2f8"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_v2.jsonl",
+          "bytes": 66976,
+          "sha256": "d760fd35c86f3227ca491dce51e234fad6986981d530f828959d60c3c199d913"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_v2_path02_valid_only.jsonl",
+          "bytes": 33440,
+          "sha256": "302f2c92a32b70a204d3609afad5ca51f66e61ebad351ef854b64c6a929c50b8"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_v2_path02_valid_targeted64.jsonl",
+          "bytes": 107712,
+          "sha256": "633176cb8e8815f224b8b9f4307eb3277daff1d01e8a716facf2a1c898422c4a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_v2_schema_prefix_fixed.jsonl",
+          "bytes": 103904,
+          "sha256": "b2bf0690f1195746a0e29ae2091f8d4975f522477539a85244fa7baf37a3ce52"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_v2_terminal_edge_example.jsonl",
+          "bytes": 119584,
+          "sha256": "6e560609d76df61532465c9c1a5593ffd321979eee71dea9e5de1155ee96c49a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_pathisolated_v2_terminal_explicit.jsonl",
+          "bytes": 117344,
+          "sha256": "3c7235932b58a654bbc3d5efede6ed714242250a185cfd2a9b876bf4bcdd1fae"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_taildeep_probe.jsonl",
+          "bytes": 156880,
+          "sha256": "cecd2bbd66c9b19591328680046144990db2f5c0a2c36e65ec2c94621e9c80c1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_tailshort_mergeright_probe.jsonl",
+          "bytes": 158832,
+          "sha256": "dd4a4acf96239d31149fd00506c2b433713ff59f4984c7b1ad398772198a0ae0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_tailshort_probe.jsonl",
+          "bytes": 156752,
+          "sha256": "28d1bfb798d10ac0f8577bd0b6eaaf25f7e20dad8a732ac4ab1cb487510fa02e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_two_routes_bfs.jsonl",
+          "bytes": 86752,
+          "sha256": "2289dc20d6f4d7affb2916ba071c0f0a3d415b6abcb92bb40f7a8ca60d07c7a7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_two_routes_inner_middle.jsonl",
+          "bytes": 87040,
+          "sha256": "aa2e006f2e80afc97cb2e4da08b278ad0ec59da2ea47df5a2bf079e8912ecc5c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_two_routes_probe.jsonl",
+          "bytes": 86752,
+          "sha256": "72fe8a818b754deb108de891a26b43cd8da5e3558de07474850f991160e0d40c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_two_routes_reversed.jsonl",
+          "bytes": 86752,
+          "sha256": "bcf3acde1335a57183846bad83e1a377bc656e16b776916be3abeba3bb8f12bf"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/nested_depth1_two_routes_terminal7.jsonl",
+          "bytes": 86752,
+          "sha256": "05a51cec0a8223b2bc197bc06ad2ef64d93879f68eeb619ecdaf72871c6cb1a7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls.jsonl",
+          "bytes": 77408,
+          "sha256": "bbe6cddca47aee8898617bf8fe8aba3a71e79760b8a49cfb3f8e5cc8f3c44534"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first.jsonl",
+          "bytes": 81888,
+          "sha256": "718b04413b11991bd90d531b92b7f1d0e1e020849c63accf1d18c7cd8c5e547f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_S6_S7_min_schema_smoke.jsonl",
+          "bytes": 11764,
+          "sha256": "1c2022f892802bbb37bb9999b02e7c31fad7b67d901c464a228d00bccce9cdd4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_S6_to_S8_min_schema.jsonl",
+          "bytes": 94112,
+          "sha256": "b37224d5b7b46c96c9a1d2f6cff9e0aa08cced1fa060f5e9a3479b2fe19400cf"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_S6_to_S8_min_schema_smoke.jsonl",
+          "bytes": 11764,
+          "sha256": "81edafc4a6b00980fa37b5577335f0b2175d3c51735e1510eb1b13be3294d24f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_invalid_taildeep.jsonl",
+          "bytes": 84384,
+          "sha256": "47ba09514d68150a87126af0f661edced8b91d4ab579e614cfc954024e99f871"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_invalid_taildeep_schema_fixed.jsonl",
+          "bytes": 112032,
+          "sha256": "ec18db4dcaddaa76f14296850d167b3cb191dbd75dea75fe668b54f43e1cb796"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_original_prompt_smoke.jsonl",
+          "bytes": 10236,
+          "sha256": "b002ad3fa8c24effd2fbe4af3615742d794fd7c3ed9f950c6021fadd77084a4c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_ablation_bool_plain_smoke.jsonl",
+          "bytes": 11332,
+          "sha256": "8c3cb98c0f12ede8bd90d06f1c65638988e12da2026e596c34db68cf48a9dfa4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_ablation_bool_smoke.jsonl",
+          "bytes": 11236,
+          "sha256": "3db623994fa71eac8cb3dd5ecf612345092e68961e81f55d2f8967c35760828d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_ablation_bool_true_false_smoke.jsonl",
+          "bytes": 11260,
+          "sha256": "64237c4d72af1b98aef87d22a0fc9deff0f8a02ade9f04e6a18a480f9f11e5a0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_ablation_keys_smoke.jsonl",
+          "bytes": 10972,
+          "sha256": "664917232c5ff7a2dfb5c1d484bdb0c876d2010f6a2729aeca0b9afe0249a04b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_ablation_state_array_smoke.jsonl",
+          "bytes": 11460,
+          "sha256": "4013d8a04a81e67cf2f68963536e01a07509255969b143c9f779b4760556e227"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_ablation_types_smoke.jsonl",
+          "bytes": 11708,
+          "sha256": "087cc96adeae1370828bf5ac56a37a093f134cd837906821e3fcaa502ad77d5c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_keys_full.jsonl",
+          "bytes": 87776,
+          "sha256": "8c2343d93a266a40591453a5b9afe0d14cae3993b32094b4f2ff980469dc4a5a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_prompt_keys_prefix_full.jsonl",
+          "bytes": 94688,
+          "sha256": "08ca737682b94a14be194e3e450e247d2afa692a45742c937a8a72aca6381805"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_terminal_stop_prompt.jsonl",
+          "bytes": 97632,
+          "sha256": "80b9d199e9a65ff43e76d28d464b69c2cf5be105c3fb7dd7a9a1b51afe8c8b64"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_right_first_terminal_stop_prompt_schema_fixed.jsonl",
+          "bytes": 133472,
+          "sha256": "c3f90de560b4a93e5533950cc6b2c09e1b32647f4c2cf3fc60f37000b756d1bc"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal.jsonl",
+          "bytes": 80352,
+          "sha256": "cd2492eef9d4800d1413188f9076ef73791fc4526db837a8ec01c30f53be2cc6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_prompt_keys_prefix_full.jsonl",
+          "bytes": 93152,
+          "sha256": "990c5b954a9e05513504544fac849acb386adb844bc39c1cc654710c326596c5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_schema_fixed.jsonl",
+          "bytes": 116064,
+          "sha256": "5b0f8f4be4d35d252d09bea95ad6f870c24eb52d8aea7c50c888b53d9bb75700"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_schema_prefix_fixed.jsonl",
+          "bytes": 131872,
+          "sha256": "c690d7ab3456662ccf6a66bb56e757c952073eba757f0adacc54e77233d180d6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_terminal_rule_smoke.jsonl",
+          "bytes": 12300,
+          "sha256": "7a7f5d7a1376c39268970b827695ed8e402c8b57b15fa777ee2b177107b0921f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_transition_order_full.jsonl",
+          "bytes": 93152,
+          "sha256": "dd7822ab3afd6c6b9f184394c947d2581352f17e3c818520c0817011877a1b2d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_transition_order_smoke.jsonl",
+          "bytes": 10988,
+          "sha256": "193741390ca97d66e65080af8664d6492c7ba6526f1881a03846e818f2a4647e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_disjoint_terminal_transition_order_smoke_v2.jsonl",
+          "bytes": 11644,
+          "sha256": "7f8e164edf370d5a95e067f363d2f9e01397dfda911ff31e7f11d378741ce223"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_nested_invalid_prefix_mixed_smoke.jsonl",
+          "bytes": 31724,
+          "sha256": "56581e546873e05e475fa86574a310179c0e29ab90e94f0641c7bd4aefbb44b7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_nested_invalid_prefix_smoke.jsonl",
+          "bytes": 25216,
+          "sha256": "93dfc2fb8356792bd9cbd45ef1c5499313e76c1d94286c0da4493562be358028"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first.jsonl",
+          "bytes": 76768,
+          "sha256": "b5ab105169d3c8cceae928d13fab50ce6d4baa980fb4cfd79236acb08cc0d4dd"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first_min_schema.jsonl",
+          "bytes": 88992,
+          "sha256": "e577bff64597b54edc22ca2c0f7449ca327e1614ebb839e738a9ac8d101d5f07"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first_min_schema_shared_S7.jsonl",
+          "bytes": 88992,
+          "sha256": "295fadf486e97a27d720c56d906c324942c8d8bab5faf4eba39b507624c72a1f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first_min_schema_shared_S7_smoke_8.jsonl",
+          "bytes": 11124,
+          "sha256": "b55a43cf282e32d1c6f3833e648892523edec8d0424cf80a3635da996a660d0c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first_min_schema_smoke_8.jsonl",
+          "bytes": 11124,
+          "sha256": "a025690c5055fb1c37fa9f9f81b7e6f9ebba2e4398c96a7a9997e7fafbf3ec3b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first_schema_fixed.jsonl",
+          "bytes": 106080,
+          "sha256": "50905a884b579da6b151e72b1ac294cd2bef4b12f82fb2d7e8574914632547cf"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_branch_controls_right_first_terminal_stop_prompt_schema_fixed.jsonl",
+          "bytes": 120160,
+          "sha256": "8c4733c759a14feca59fb29177dd5ee44a144b408404d7e6d72c3aba8c53c80f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_left_control.jsonl",
+          "bytes": 34992,
+          "sha256": "6008c912392d30f4c5808ec8259f7452305ff558c3a72992d299e7f77f2c6085"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_left_control_prompt_trace_first_full.jsonl",
+          "bytes": 41392,
+          "sha256": "b06e52ac1ac4143e7998eafa68462470b1ae22a32f58f0e1ccc7b28bf0006a03"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_left_invalid_taildeep.jsonl",
+          "bytes": 36240,
+          "sha256": "e64654d1cc32520448f646c894bc1d3f2839dba4887cdcda3c9ea4e8d1aa5782"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_complete_left_right_terminal7.jsonl",
+          "bytes": 35920,
+          "sha256": "38456404d1b86e2c4316385ef79b3fc0230e8332418429b839810959264dbd54"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_merge_control.jsonl",
+          "bytes": 40256,
+          "sha256": "274a9bf94a27d29bfbac09df913452ca00e45a26dc78853893fd42fcdaea942d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_right_only_control.jsonl",
+          "bytes": 29872,
+          "sha256": "d1b085ccca1a52f3fa81029edb102dd4064a8e10ef90085e2e77f0dbc8e5ede9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_simple_event_neutral.jsonl",
+          "bytes": 35088,
+          "sha256": "5674a8beec1623663a86891a8a0a5e23675850b6659ef400d660ea4fd38bff94"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_simple_event_neutral_terminal_stop_schema_fixed.jsonl",
+          "bytes": 55888,
+          "sha256": "14c3238f2a1f743816eaef96b3eb5a1d9807b4245f66016dec3e1817b0a3f072"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_start_only_control.jsonl",
+          "bytes": 32304,
+          "sha256": "cc53c711fe93a70468926f5f440bf3309fa999b5d751123452c1b75e34ed8865"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/path03_transition_ablation.jsonl",
+          "bytes": 179600,
+          "sha256": "42aa4d02b432d0a1402e64d260ecc6bc8b6d808a010dc9b11e70f56c9ddc7cb6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/phase_next_disjoint_terminal_schema_smoke_8.jsonl",
+          "bytes": 14508,
+          "sha256": "06d492cc692d45bed352f5a71d4219589872fce02c7e326b4c7fdc14d515f9c1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/phase_next_smoke_8.jsonl",
+          "bytes": 10548,
+          "sha256": "f275e1cb8c9c64f949748e9b9f5a7f6c29ced68b32a1e1b02c040303f1d0b084"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/audit_summary.json",
+          "bytes": 1613,
+          "sha256": "669a3a52cc8e9766bbcea2d226b5578bf55ccde6db437d94c4b957371e4fd5d8"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/manifest.json",
+          "bytes": 137,
+          "sha256": "1274e386512a5158228a265cd1c57cd383dd6decd1bd08b2da8e425fa003c82f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_family_ood.jsonl",
+          "bytes": 1249320,
+          "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_family_ood_eval_20261022.jsonl",
+          "bytes": 1764516,
+          "sha256": "7969b49185fa2340c73e47426659dd89f73e61e58cbff5c0507cffba9018060b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_id.jsonl",
+          "bytes": 364258,
+          "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_id_eval_20261021.jsonl",
+          "bytes": 363026,
+          "sha256": "0973e514465c6ff893af4d373cc5981ea2a661826cfef078a84621e7aaec2fa9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_id_eval_20261021_v3.jsonl",
+          "bytes": 481766,
+          "sha256": "50f1620801fab82d863b1c5d89dbfe33df35f08c9f8d1905f685a4671dad4025"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_id_eval_20261021_v4.jsonl",
+          "bytes": 502050,
+          "sha256": "b2c4e50921f7c9102b8c84c49f955a8eb892dc766cb093ba433512ab3e78c36d"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_length_ood.jsonl",
+          "bytes": 264107,
+          "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/test_length_ood_eval_20261022.jsonl",
+          "bytes": 394896,
+          "sha256": "ca9e8a49d32cee72c4a162333af5dbeb688269ab6361466c3d05610c659628c2"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_messages/train.jsonl",
+          "bytes": 1965105,
+          "sha256": "20ed6126a3bddc1b9fa6ef1e32641a02c0c06a456b3dd45cba418385e3b61e0c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_nested20261023_messages/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_nested20261023_messages/manifest.json",
+          "bytes": 510,
+          "sha256": "f9d72c22ee02cb3e6bc6cc521374d6335c4e6d07f748aef696f136ca87b74495"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_nested20261023_messages/nested_dev.jsonl",
+          "bytes": 59472,
+          "sha256": "984d08ea3ef960c712a42099fd9745a03e5ad2cb53d75d950a7fc6811968acf4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_nested20261023_messages/nested_test.jsonl",
+          "bytes": 595753,
+          "sha256": "702a3ff97ac960b671944689a927c7f7adf29d0949b0074a94006427596779d9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_balanced_nested20261023_messages/train.jsonl",
+          "bytes": 2263059,
+          "sha256": "b0a5543951f066df590b6b1d0add32a1681ef44b21efa18306b5a23e1ffabd08"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_messages/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_messages/manifest.json",
+          "bytes": 120,
+          "sha256": "0c9c954a64c8e1aece052ac78e618ce0b26859c0c030479997b107221f08dbce"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_messages/test_family_ood.jsonl",
+          "bytes": 1249320,
+          "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_messages/test_id.jsonl",
+          "bytes": 364258,
+          "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_messages/test_length_ood.jsonl",
+          "bytes": 264107,
+          "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_conservative200_messages/train.jsonl",
+          "bytes": 1907260,
+          "sha256": "7c81ae213b5aaea1c67c517f3b5c608a8a22d4a8c0ef0b8bb0e41f1a44d9a263"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011/manifest.json",
+          "bytes": 93,
+          "sha256": "00e80859ace98d3d73b94e517f1c76aedea8059f547832c71f98ddeab63177e8"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011/test_family_ood.jsonl",
+          "bytes": 1249320,
+          "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011/test_id.jsonl",
+          "bytes": 364258,
+          "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011/test_length_ood.jsonl",
+          "bytes": 264107,
+          "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011/train.jsonl",
+          "bytes": 2794372,
+          "sha256": "95dc99e2ca960be5ca37845bda4e47699b11118a945d1951d7ae511414ea0598"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011_messages/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011_messages/test_family_ood.jsonl",
+          "bytes": 1249320,
+          "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011_messages/test_id.jsonl",
+          "bytes": 364258,
+          "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011_messages/test_length_ood.jsonl",
+          "bytes": 264107,
+          "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_longmix_seed20261011_messages/train.jsonl",
+          "bytes": 2871052,
+          "sha256": "952d97fb21cd5367e9d4573da964e9ca0bc07042dd2863365deefc3ad2d36998"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_mixed_prompt/manifest.json",
+          "bytes": 696,
+          "sha256": "70294098bbb0e9c807821f5b4ff0785b4d102e4797228dae94460496be3dbbe9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_mixed_prompt/train.jsonl",
+          "bytes": 2256373,
+          "sha256": "c91100e2bfc340dad201f4bf77de8d7782080ae330e2ee6a73bad470419454f2"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_nested_aug20261023/dev.jsonl",
+          "bytes": 376381,
+          "sha256": "78e349d720a71aba2281fa6ff54663bb4609c12c051e45b0c8442e00ffbca1fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_nested_aug20261023/manifest.json",
+          "bytes": 250,
+          "sha256": "56cd4a5d27e0f91f50b64e9dc8613830d000d510d509f4ef8ef6b49e3d5720e1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_nested_aug20261023/nested_dev.jsonl",
+          "bytes": 59472,
+          "sha256": "984d08ea3ef960c712a42099fd9745a03e5ad2cb53d75d950a7fc6811968acf4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_nested_aug20261023/nested_test.jsonl",
+          "bytes": 595753,
+          "sha256": "702a3ff97ac960b671944689a927c7f7adf29d0949b0074a94006427596779d9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta_nested_aug20261023/train.jsonl",
+          "bytes": 1974658,
+          "sha256": "b1882f06c18120c46b3a3664bcb465a6a6ffedc512d0a14086bb3819677d288a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261020/protocols.jsonl",
+          "bytes": 26431,
+          "sha256": "d43cff9bd6f0b205fde98e44b91a4ddf1494bd7146d0f3504904a16c72557ed9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261020/raw/protocols.jsonl",
+          "bytes": 26431,
+          "sha256": "d43cff9bd6f0b205fde98e44b91a4ddf1494bd7146d0f3504904a16c72557ed9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261020/raw/traces.jsonl",
+          "bytes": 150238,
+          "sha256": "5cdf90419cddb30a9a78dbe80bfc51abcd3fd677ab0b0039601786576e51c79f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261020/traces.jsonl",
+          "bytes": 150238,
+          "sha256": "5cdf90419cddb30a9a78dbe80bfc51abcd3fd677ab0b0039601786576e51c79f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021/eval/gold.jsonl",
+          "bytes": 60326,
+          "sha256": "c74a1bdc264472fc383dad86a4c69fe596f7b539f97bf576ca431ff492e94434"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021/raw/traces.jsonl",
+          "bytes": 174440,
+          "sha256": "a8e879203f3da208d4d94721f10026784c6ed5f04e06edf9748d812d42a09a26"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021/raw/protocols.jsonl",
+          "bytes": 32872,
+          "sha256": "ab79d6f98bfda0df53dc1f1df253889f5b11fd9ccd8350f90b827eb20429a8ea"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021/eval/runner.jsonl",
+          "bytes": 243129,
+          "sha256": "b7ef3b875fad7ce0f04626504f83ef2702243dbaf923a4fa157feb82a7008582"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021/generation_manifest.json",
+          "bytes": 1531,
+          "sha256": "e11587a6d75b94fd4cf5e3da3c3743820cca596db447fed0489dfe3b9de25227"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021_prepared/confirm_eval.jsonl",
+          "bytes": 600764,
+          "sha256": "453296c98749d936e17b31f67d6c56c48e1dc4e9d0e1262a1e23c6e53b7ff2aa"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/confirmation_20261021_prepared/manifest.json",
+          "bytes": 1331,
+          "sha256": "4e2c4e6076f2808398e7ba7a80b415ffb9eab620279c391e3cf443b7098c5e1e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/final_answer/dev.jsonl",
+          "bytes": 311160,
+          "sha256": "c87db397a4971159affcc54a4e5efd61a565016a2a35b1989d86115250036f9f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/final_answer/test_family_ood.jsonl",
+          "bytes": 1010763,
+          "sha256": "c1c94641f5c3f420037ba72997ce2dd24062ac2d3516bcb318b28a99cdbe93a0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/final_answer/test_id.jsonl",
+          "bytes": 300586,
+          "sha256": "abc170a9de3aa6b77e38f7bc4cf535c8f22688bbceb27489efc12c99c26f7375"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/final_answer/test_length_ood.jsonl",
+          "bytes": 203240,
+          "sha256": "660b73c93ba5d92ef601037e5ba6a63e31cba244557f1df13d20eabbcc727328"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/final_answer/train.jsonl",
+          "bytes": 1392147,
+          "sha256": "f2fe1533f16202d58ee95946da2b4618c7904b808dd3a26323b89f13a82e9321"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/full_snapshot/dev.jsonl",
+          "bytes": 336086,
+          "sha256": "96d86d280bbdfde81a2a0923b297af197adc96a01b0b45e99a5f33847fb84a4e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/full_snapshot/test_family_ood.jsonl",
+          "bytes": 1097293,
+          "sha256": "027ba593234d51bc30a2dfe6300881272d9d3cabe58c854975688d159c3fd3f1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/full_snapshot/test_id.jsonl",
+          "bytes": 325260,
+          "sha256": "809549328bd5ec7463039a7bbd2285a3a56b543902b960d86aaa8d6982750324"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/full_snapshot/test_length_ood.jsonl",
+          "bytes": 221891,
+          "sha256": "4b88ba7b78cda7ca2a520f3bdf1b7afe3ada83ea71dddb704dcf7a0ce10c29f9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/full_snapshot/train.jsonl",
+          "bytes": 1503360,
+          "sha256": "abe90f94e2f6eba9fb78f6e93ab01446476440c7ffd4766f304aa097a9ebf933"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/nested_train_20261023/dev.jsonl",
+          "bytes": 59472,
+          "sha256": "984d08ea3ef960c712a42099fd9745a03e5ad2cb53d75d950a7fc6811968acf4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/nested_train_20261023/manifest.json",
+          "bytes": 609,
+          "sha256": "a3d70a0426dbc30b84aa6134b08d8a453d799b7f27df2a1bd149302510e69aa8"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/nested_train_20261023/test.jsonl",
+          "bytes": 595753,
+          "sha256": "702a3ff97ac960b671944689a927c7f7adf29d0949b0074a94006427596779d9"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/nested_train_20261023/train.jsonl",
+          "bytes": 297954,
+          "sha256": "2ead1b36445d6663a4e633be8ec99d54cc3e329e1f9f642c3c4111c11feb9df1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/shuffled_delta/dev.jsonl",
+          "bytes": 376741,
+          "sha256": "b72348e3b1836743c4b188d8dfefaaf7a105401fbe57b6207ed961b5916169b5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/shuffled_delta/test_family_ood.jsonl",
+          "bytes": 1250520,
+          "sha256": "cb16f774b3251b2be496bfb93d1c70333e4ca8c631404ff814fef961056f7d94"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/shuffled_delta/test_id.jsonl",
+          "bytes": 364618,
+          "sha256": "049a3eb9e04ecd34b1790b8247337400cc47660250e8cebbd08e31688b3b03ca"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/shuffled_delta/test_length_ood.jsonl",
+          "bytes": 264327,
+          "sha256": "1c58674b8896bca87e97ff53739d2b39568374e24ee1591212775c698d2bdc82"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/shuffled_delta/train.jsonl",
+          "bytes": 1679956,
+          "sha256": "bb11cc82c8b3d31326efb7a199e5188ed6b456f524149cfc40789596699c31ba"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/manifest.json",
+          "bytes": 8327,
+          "sha256": "1fa0d069d1fd282943c809c1a4b35b29833b8b0e4217ede195aba8e46e325297"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_confirm_20261023_raw/eval/gold.jsonl",
+          "bytes": 172231,
+          "sha256": "947b354247118386d56f6314d0c1f99c3093379282393d191164688b3d1063ef"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_confirm_20261023_raw/raw/traces.jsonl",
+          "bytes": 497918,
+          "sha256": "7ed20870f35254f367415b53d64c9330514abee7585dae1b6a844b62c23c009b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_confirm_20261023_raw/raw/protocols.jsonl",
+          "bytes": 93920,
+          "sha256": "5ac3da5a397276de2a314fc7622d88692cd1199c43958080ff91ca6be747062c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_confirm_20261023_raw/eval/runner.jsonl",
+          "bytes": 694658,
+          "sha256": "8aca204254a709741b88e057352379bb14fbe21edf15d5f42442f80b7df96703"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_confirm_20261023_raw/generation_manifest.json",
+          "bytes": 1508,
+          "sha256": "f9d43ac65c56681336aaa6104fac7bbff78c167cbb724e8d907665a959cfc081"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_train_20261023_generated/eval/gold.jsonl",
+          "bytes": 185253,
+          "sha256": "d0a4e99aeabf2bbbaf07f86b969c18e481026fa903b62757a93b37cb0b2e042a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_train_20261023_generated/raw/traces.jsonl",
+          "bytes": 531839,
+          "sha256": "df2464667819a2e543557eaa99ae40a0e7d329be153fd9116f9a032d7bc1958f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_train_20261023_generated/raw/protocols.jsonl",
+          "bytes": 101360,
+          "sha256": "9d4fa86d422cd48cb51fe636064361a0dc39631af4cd20a16dd66ec727f96f1c"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_train_20261023_generated/eval/runner.jsonl",
+          "bytes": 695298,
+          "sha256": "2d7f8469ace657dad452f87e1b891bee7a197a8ae52f5c8d5a93de1f123e9146"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_train_20261023_generated/generation_manifest.json",
+          "bytes": 1508,
+          "sha256": "f9d43ac65c56681336aaa6104fac7bbff78c167cbb724e8d907665a959cfc081"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/nested_train_20261023_generated/rewrite_manifest.json",
+          "bytes": 625,
+          "sha256": "9a930112222f5e445c7f7f2720d2fc7233323426a33742b191c7f6eec15bb811"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/compact_delta/dev.jsonl",
+          "bytes": 342541,
+          "sha256": "85fff841315b859149302477056ca8b7d9a2ac54cfd7558a69d25d7e7ea5e8c6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/compact_delta/test_family_ood.jsonl",
+          "bytes": 1150986,
+          "sha256": "c6fe9efca89825104b08a0234b164cac7d0e7a441f0bbb985a6e12b0d23cec0a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/compact_delta/test_id.jsonl",
+          "bytes": 331858,
+          "sha256": "e3e35b385115a97246c20c1e19989558719484cb0551de10e1de0a922a04adca"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/compact_delta/test_length_ood.jsonl",
+          "bytes": 246133,
+          "sha256": "2983430aed28b680b20db64ec2077f0db61442e0f8f585d89aca0d8c890b232f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/compact_delta/train.jsonl",
+          "bytes": 1528738,
+          "sha256": "e5abf6c3aba1002d1f4d87aeeca57378dd7a8b7589c8caedb8d8f6120744c5fb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/final_answer/dev.jsonl",
+          "bytes": 276960,
+          "sha256": "3036da859b767f5c1b2c388cba3c912ad330b49efb700094163c9ea877d75a2b"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/final_answer/test_family_ood.jsonl",
+          "bytes": 911229,
+          "sha256": "ff0ed9daf485956f6df0c87e5de6d3750fb9ec5db4314f278a282d2a50b88049"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/final_answer/test_id.jsonl",
+          "bytes": 267826,
+          "sha256": "051636943b0806f97c07e9d5ba5983b946831b95f7db1a2815c25c343d267718"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/final_answer/test_length_ood.jsonl",
+          "bytes": 185046,
+          "sha256": "f0a81df1011c3f0ef37b4345a4dffb92c6af728912346d930b79ab1deb97a6a2"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/final_answer/train.jsonl",
+          "bytes": 1240929,
+          "sha256": "660ca6a48b6653a57d7070532232fc1c5afbc696499cc946c72f568cbbb83966"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/full_snapshot/dev.jsonl",
+          "bytes": 302246,
+          "sha256": "5cd7b91e1ef109e89c7d631f2caa150413bda818287783a29c0b84cddcffb8a3"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/full_snapshot/test_family_ood.jsonl",
+          "bytes": 998959,
+          "sha256": "c38bd3984f13c6f560186ef6346f4c99b65497d323eca1961af59ac4fe736ae8"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/full_snapshot/test_id.jsonl",
+          "bytes": 292860,
+          "sha256": "3d038ddcd8679be48b505ac4307808add7f5b64f7d80f280830d2297c6766d75"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/full_snapshot/test_length_ood.jsonl",
+          "bytes": 203917,
+          "sha256": "7bfa2d711789de22026b3fe9a70126e8fff760d655e87262872630639a22c3df"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/full_snapshot/train.jsonl",
+          "bytes": 1353768,
+          "sha256": "66f0bc9b80395b35dfcced857e0c3d947dd98a8d3c7165f623124eff4daf7cc4"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/shuffled_delta/dev.jsonl",
+          "bytes": 343261,
+          "sha256": "6ce434b6e8f188214c4d7e920ac3ed20b238c98658721fe4f402a1be84e3d1a2"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/shuffled_delta/test_family_ood.jsonl",
+          "bytes": 1153386,
+          "sha256": "b8757f3676e0f9b763f5f6ad410fde0a1cad2a4f7fd5d5da28d43712abbc10fc"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/shuffled_delta/test_id.jsonl",
+          "bytes": 332578,
+          "sha256": "5424e1f941c8d9829f395894a3b30f571641567e1c41eaef59990af6a6361c55"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/shuffled_delta/test_length_ood.jsonl",
+          "bytes": 246573,
+          "sha256": "d23abe034ac03abe17407dec74f508c163af960147e6aba97b93a3af70caebbf"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/supervision/shuffled_delta/train.jsonl",
+          "bytes": 1531990,
+          "sha256": "f7ca50cffbe4687fcca54755b6b298eb7dba248824853d6c7c17340cc86d739e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_fresh_validation96_v1/manifest.json",
+          "bytes": 10916,
+          "sha256": "5f8fa5a97c03f25a8f8a168124da750ba620db4bd12588f2564fd05aae8f8ff0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_fresh_validation96_v1/tasks.jsonl",
+          "bytes": 209206,
+          "sha256": "308005acc16cb9f9d74a331c400ed459f65d36a5357a5460f3cadec8f205cbb5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_training_names_v1/diagnostic.jsonl",
+          "bytes": 67350,
+          "sha256": "5fe84e650cb5e04ac9ba117709345f1cb839d88c52651f6435f2f84649b9777a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_training_names_v1/manifest.json",
+          "bytes": 1827,
+          "sha256": "e5d5dc2948d4af7cca4d5274e7048fb478d6993e3abd059af0f73715914a6f5a"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_training_names_v1/symbol_maps.json",
+          "bytes": 1217,
+          "sha256": "a53dfacff6ad5efbe1c7b29825b866ce2289c8281941a6565183878d3e2f44bb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v1/diagnostic.jsonl",
+          "bytes": 73746,
+          "sha256": "ce471c50f44dc3c805c89da7cefe68392b496239705f66a668d1baa39724fa50"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v1/manifest.json",
+          "bytes": 1536,
+          "sha256": "7db215755027aba7149a29f7d938637436f9f5bbfa700b26efcdfb9babcfd8b6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2/manifest.json",
+          "bytes": 3197,
+          "sha256": "9cf091ea8a98216e71fda5d0aeab3173e920b52e17dc14e46389431e560caead"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2/random/diagnostic.jsonl",
+          "bytes": 372888,
+          "sha256": "cf179550a239d23dc85052172c9975ff91b0eb6c541f46425271725e2f75c636"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2/symbol_maps.json",
+          "bytes": 3886,
+          "sha256": "84df6fc6ca5e4559ae6947d477e2de533ed08a917e8f3d1a740491975f3765f7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2/training_names/diagnostic.jsonl",
+          "bytes": 352160,
+          "sha256": "effe6c2474a5f204ab4668ed84714433d0e4a4b6f5f922a35d58ef4a1f99b03f"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260917/manifest.json",
+          "bytes": 3197,
+          "sha256": "1e2aff07c8559d37dd0b42b16de7f5d6df059ce1add5a8e65b729f3c49df3af0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260917/random/diagnostic.jsonl",
+          "bytes": 374259,
+          "sha256": "df50be0f3913ce2c87e507d0efd59edd5e212737ee3cf7f1cac57f4ec7a108c6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260917/symbol_maps.json",
+          "bytes": 3886,
+          "sha256": "2b07a8065cb9610e83fd55bf12dfcd14dd3cc0e110a7586f8054a619c993f991"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260917/training_names/diagnostic.jsonl",
+          "bytes": 353449,
+          "sha256": "6085b6db293d639751b7cc6513b78b2571657a6aac2d722d181b4caf8249afe0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260928_fresh_validation_v4/diagnostic.jsonl",
+          "bytes": 277942,
+          "sha256": "12a2b54241045f83a3cc1a69e9ebb2299ed15d82838a74354a6c0be510bf3afc"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260928_fresh_validation_v4/diagnostic_runner.jsonl",
+          "bytes": 282742,
+          "sha256": "56c304c8ce145e8cefd57b9ee392f717bb5aaa8480f37e7bcc5e89ae2b2f122e"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260928_fresh_validation_v4/manifest.json",
+          "bytes": 10432,
+          "sha256": "5734e7e1171e1a31d23fb43ccb47ad8f27c02c86d1113629e9fa375c9efbc1f6"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_rule_diagnostic_v2_seed20260928_fresh_validation_v4/tasks.jsonl",
+          "bytes": 209212,
+          "sha256": "7a6d1854e09d5a93b13a4fb02e11f9e4fb3e3f178af7f3e7786cdaa1330e5bdb"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_schema_pilot_dev48_v1/manifest.json",
+          "bytes": 3712,
+          "sha256": "baf41e5ecd474c3d2b9c05a3a622d3254449bbcf543fb307944dd622a7363ac7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/datasets/qwen3_schema_pilot_dev48_v1/tasks.jsonl",
+          "bytes": 87778,
+          "sha256": "ee4391f50a340f82469ac0bb3acc1331567ffc60e64008519f3925846196b1b1"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/plan.json",
+          "bytes": 23408,
+          "sha256": "5178faea021bd0526b735cd01f5cce6ffef219218f0dbfe5df1b7692793fd5c5"
+        },
+        {
+          "path": "/root/autodl-tmp/models/Qwen3-8B/tokenizer.json",
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "path": "/root/autodl-tmp/models/Qwen3-8B/tokenizer_config.json",
+          "bytes": 9732,
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+        },
+        {
+          "path": "/root/autodl-tmp/models/Qwen3-8B/vocab.json",
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "path": "/root/autodl-tmp/models/Qwen3-8B/merges.txt",
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_preflight_6brnct9u/tokenization.json",
+          "bytes": 6488619,
+          "sha256": "c3c9fa268b538aaf0280538f61a5124be5c3d51afb32c84c413f29402ecfe7fa"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_feasibility_cn6fxem1/sha256sums.txt",
+          "bytes": 522,
+          "sha256": "46b82e2efe05d5a9fb49d8291c0c041f13aa6356a3b24b3bbfb754c5fcc16990"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_E0_2b_score_audit.py",
+          "bytes": 20164,
+          "sha256": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_E1_run_pilot_v2.py",
+          "bytes": 36771,
+          "sha256": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_E0_3_runtime_check_v2.py",
+          "bytes": 35801,
+          "sha256": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44/adapter_model.safetensors",
+          "bytes": 61380432,
+          "sha256": "5ebd78e09d2542ffa191b0609391c15c7c0e94d4e68725d18301d8513b7575d7"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44/adapter_config.json",
+          "bytes": 1116,
+          "sha256": "df72adf7787e54f76b01f5a594a614def75ef42211013304f5c3e981fdeb81d0"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46/adapter_model.safetensors",
+          "bytes": 61380432,
+          "sha256": "6d279752c41df7588f55ecd13a379048070024b89baae3e39527ccb66ee83b48"
+        },
+        {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46/adapter_config.json",
+          "bytes": 1014,
+          "sha256": "0833515b9195463dd69d46a633ab96fa32c9b8cd2ec00aae6cc02519d4ca9388"
+        },
+        {
+          "path": "/root/autodl-tmp/A5_N1_freeze_design.py",
+          "bytes": 34900,
+          "sha256": "10ebf10818f40b1408c7a4aaf3cf6c6bd82e80a687b56dadd1475094db769cc1"
+        }
+      ],
+      "empty_unavailable_directories": [
+        "/root/autodl-tmp/protocol-state-tracking/datasets/confirm20261002"
+      ],
+      "model_outcomes_used_for_selection": false,
+      "new_base_weight_content_hash": "Pending runtime preflight; identity recorded, no base load/hash in N1.4",
+      "adapters_rehashed_this_stage": true
+    },
+    "models": [
+      "seed44",
+      "seed46"
+    ],
+    "model_identity": {
+      "model_path": "/root/autodl-tmp/models/Qwen3-8B",
+      "base_weights": {
+        "model-00001-of-00005.safetensors": {
+          "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+          "bytes": 3996250744,
+          "mtime_ns": 1787301736934501945
+        },
+        "model-00002-of-00005.safetensors": {
+          "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+          "bytes": 3993160032,
+          "mtime_ns": 1787301967413844359
+        },
+        "model-00003-of-00005.safetensors": {
+          "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+          "bytes": 3959604768,
+          "mtime_ns": 1787302194373284577
+        },
+        "model-00004-of-00005.safetensors": {
+          "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+          "bytes": 3187841392,
+          "mtime_ns": 1787302377618079509
+        },
+        "model-00005-of-00005.safetensors": {
+          "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+          "bytes": 1244659840,
+          "mtime_ns": 1787302450752886390
+        }
+      },
+      "adapters": {
+        "seed44": {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44",
+          "weight_sha256": "5ebd78e09d2542ffa191b0609391c15c7c0e94d4e68725d18301d8513b7575d7",
+          "config_sha256": "df72adf7787e54f76b01f5a594a614def75ef42211013304f5c3e981fdeb81d0"
+        },
+        "seed46": {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46",
+          "weight_sha256": "6d279752c41df7588f55ecd13a379048070024b89baae3e39527ccb66ee83b48",
+          "config_sha256": "0833515b9195463dd69d46a633ab96fa32c9b8cd2ec00aae6cc02519d4ca9388"
+        }
+      },
+      "small_model_files": {
+        "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "quantization": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "expected_attention_backend": "sdpa",
+      "packages": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.6.0",
+        "peft": "0.18.1",
+        "bitsandbytes": "0.50.2",
+        "accelerate": "1.11.0"
+      },
+      "generation_config": {
+        "max_length": null,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": true,
+        "num_beams": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.6.0"
+      }
+    },
+    "conditions": [
+      {
+        "name": "clean",
+        "targets": [],
+        "scale_factor": 1.0
+      },
+      {
+        "name": "target_off",
+        "targets": [
+          {
+            "layer": 18,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0
+      },
+      {
+        "name": "control_L12_off",
+        "targets": [
+          {
+            "layer": 12,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0
+      },
+      {
+        "name": "control_L15_off",
+        "targets": [
+          {
+            "layer": 15,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0
+      },
+      {
+        "name": "control_L16_off",
+        "targets": [
+          {
+            "layer": 16,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0
+      }
+    ],
+    "intervention": {
+      "object": "Only selected LoRA update; original base projection retained",
+      "positions": "All prefill and cached generation positions",
+      "other_adapters_and_projections": "Unchanged",
+      "target_selected_from": "Prior E2 discovery; no N1 reselection"
+    },
+    "generation": {
+      "prompt_max_tokens": 1024,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "enable_thinking": false,
+      "add_generation_prompt": true,
+      "tokenizer_add_special_tokens": "Historical default, audited equal to False",
+      "pad_token_id": 151645,
+      "pad_policy": "Explicit eos_token_id as historical generation; tokenizer default pad=151643 is not generation pad",
+      "truncation": false,
+      "use_cache": true,
+      "runtime_seed": 0,
+      "input_policy": "Only two messages from inputs.jsonl; references.jsonl never enters model template"
+    },
+    "counts": {
+      "protocols": 96,
+      "input_rows": 768,
+      "valid": 384,
+      "invalid": 384,
+      "pairs": 384,
+      "per_length_rows": 384,
+      "model_condition_jobs": 10,
+      "native_outputs": 7680,
+      "engineering_outputs_excluded": true
+    },
+    "primary": {
+      "metric": "Frozen E0.2b complete_correct (StrictEM), all inputs",
+      "contrasts": [
+        {
+          "id": "seed44_target_minus_clean",
+          "checkpoint": "seed44",
+          "metric": "StrictEM",
+          "definition": "target_off - clean"
+        },
+        {
+          "id": "seed44_target_minus_control_mean",
+          "checkpoint": "seed44",
+          "metric": "StrictEM",
+          "definition": "target_off - (control_L12_off + control_L15_off + control_L16_off)/3"
+        },
+        {
+          "id": "seed46_target_minus_clean",
+          "checkpoint": "seed46",
+          "metric": "StrictEM",
+          "definition": "target_off - clean"
+        },
+        {
+          "id": "seed46_target_minus_control_mean",
+          "checkpoint": "seed46",
+          "metric": "StrictEM",
+          "definition": "target_off - (control_L12_off + control_L15_off + control_L16_off)/3"
+        }
+      ],
+      "family_size": 4,
+      "direction": "Off minus clean; negative = worse. Target minus fixed control mean negative = more harmful than fixed controls.",
+      "estimand": "Equal-weight mean of 96 protocol means; 8 inputs per group with length and validity balanced",
+      "interpretation": "Report all four estimates and two-sided intervals. Direction is supported only if the interval excludes zero in that direction. No selection by sign.",
+      "cross_checkpoint": "Both per-checkpoint contrasts must support the named direction to call it observed in both fixed checkpoints; never generalize to training-run population"
+    },
+    "statistics": {
+      "unit": "protocol_id, all eight traces and paired conditions retained",
+      "strata": {
+        "L4_1-2__L8_1-4": 32,
+        "L4_2-4__L8_4-8": 32,
+        "L4_1-4__L8_1-8": 32
+      },
+      "strata_definition": "Three preexisting mutation-position allocation patterns; not protocol-family strata",
+      "resampling": "Within each stratum sample 32 protocols with replacement. Identical sampled IDs for both checkpoints, every condition, metric and length.",
+      "draws": 50000,
+      "seed": 2026111904,
+      "rng": "numpy.default_rng PCG64",
+      "quantile_method": "linear",
+      "primary_intervals": "Two-sided percentile 98.75%; Bonferroni family of four at nominal 5%; bootstrap coverage approximate",
+      "secondary_intervals": "Paired protocol-stratified 95%, descriptive; no confirmatory claims or unplanned multiplicity-free testing",
+      "degenerate": "A zero-width interval is conditional on these groups, not proof of population invariance"
+    },
+    "secondary": {
+      "metrics": [
+        "SemV",
+        "SemR",
+        "SemJ",
+        "StrictEM pair-complete accuracy",
+        "FR",
+        "FA",
+        "invalid-step accuracy on all gold-invalid inputs",
+        "JSON syntax",
+        "typed schema",
+        "internal consistency",
+        "unscored validity",
+        "unusable records",
+        "token-limit hits",
+        "record/judgment C-W-U joint table",
+        "correct-to-wrong",
+        "wrong-to-correct",
+        "unscored transitions"
+      ],
+      "metric_gap": "(SemR_off - SemR_clean) - (SemV_off - SemV_clean), paired per protocol, for each fixed intervention and checkpoint",
+      "length_effect": "Difference of intervention effects at length8 minus length4 within same protocol, exploratory; events/paths/mutation positions differ, not pure length causation",
+      "heterogeneity": "seed46 contrast minus seed44 contrast using shared protocol samples; fixed-checkpoint difference only",
+      "not_defined": [
+        "D",
+        "Q4",
+        "state-history quartet margins"
+      ],
+      "equivalence": "No validity-stability claim based on nonsignificance; no equivalence margin specified"
+    },
+    "denominators": {
+      "overall": 768,
+      "per_length": 384,
+      "FR": 384,
+      "FA": 384,
+      "pairs": 384,
+      "per_length_FR_FA": 192,
+      "failure_policy": "Malformed/unscorable outputs stay in all-input accuracy denominators as failures; U separate from usable wrong. FR/FA use all gold-valid/gold-invalid, with U separately counted.",
+      "missing_jobs": "Do not analyze or drop missing outputs. Resume exact configuration; unrecoverable generation failure is reported as incomplete, not an invented prediction.",
+      "retries": "Engineering/runtime failures only; never retry to select a better semantic answer"
+    },
+    "reporting": [
+      "Main table: two checkpoints x five conditions, StrictEM/SemV/SemR/FR/FA with counts",
+      "Main forest plot: four primary StrictEM effects and 98.75% intervals",
+      "Secondary joint errors, metric gaps, lengths and changed cases; include null/adverse/control-dominant results",
+      "E2 remains its original confirmation; E3 remains retrospective exploratory; N1 reported separately"
+    ],
+    "scope": [
+      "Structural-extension distribution: 8 states, 11 transitions, branch/self-loop/backward/extra-edge motif; not three old families",
+      "No whole-graph signatures or named task matches in declared source pool; not proof of absent pretraining/tuning exposure or shared subgraphs",
+      "Connectivity, rule count, event assignment and prompt size differ; not a single-factor topology test",
+      "Two selected fixed checkpoints; no claim of independent training draws or five-checkpoint replication"
+    ],
+    "stopping": "Generate exactly 7680 formal outputs. No interim hypothesis decisions, outcome-based protocol filtering, control reselection, or post-result sample expansion.",
+    "precision": {
+      "method": "Normal approximation z * assumed protocol-contrast SD / sqrt(N). Equal stratum SD assumed; not a power or coverage guarantee.",
+      "no_model_results_read": true,
+      "z": 2.4977054744123737,
+      "selected_groups": 96,
+      "reason": "Fixed 96-group budget; full audited candidate pool. No outcome-based enlargement.",
+      "scenarios": [
+        {
+          "groups": 96,
+          "assumed_group_contrast_sd_pp": 10,
+          "approx_half_width_pp": 2.549209975027709
+        },
+        {
+          "groups": 96,
+          "assumed_group_contrast_sd_pp": 20,
+          "approx_half_width_pp": 5.098419950055418
+        },
+        {
+          "groups": 96,
+          "assumed_group_contrast_sd_pp": 30,
+          "approx_half_width_pp": 7.647629925083128
+        },
+        {
+          "groups": 96,
+          "assumed_group_contrast_sd_pp": 50,
+          "approx_half_width_pp": 12.746049875138546
+        },
+        {
+          "groups": 192,
+          "assumed_group_contrast_sd_pp": 10,
+          "approx_half_width_pp": 1.8025636600104824
+        },
+        {
+          "groups": 192,
+          "assumed_group_contrast_sd_pp": 20,
+          "approx_half_width_pp": 3.605127320020965
+        },
+        {
+          "groups": 192,
+          "assumed_group_contrast_sd_pp": 30,
+          "approx_half_width_pp": 5.407690980031448
+        },
+        {
+          "groups": 192,
+          "assumed_group_contrast_sd_pp": 50,
+          "approx_half_width_pp": 9.012818300052412
+        },
+        {
+          "groups": 384,
+          "assumed_group_contrast_sd_pp": 10,
+          "approx_half_width_pp": 1.2746049875138545
+        },
+        {
+          "groups": 384,
+          "assumed_group_contrast_sd_pp": 20,
+          "approx_half_width_pp": 2.549209975027709
+        },
+        {
+          "groups": 384,
+          "assumed_group_contrast_sd_pp": 30,
+          "approx_half_width_pp": 3.823814962541564
+        },
+        {
+          "groups": 384,
+          "assumed_group_contrast_sd_pp": 50,
+          "approx_half_width_pp": 6.373024937569273
+        }
+      ],
+      "limits": "SD is unknown for this new distribution. 192/384 are ungenerated sensitivity scenarios. No minimum effect or stability/equivalence claim is guaranteed."
+    },
+    "runtime_pending": [
+      "Bind executable runner and full raw-output scorer/analyzer hashes to this immutable plan",
+      "Fresh base-shard and adapter hashes, same-checkpoint layer identity, actual effective LoRA scaling",
+      "Fresh input token IDs must match frozen hashes; no references passed to model",
+      "Separate predeclared original engineering pairs, not N1 confirmation rows; clean/repeat/noop, three controls/target off-repeat, restore, cached positions, base projection retained",
+      "No N1 outcome reviewed before all bindings and engineering checks pass"
+    ],
+    "full_analyzer_implementation_bound": false,
+    "runner_bound": false,
+    "runtime_preflight_passed": false,
+    "ready_for_inference": false
+  }
+}

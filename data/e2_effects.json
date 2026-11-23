@@ -1,0 +1,257 @@
+{
+  "provenance": {
+    "source_archive": "a5_e2_paper_materials.zip",
+    "archive_sha256": "06a2c6f3417e96bb90f2dbdfde9c4966d39e3cb765fa1dc6996c3f9c4703e00d",
+    "source_member": "sources/run/analysis.json",
+    "source_member_sha256": "70a67cd461543400c98169f9a24b5257e46417dca613c8bd3b4687990ba28d30",
+    "source_status": "COMPLETE_FROZEN_CONFIRMATION_ANALYSIS",
+    "plan_hash": "01c054c93282d32ebc6742a5bcc55e3a42b35faff7643bcc7df721b65d164aa8",
+    "config_hash": "67aa7b54a6a6f72d1d3b9b63460c2e6d8e40cfe30ddc20c6d3eb43cb6a47509a",
+    "protocol_groups": 192,
+    "inputs_per_condition": 768,
+    "complete_generations": 18432,
+    "condition_combinations": 24,
+    "bootstrap": {
+      "unit": "Protocol quartet",
+      "method": "Paired unstratified percentile bootstrap, linear quantiles",
+      "replicates": 20000,
+      "seed": 2026111102,
+      "group_order": "Sort canonical_family_id; require unique quartet per family and paired lookup/history mapping",
+      "resampling": "One common index draw per replicate across all conditions, arms and checkpoints",
+      "family_size": 4,
+      "family_alpha": 0.05,
+      "per_contrast_two_sided_level": 0.9875,
+      "quantiles": [
+        0.00625,
+        0.99375
+      ],
+      "secondary_intervals": [
+        0.025,
+        0.975
+      ],
+      "multiplicity": "Bonferroni across four primary intervals; approximate bootstrap coverage, not finite-sample guarantee",
+      "scope": "New same-generator protocols conditional on fixed checkpoints and fixed controls; not uncertainty across seeds or control draws"
+    },
+    "note": "Source-reported paired intervals retained without recomputation by this export script. Primary family has four contrasts. Secondary intervals are descriptive and unadjusted. All inputs remain in accuracy denominators."
+  },
+  "primary": [
+    {
+      "checkpoint": "seed44",
+      "contrast": "dependence",
+      "mean": 1.0442672024170558,
+      "ci": [
+        0.9679322268192967,
+        1.1204397945354387
+      ],
+      "confidence_level": 0.9875,
+      "units": "natural_log_probability_difference",
+      "direction": "clean_minus_target_off"
+    },
+    {
+      "checkpoint": "seed44",
+      "contrast": "excess_over_controls",
+      "mean": 0.7504972782399919,
+      "ci": [
+        0.6863151000295246,
+        0.8144064283412364
+      ],
+      "confidence_level": 0.9875,
+      "units": "natural_log_probability_difference",
+      "direction": "target_effect_minus_mean_control_effect"
+    },
+    {
+      "checkpoint": "seed46",
+      "contrast": "dependence",
+      "mean": 0.9948723812898,
+      "ci": [
+        0.9066550153307618,
+        1.0843796684406708
+      ],
+      "confidence_level": 0.9875,
+      "units": "natural_log_probability_difference",
+      "direction": "clean_minus_target_off"
+    },
+    {
+      "checkpoint": "seed46",
+      "contrast": "excess_over_controls",
+      "mean": 0.6422760652171241,
+      "ci": [
+        0.5506410058484308,
+        0.7322278507260811
+      ],
+      "confidence_level": 0.9875,
+      "units": "natural_log_probability_difference",
+      "direction": "target_effect_minus_mean_control_effect"
+    }
+  ],
+  "secondary_target_off": [
+    {
+      "checkpoint": "seed44",
+      "task": "lookup",
+      "condition": "target_off",
+      "metric": "StrictEM",
+      "mean": -2.2135416666666665,
+      "ci": [
+        -3.3854166666666665,
+        -1.171875
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed44",
+      "task": "lookup",
+      "condition": "target_off",
+      "metric": "SemV",
+      "mean": 0.0,
+      "ci": [
+        -0.390625,
+        0.390625
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed44",
+      "task": "lookup",
+      "condition": "target_off",
+      "metric": "SemR",
+      "mean": -2.0833333333333335,
+      "ci": [
+        -3.125,
+        -1.171875
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed44",
+      "task": "history",
+      "condition": "target_off",
+      "metric": "StrictEM",
+      "mean": 0.0,
+      "ci": [
+        -0.6510416666666666,
+        0.6510416666666666
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed44",
+      "task": "history",
+      "condition": "target_off",
+      "metric": "SemV",
+      "mean": -1.4322916666666667,
+      "ci": [
+        -2.734375,
+        -0.2604166666666667
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed44",
+      "task": "history",
+      "condition": "target_off",
+      "metric": "SemR",
+      "mean": -0.13020833333333334,
+      "ci": [
+        -0.78125,
+        0.5208333333333334
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed46",
+      "task": "lookup",
+      "condition": "target_off",
+      "metric": "StrictEM",
+      "mean": -2.4739583333333335,
+      "ci": [
+        -3.6458333333333335,
+        -1.4322916666666667
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed46",
+      "task": "lookup",
+      "condition": "target_off",
+      "metric": "SemV",
+      "mean": -0.2604166666666667,
+      "ci": [
+        -0.78125,
+        0.2604166666666667
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed46",
+      "task": "lookup",
+      "condition": "target_off",
+      "metric": "SemR",
+      "mean": -1.953125,
+      "ci": [
+        -3.125,
+        -0.9114583333333334
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed46",
+      "task": "history",
+      "condition": "target_off",
+      "metric": "StrictEM",
+      "mean": 3.3854166666666665,
+      "ci": [
+        1.953125,
+        4.947916666666667
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed46",
+      "task": "history",
+      "condition": "target_off",
+      "metric": "SemV",
+      "mean": 0.390625,
+      "ci": [
+        -1.0416666666666667,
+        1.8229166666666667
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    },
+    {
+      "checkpoint": "seed46",
+      "task": "history",
+      "condition": "target_off",
+      "metric": "SemR",
+      "mean": 2.4739583333333335,
+      "ci": [
+        0.9114583333333334,
+        4.166666666666667
+      ],
+      "confidence_level": 0.95,
+      "units": "percentage_points",
+      "direction": "intervention_minus_clean"
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+{
+  "plan_hash": "01c054c93282d32ebc6742a5bcc55e3a42b35faff7643bcc7df721b65d164aa8",
+  "plan": {
+    "stage": "E2_confirmation_analysis_plan",
+    "status": "PLAN_FROZEN_RUNNER_PENDING",
+    "script_sha256": "a9754d61b3422234787ff20fdd6fc59f01a170008a1a37824cda503a74426e6e",
+    "helper_sha256": {
+      "A5_E1_run_pilot_v2.py": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473",
+      "A5_E0_3_runtime_check_v2.py": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12",
+      "A5_E0_2b_score_audit.py": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+      "A5_E1_analyze_pilot.py": "05fbb675cd6d4a71980eafb895231c6ffeb889de5e04b7e4b8d995873a3810d1",
+      "A5_E2_prepare_data.py": "0313e0778debe7b4519f830ead1ffd0322287d228d3a47874a91de017487960d",
+      "A5_E1_build_pilot.py": "70548fb3d432384bcd50503a8cebbc28ad3662dd905ccaebca50728d325b91de",
+      "A5_E1_build_lookup_control.py": "061c8bc197746e0f0738055d8fd611c27970ca1950cd27dfcc8797292e5654d1",
+      "A5_E2_run_baseline.py": "66b84b5a1c7e70a1f048e18730a284acd8ba41b9da3526acbd26791ce73feb25",
+      "A5_E2_scan_layer_groups.py": "d416ad17b9713128cd296b30f312c2a3957e73875b172b11af0c4e4603d794c5",
+      "A5_E2_scan_individual_layers.py": "a23bb096f00d86a4661f96d7492f1b7a274a5295e91dc53a92c988d8b2c346d3",
+      "A5_E2_scan_projections.py": "6f8bd5fe09de7106b5142d3a2605523aee736a22d378c0a1c067040bdfc2cd60"
+    },
+    "projection_run": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f_baseline_v1_coarse_v1_fine_v1_projections_v1",
+    "projection_config_hash": "898abff2ffb887df72fd6c5cb99d4e35ba01444f8732ce0b8f2f973bc2b19911",
+    "source_manifest_hash": "8992b8d7e8986c665bdc42bc482dca750c841c4946bc521701194e82d31fb96e",
+    "selection": {
+      "component": "L18_o_proj",
+      "layer": 18,
+      "projection": "o_proj",
+      "per_model_winner": {
+        "seed44": "L18_o_proj",
+        "seed46": "L18_o_proj"
+      },
+      "selection_rule": "Common top positive full-candidate lookup E projection across both discovery seeds",
+      "tie_break": "Lower layer index then lexical projection name",
+      "complete_rankings": {
+        "seed44": [
+          {
+            "component": "L18_o_proj",
+            "layer": 18,
+            "projection": "o_proj",
+            "E": 0.9570292135079702,
+            "delta_B": 0.12955638269583383,
+            "boolean_E": 0.9752603832251315,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.6770833333333334
+          },
+          {
+            "component": "L13_o_proj",
+            "layer": 13,
+            "projection": "o_proj",
+            "E": 0.5706299146016439,
+            "delta_B": 0.28987212975819904,
+            "boolean_E": 0.5104166803325848,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.6979166666666666
+          },
+          {
+            "component": "L21_o_proj",
+            "layer": 21,
+            "projection": "o_proj",
+            "E": 0.4746330479780833,
+            "delta_B": 0.29591109851996106,
+            "boolean_E": 0.4257812486635781,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.7083333333333334
+          },
+          {
+            "component": "L21_q_proj",
+            "layer": 21,
+            "projection": "q_proj",
+            "E": 0.28876814246177673,
+            "delta_B": -0.05548453827699026,
+            "boolean_E": 0.1809896133026451,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.6979166666666666
+          },
+          {
+            "component": "L21_v_proj",
+            "layer": 21,
+            "projection": "v_proj",
+            "E": 0.276372492313385,
+            "delta_B": 0.1834337611993154,
+            "boolean_E": 0.22916667842440575,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.7083333333333334
+          },
+          {
+            "component": "L18_v_proj",
+            "layer": 18,
+            "projection": "v_proj",
+            "E": 0.14127485950787863,
+            "delta_B": 0.019856169819831848,
+            "boolean_E": 0.13020834183491084,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.6979166666666666
+          },
+          {
+            "component": "L13_v_proj",
+            "layer": 13,
+            "projection": "v_proj",
+            "E": 0.08951587478319804,
+            "delta_B": 0.13883347809314728,
+            "boolean_E": 0.059895823561153826,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.71875
+          },
+          {
+            "component": "L21_k_proj",
+            "layer": 21,
+            "projection": "k_proj",
+            "E": 0.06933911641438802,
+            "delta_B": -0.008299012978871664,
+            "boolean_E": 0.05468751348342712,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.6875
+          },
+          {
+            "component": "L18_k_proj",
+            "layer": 18,
+            "projection": "k_proj",
+            "E": 0.04850123325983683,
+            "delta_B": -0.09163481990496318,
+            "boolean_E": 0.03125001034480116,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.6979166666666666
+          },
+          {
+            "component": "L18_q_proj",
+            "layer": 18,
+            "projection": "q_proj",
+            "E": 0.03319977720578512,
+            "delta_B": 0.04003723959128062,
+            "boolean_E": 0.09895834066653227,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.7083333333333334
+          },
+          {
+            "component": "L13_q_proj",
+            "layer": 13,
+            "projection": "q_proj",
+            "E": -0.014642645915349325,
+            "delta_B": 0.09782235324382782,
+            "boolean_E": -0.01302079148463046,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.71875
+          },
+          {
+            "component": "L13_k_proj",
+            "layer": 13,
+            "projection": "k_proj",
+            "E": -0.07226350903511047,
+            "delta_B": 0.04231897493203481,
+            "boolean_E": -0.028645844485763423,
+            "Q4_clean": 0.7083333333333334,
+            "Q4_off": 0.7083333333333334
+          }
+        ],
+        "seed46": [
+          {
+            "component": "L18_o_proj",
+            "layer": 18,
+            "projection": "o_proj",
+            "E": 0.9074786106745402,
+            "delta_B": -0.13317575057347616,
+            "boolean_E": 0.8593749689466922,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.6354166666666666
+          },
+          {
+            "component": "L13_o_proj",
+            "layer": 13,
+            "projection": "o_proj",
+            "E": 0.8508566121260325,
+            "delta_B": 0.2838258296251297,
+            "boolean_E": 0.795572962400974,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.59375
+          },
+          {
+            "component": "L13_v_proj",
+            "layer": 13,
+            "projection": "v_proj",
+            "E": 0.26591795682907104,
+            "delta_B": 0.07436458269755046,
+            "boolean_E": 0.28645834660446123,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L21_o_proj",
+            "layer": 21,
+            "projection": "o_proj",
+            "E": 0.23736279209454855,
+            "delta_B": 0.0034485608339309692,
+            "boolean_E": 0.28385419043136917,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L18_v_proj",
+            "layer": 18,
+            "projection": "v_proj",
+            "E": 0.2034365733464559,
+            "delta_B": 0.03433539470036825,
+            "boolean_E": 0.17578123963468487,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L21_v_proj",
+            "layer": 21,
+            "projection": "v_proj",
+            "E": 0.168641597032547,
+            "delta_B": 0.013683095574378967,
+            "boolean_E": 0.16927082641844957,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L21_q_proj",
+            "layer": 21,
+            "projection": "q_proj",
+            "E": 0.16027188301086426,
+            "delta_B": -0.12493907411893208,
+            "boolean_E": 0.20182295115758553,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.6354166666666666
+          },
+          {
+            "component": "L13_q_proj",
+            "layer": 13,
+            "projection": "q_proj",
+            "E": 0.07617886861165364,
+            "delta_B": 0.13607182105382284,
+            "boolean_E": 0.1276041212618321,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L21_k_proj",
+            "layer": 21,
+            "projection": "k_proj",
+            "E": 0.061215996742248535,
+            "delta_B": 0.00847273071606954,
+            "boolean_E": 0.08984375397638071,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L18_q_proj",
+            "layer": 18,
+            "projection": "q_proj",
+            "E": 0.014639019966125488,
+            "delta_B": -0.013514121373494467,
+            "boolean_E": 0.06901039784210579,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.625
+          },
+          {
+            "component": "L13_k_proj",
+            "layer": 13,
+            "projection": "k_proj",
+            "E": 0.0026127596696217856,
+            "delta_B": 0.026371295253435772,
+            "boolean_E": 0.0716145791322133,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.6354166666666666
+          },
+          {
+            "component": "L18_k_proj",
+            "layer": 18,
+            "projection": "k_proj",
+            "E": -0.00293537974357605,
+            "delta_B": -0.12223622699578603,
+            "boolean_E": 0.041666659763222036,
+            "Q4_clean": 0.6354166666666666,
+            "Q4_off": 0.6354166666666666
+          }
+        ]
+      },
+      "scope": "Only the projections in the discovery-selected layer union; not a whole-model ranking"
+    },
+    "controls": {
+      "pool_layers_zero_based": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "projection": "o_proj",
+      "random_seed": 2026111101,
+      "sampling": "Python random.Random(seed).sample(sorted_pool, 3), without replacement",
+      "draw_order": [
+        16,
+        12,
+        15
+      ],
+      "execution_order": [
+        12,
+        15,
+        16
+      ],
+      "components": [
+        "L12_o_proj",
+        "L15_o_proj",
+        "L16_o_proj"
+      ],
+      "selection_uses_scores": false,
+      "reroll_after_scores": false,
+      "matching": "Same projection type, adapter rank and one-module intervention; within the scanned middle-layer band",
+      "not_matched": [
+        "Exact layer location",
+        "Learned update norm",
+        "Activation magnitude"
+      ],
+      "claim_limit": "Comparison is conditional on these three fixed controls, not all model components or all random draws"
+    },
+    "conditions": [
+      {
+        "name": "clean",
+        "targets": [],
+        "scale_factor": 1.0,
+        "candidate_scoring": true,
+        "full_native_generation": true,
+        "positions": "All token positions, including cached generation"
+      },
+      {
+        "name": "target_off",
+        "targets": [
+          {
+            "layer": 18,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0,
+        "candidate_scoring": true,
+        "full_native_generation": true,
+        "positions": "All token positions, including cached generation"
+      },
+      {
+        "name": "target_half",
+        "targets": [
+          {
+            "layer": 18,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.5,
+        "candidate_scoring": true,
+        "full_native_generation": true,
+        "positions": "All token positions, including cached generation"
+      },
+      {
+        "name": "control_L12_off",
+        "targets": [
+          {
+            "layer": 12,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0,
+        "candidate_scoring": true,
+        "full_native_generation": true,
+        "positions": "All token positions, including cached generation"
+      },
+      {
+        "name": "control_L15_off",
+        "targets": [
+          {
+            "layer": 15,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0,
+        "candidate_scoring": true,
+        "full_native_generation": true,
+        "positions": "All token positions, including cached generation"
+      },
+      {
+        "name": "control_L16_off",
+        "targets": [
+          {
+            "layer": 16,
+            "projection": "o_proj"
+          }
+        ],
+        "scale_factor": 0.0,
+        "candidate_scoring": true,
+        "full_native_generation": true,
+        "positions": "All token positions, including cached generation"
+      }
+    ],
+    "models": [
+      "seed44",
+      "seed46"
+    ],
+    "arms": [
+      "lookup",
+      "history"
+    ],
+    "data_dir": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f",
+    "data_design_sha256": "34043027363ad0217fca6f30c275c8e61bbfb2829b4c6c20aeebc949e3aee470",
+    "data_ready_sha256": "ddad5a6d6a7922086d7f60ac61c8dbac383f019313fd8e3017b497f1cf379110",
+    "confirmation_files_expected_sha256": {
+      "confirmation/history/inputs.jsonl": "d567bef0c76bfc3b1d14769aa2718085070873b255f5b03ee03a828fb56ba1f7",
+      "confirmation/history/tokenization.json": "82a9f089565fd87337cf4f7d3626e305df714a89568f50b3b0b3f0098e4ad67d",
+      "confirmation/history/manifest.json": "b5bf897053c02c456419706cd1f30dcd1effdd60cef2bc9d61680ddf025e2a40",
+      "confirmation/lookup/inputs.jsonl": "85524b1d3ded61bea5db12e881617214d38faf9bd910a87d2405dc5987804972",
+      "confirmation/lookup/tokenization.json": "21edcae84ca90a071906237a2d5371b2e81e59681989f1e041f7d14104a66c90",
+      "confirmation/lookup/manifest.json": "a8a00ad168fb6666eb741812c74b77bfe95327ab3cedb1dde42e794c5bcd27a9"
+    },
+    "confirmation_file_content_hash_verified_this_stage": false,
+    "confirmation_inputs_read": false,
+    "confirmation_inference_performed": false,
+    "runtime_reference": {
+      "script_sha256": "66b84b5a1c7e70a1f048e18730a284acd8ba41b9da3526acbd26791ce73feb25",
+      "runtime_sha256": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12",
+      "scorer_sha256": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+      "model_path": "/root/autodl-tmp/models/Qwen3-8B",
+      "base_weights": {
+        "model-00001-of-00005.safetensors": {
+          "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+          "bytes": 3996250744,
+          "mtime_ns": 1787301736934501945
+        },
+        "model-00002-of-00005.safetensors": {
+          "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+          "bytes": 3993160032,
+          "mtime_ns": 1787301967413844359
+        },
+        "model-00003-of-00005.safetensors": {
+          "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+          "bytes": 3959604768,
+          "mtime_ns": 1787302194373284577
+        },
+        "model-00004-of-00005.safetensors": {
+          "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+          "bytes": 3187841392,
+          "mtime_ns": 1787302377618079509
+        },
+        "model-00005-of-00005.safetensors": {
+          "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+          "bytes": 1244659840,
+          "mtime_ns": 1787302450752886390
+        }
+      },
+      "small_model_files": {
+        "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "adapters": {
+        "seed44": {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44",
+          "weight_sha256": "5ebd78e09d2542ffa191b0609391c15c7c0e94d4e68725d18301d8513b7575d7",
+          "config_sha256": "df72adf7787e54f76b01f5a594a614def75ef42211013304f5c3e981fdeb81d0"
+        },
+        "seed46": {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46",
+          "weight_sha256": "6d279752c41df7588f55ecd13a379048070024b89baae3e39527ccb66ee83b48",
+          "config_sha256": "0833515b9195463dd69d46a633ab96fa32c9b8cd2ec00aae6cc02519d4ca9388"
+        }
+      },
+      "models": [
+        "seed44",
+        "seed46"
+      ],
+      "packages": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.6.0",
+        "peft": "0.18.1",
+        "bitsandbytes": "0.50.2",
+        "accelerate": "1.11.0"
+      },
+      "expected_attention_backend": "sdpa",
+      "quantization": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "generation_config": {
+        "max_length": null,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": true,
+        "num_beams": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.6.0"
+      },
+      "max_length": 1024,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "seed_for_runtime": 0,
+      "e0_report_sha256": "34e981ecf590f7104e4873c625327ddbb3dfff8f1837bfda470b05e04f154932",
+      "samples": 384,
+      "no_hooks": true,
+      "score_policy": {
+        "strict_native": "Frozen audited schema, all-input denominators",
+        "semantic_native": "Unchanged E1 compatibility mapping; no repair",
+        "diagnostic": "Full true,/false, continuation; Boolean-token secondary",
+        "statistics": "Discovery description only; no confirmation or component selection",
+        "lookup_D": "Explicit state rule lookup; not inferred-history sensitivity"
+      },
+      "stage": "E2_discovery_baseline",
+      "helper_hashes": {
+        "A5_E1_run_pilot_v2.py": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473",
+        "A5_E0_3_runtime_check_v2.py": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12",
+        "A5_E0_2b_score_audit.py": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+        "A5_E1_analyze_pilot.py": "05fbb675cd6d4a71980eafb895231c6ffeb889de5e04b7e4b8d995873a3810d1",
+        "A5_E2_prepare_data.py": "0313e0778debe7b4519f830ead1ffd0322287d228d3a47874a91de017487960d",
+        "A5_E1_build_pilot.py": "70548fb3d432384bcd50503a8cebbc28ad3662dd905ccaebca50728d325b91de",
+        "A5_E1_build_lookup_control.py": "061c8bc197746e0f0738055d8fd611c27970ca1950cd27dfcc8797292e5654d1"
+      },
+      "data_dir": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f",
+      "data_design_sha256": "34043027363ad0217fca6f30c275c8e61bbfb2829b4c6c20aeebc949e3aee470",
+      "data_ready_sha256": "ddad5a6d6a7922086d7f60ac61c8dbac383f019313fd8e3017b497f1cf379110",
+      "discovery_files_sha256": {
+        "source_binding.json": "7fa8cb091a32e132427d18fcffdf2cab4656b904f9d99ad4aba672f83094d036",
+        "analysis_plan.json": "037a7d2016ee624d88a5d084e7fc1a266fd962e15feb647b8ee504766d541def",
+        "discovery/lookup/manifest.json": "fd3bb5595f782561cb3ec21cff77c3bef8935076be56f80f9265c1102f5b774d",
+        "discovery/lookup/inputs.jsonl": "de766c81e5b6ceff080a898ee8dcc96f3b6830f309dd6b42037346c86c8ad57e",
+        "discovery/lookup/tokenization.json": "b1e40571a0786bdf03f2e5a6cc564393eb042eca45ceece39128896e8a4e0aa0",
+        "discovery/history/manifest.json": "3c90c8aa2fbcd15b51548a254218959e706cefb17cd988dfa1226b6b80270c46",
+        "discovery/history/inputs.jsonl": "ca9f389a6d6d97d4aa3b61ba4f47bd3ff0d00cfa659db31fb5a09e39b223b561",
+        "discovery/history/tokenization.json": "7bff0a158fceca7727e2ef2a1e0dd24644e07289d868029b2b4be1ab2f47cca7"
+      },
+      "jobs": [
+        "seed44_lookup",
+        "seed44_history",
+        "seed46_lookup",
+        "seed46_history"
+      ],
+      "partition": "discovery",
+      "confirmation_inference": false,
+      "arm_order": [
+        "lookup",
+        "history"
+      ],
+      "max_log_interval": 16,
+      "first_sample_repeat_check": true
+    },
+    "sample_design": {
+      "quartets_per_arm": 192,
+      "inputs_per_arm": 768,
+      "valid_per_arm": 384,
+      "invalid_per_arm": 384,
+      "conditions_per_model_arm": 6,
+      "jobs": 24,
+      "planned_native_generations": 18432,
+      "planned_candidate_pairs": 18432,
+      "subsampling": false,
+      "model_based_input_selection": false,
+      "unit": "Canonical protocol instance: keep four cells, paired arms, all conditions and seeds together"
+    },
+    "primary_analysis": {
+      "contrasts": [
+        {
+          "id": "seed44_dependence",
+          "model": "seed44",
+          "arm": "lookup",
+          "expected_direction": "positive"
+        },
+        {
+          "id": "seed44_excess_over_controls",
+          "model": "seed44",
+          "arm": "lookup",
+          "expected_direction": "positive"
+        },
+        {
+          "id": "seed46_dependence",
+          "model": "seed46",
+          "arm": "lookup",
+          "expected_direction": "positive"
+        },
+        {
+          "id": "seed46_excess_over_controls",
+          "model": "seed46",
+          "arm": "lookup",
+          "expected_direction": "positive"
+        }
+      ],
+      "dependence": "Per quartet D_clean - D_target_off; then average over 192 protocol instances",
+      "excess_over_controls": "Per quartet (D_clean-D_target_off) minus mean of the three (D_clean-D_control_off)",
+      "control_aggregation": "Equal-weight mean of the three fixed controls, never the least disruptive control",
+      "no_pooling_seeds": true,
+      "no_normalization_by_Dclean": true,
+      "bootstrap": {
+        "unit": "Protocol quartet",
+        "method": "Paired unstratified percentile bootstrap, linear quantiles",
+        "replicates": 20000,
+        "seed": 2026111102,
+        "group_order": "Sort canonical_family_id; require unique quartet per family and paired lookup/history mapping",
+        "resampling": "One common index draw per replicate across all conditions, arms and checkpoints",
+        "family_size": 4,
+        "family_alpha": 0.05,
+        "per_contrast_two_sided_level": 0.9875,
+        "quantiles": [
+          0.00625,
+          0.99375
+        ],
+        "secondary_intervals": [
+          0.025,
+          0.975
+        ],
+        "multiplicity": "Bonferroni across four primary intervals; approximate bootstrap coverage, not finite-sample guarantee",
+        "scope": "New same-generator protocols conditional on fixed checkpoints and fixed controls; not uncertainty across seeds or control draws"
+      },
+      "decision": "Assess each primary contrast using adjusted lower bound >0. Claim cross-seed dependence only if both dependence contrasts pass; stronger-than-fixed-controls only if both excess contrasts pass.",
+      "otherwise": "Report effect estimates and uncertainty; no replacement target, new threshold, additional confirmatory samples or control redraw"
+    },
+    "secondary_analysis": {
+      "metrics": [
+        "D_clean and D_intervened",
+        "B and delta_B",
+        "Boolean-token D and E",
+        "Diagnostic Q4",
+        "JSON syntax",
+        "typed schema",
+        "internal consistency",
+        "validity accuracy",
+        "state-record accuracy",
+        "first-invalid-step accuracy among gold invalid",
+        "strict complete EM",
+        "paired complete EM",
+        "semantic compatibility scores",
+        "FR/gold-valid",
+        "FA/gold-invalid",
+        "unscored valid and invalid outputs",
+        "correct-record/wrong-judgment rate",
+        "generation budget hits"
+      ],
+      "native_scoring": "Unchanged E0 scorer.score_one/aggregate and E1 semantic_fields; no repairs or dropped malformed outputs",
+      "native_differences": "Each intervention minus clean on aligned inputs; report absolute metrics, pp differences and protocol-paired 95% descriptive intervals",
+      "dose": "Target scaling 1, 0.5, 0; intermediate direction descriptive, no post-hoc response-curve fitting",
+      "history": "Matched secondary transfer/side-effect arm; low baseline limits interpretation",
+      "subgroups": "Source step 2/4/8 descriptive only, not pure length effects",
+      "multiplicity": "Secondary intervals are descriptive; do not promote a favorable endpoint to the primary test",
+      "repair_claim": "This is a dependence experiment. Candidate E or reduced FR alone cannot establish improved state tracking."
+    },
+    "execution": {
+      "model_order": [
+        "seed44",
+        "seed46"
+      ],
+      "arm_order": [
+        "lookup",
+        "history"
+      ],
+      "condition_order": [
+        "clean",
+        "target_off",
+        "target_half",
+        "control_L12_off",
+        "control_L15_off",
+        "control_L16_off"
+      ],
+      "row_order": "Frozen inputs.jsonl order",
+      "generation": "Original greedy full task output; max_length=1024, max_new_tokens=256, no thinking",
+      "engineering": [
+        "Use fixed discovery-ID quartet, never select engineering inputs from confirmation",
+        "Clean replay and source projection target parity on discovery",
+        "Scaling 1 no-op; exact module addressing and exception-safe restoration",
+        "Candidate-only parity with full scorer; generation cache behavior; restoration",
+        "Engineering can diagnose numerical failures, not tune scientific selection"
+      ],
+      "failures": "Stop on numerical, provenance or infrastructure failure; preserve samples and resume exact settings. Malformed model text is an observed outcome and remains scored.",
+      "no_optional_stopping": "Finish every frozen condition. Incomplete runs reported incomplete, not used to adjust plan",
+      "before_confirmation": "Bind tested runner/analyzer file hashes to this plan hash and write implementation receipt before opening confirmation inputs; verify reserved hashes only after that receipt",
+      "no_original_marker_edit": true,
+      "no_automatic_gpu_launch": true
+    },
+    "budget": {
+      "seconds_extrapolated_from_clean_discovery_generation": 53299.63135533035,
+      "hours_extrapolated": 14.80545315425843,
+      "interpretation": "Planning estimate only: clean discovery mean seconds times confirmation workload; excludes engineering and possible intervention length changes"
+    },
+    "limitations": [
+      "Exploratory target selection completed before confirmation inference; not an externally registered preregistration",
+      "Selection includes only discovery-selected layers/projections, not exhaustive whole-model search",
+      "New protocol instances of same generator motif; no novel-motif or pure-length generalization claim",
+      "Two checkpoints selected for known behavior; not a training-seed population estimate",
+      "Controls match projection type/rank/module count and layer band, not exact position/update norm/activation scale",
+      "Three control draws do not characterize the full random-control distribution",
+      "LoRA module intervention is not head ablation; all-position effects do not localize computation in time",
+      "No full-circuit, uniqueness, necessary-in-all-contexts or functional-specificity claim"
+    ]
+  },
+  "created_at_utc": "2026-11-11T00:21:35.978131+00:00"
+}

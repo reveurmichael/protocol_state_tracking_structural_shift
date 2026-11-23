@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "archive_sha256": "8c9022cd8454290871ea90fb5a46e4ffa86667c15687ad6a17ce378bb93cccb5",
+  "config_hash": "e3b1f0aab02ac2573901c4ae760a0d8c98f680e759ef015f202d7d1e0f29be63",
+  "plan_hash": "9639a355bce819bf05e701fca3744ca6fbb83beca778bf5ec04c229735faed08",
+  "raw_outputs_rescored": 6240,
+  "sample_file_hashes_verified": 6240,
+  "preflight_file_hashes_verified": 158,
+  "bootstrap_replicates_per_model_split": 20000,
+  "bootstrapped_metrics": 66,
+  "maximum_interval_reproduction_error_pp": 0,
+  "descriptive_condition_slice_checks": 116,
+  "selected_cases": {
+    "seed44": {
+      "count": 76,
+      "first": "v2_p_0006_pair_002_valid"
+    },
+    "seed46": {
+      "count": 21,
+      "first": "v2_p_0027_pair_004_invalid"
+    }
+  },
+  "source_metric_mismatch": false,
+  "caveats": [
+    "Length is nested in Family and derived without inference.",
+    "Definitions.slices metadata describes Length as point only, but frozen analyzer actually computes its reproducible exploratory protocol-paired 95 percent intervals.",
+    "No E3 module controls; only two fixed checkpoints; previously studied inputs; not independent confirmation.",
+    "E2 D clean-minus-off and E3 percentage point off-minus-clean have opposite direction and distinct units.",
+    "Cannot infer checkpoint/split differences from significance versus non-significance.",
+    "SemR uses frozen compatibility scoring; do not call it internal field consistency."
+  ],
+  "docx_numeric_cells_compared": 228,
+  "new_main_result_tables_checked": [
+    "English",
+    "Chinese"
+  ],
+  "main_claim_review": "PASS"
+}

@@ -1,0 +1,58 @@
+{
+  "original_summary_sources": [
+    {
+      "source": "output/n2_n3_paper_final/verified_download_ish4o2wu/n2_clean_extension_kp7b7uue_v1/analysis.json",
+      "sha256": "8539d86a7501b6fbfbeaecedd9c646b9c08a003f5df42e4a2b163f7e411b82b4",
+      "bytes": 3117014
+    },
+    {
+      "source": "output/n1_paper_final/verified_download_fd0rb6zr/n1_execution_mwitfq_v1/analysis.json",
+      "sha256": "c2b884eaae0fc7cef8d251bf791fd9f41862414c2bc53995a1f2f554d7e585ad",
+      "bytes": 5498314
+    },
+    {
+      "source": "output/n2_n3_paper_final/verified_download_ish4o2wu/n3_id_sensitivity_5iv46sta/report.json",
+      "sha256": "af58fde69243caf361cd054d4e3f17b2351cc59adfff6dd0eb382cd3e66db97e",
+      "bytes": 968620
+    },
+    {
+      "source": "output/paper_supplement/s2_metric_gap_i2b32enr/report.json",
+      "sha256": "9b08e43cb826103090001451b893ecc30061bef4f531cdea0e1e7deb21f58219",
+      "bytes": 1829168
+    },
+    {
+      "source": "output/n2_n3_paper_final/verified_download_ish4o2wu/n2_clean_extension_kp7b7uue_v1/metrics.csv",
+      "sha256": "c1e4093d29c3f46fcb1eb037998b906f70b063f3470c076e888fe74ba59a0fa3",
+      "bytes": 32299
+    },
+    {
+      "source": "output/n2_n3_paper_final/verified_download_ish4o2wu/n3_id_sensitivity_5iv46sta/metrics.csv",
+      "sha256": "2e7d33e8dd2a0b9afa3fe8cea6871f0b710593fd6442e483b0c566c5bda2fa67",
+      "bytes": 77471
+    },
+    {
+      "source": "output/n2_n3_paper_final/verified_download_ish4o2wu/n3_id_sensitivity_5iv46sta/pair_metrics.csv",
+      "sha256": "fab84864a63298fe6c793000b5a9473a48e5d8109678c4221e3afd2e9985f994",
+      "bytes": 1397
+    },
+    {
+      "source": "output/paper_supplement/s2_metric_gap_i2b32enr/e3_metric_gap.csv",
+      "sha256": "cf5e55687a593f9fe06847a7393458f352984f364ce76f233567e9f1f4a94c2f",
+      "bytes": 1503
+    },
+    {
+      "source": "S1/S2 laboratory summary (2026-11-18)",
+      "sha256": "7dbccf0d514ce2dc27bb9b70c2a19714961a3ba7a9c653a61b05ae59a52a9963",
+      "bytes": 12927,
+      "use": "S1 reported aggregate counts; no new raw-data verification implied."
+    }
+  ],
+  "run_mapping": {
+    "Qwen run 1": "seed42",
+    "Qwen run 2": "seed43",
+    "Qwen run 3": "seed44",
+    "Qwen run 4": "seed45",
+    "Qwen run 5": "seed46"
+  },
+  "note": "These are summary extracts and copies; raw generations remain in the experiment archives. No model inference was run for this package."
+}

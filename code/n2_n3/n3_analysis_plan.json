@@ -1,0 +1,76 @@
+{
+  "plan_hash": "39dac12deccddde4f5f5bd3463d7df336d999b96cb86407d297e60d66e00134f",
+  "plan": {
+    "stage": "N3_posthoc_descriptive_analysis",
+    "models": [
+      "seed42",
+      "seed43",
+      "seed44",
+      "seed45",
+      "seed46"
+    ],
+    "policies": [
+      "original_rows",
+      "task_equal",
+      "class_balanced_task_equal",
+      "exclude_train",
+      "exclude_train_and_dev"
+    ],
+    "first_step_inventory": {
+      "path": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n2_n3_inventory_kp7b7uue/inventory.json",
+      "sha256": "d71a5bc4dbc296a15ab7288120a69601e9e0937684d86bd8b0a3b8b2213d9fa9",
+      "bytes": 490298
+    },
+    "capacity": {
+      "original": {
+        "inputs": 360,
+        "valid": 180,
+        "invalid": 180,
+        "named_tasks": 127,
+        "protocol_IDs": 30,
+        "named_rules": 9,
+        "complete_pairs": 180
+      },
+      "exclude_train": {
+        "inputs": 37,
+        "valid": 6,
+        "invalid": 31,
+        "named_tasks": 32,
+        "protocol_IDs": 13,
+        "named_rules": 6,
+        "complete_pairs": 6
+      },
+      "exclude_train_and_dev": {
+        "inputs": 27,
+        "valid": 0,
+        "invalid": 27,
+        "named_tasks": 27,
+        "protocol_IDs": 12,
+        "named_rules": 6,
+        "complete_pairs": 0
+      },
+      "unique_tasks_by_class": {
+        "valid": 23,
+        "invalid": 104
+      },
+      "semantic_pair_count": 104
+    },
+    "weight_file_sha256": "f6601bd92b20acb781cb18677953ac677461a632ca06aea619c8afea6a523fd5",
+    "selections_sha256": "92318020fc4675c2eebe2f7f7b6ecc4e6c11fd6ac949f74faf5bcfcebe4cd9bc",
+    "helper_hashes": {
+      "A5_N2_N3_inventory.py": "084aca3f22f69f10837501a37e2796b672a2bd2234e71bb0dd1ef9e494dafc35",
+      "A5_S1_analyze_joint_errors.py": "8f06d585c4c3849d669632fa48ceb3a4b932886761d93f5e018164eb4b297e41",
+      "A5_E0_2b_score_audit.py": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+      "A5_E1_run_pilot_v2.py": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473",
+      "A5_N1_inventory.py": "f19b8a09fd3c8fb6d4ed156b72e052366c2a00b3b35a64c096046a5fe77813f7",
+      "A5_N1_audit_overlap.py": "752b72aeb0cd9836ba664208135516dba89a31c03e04efde18c19cb4c2a9b2ca"
+    },
+    "analyzer_sha256": "c8259816aa6cd8d7c88930b83b1682842a45824388dbb54e52d73ac0a4377976",
+    "metric_policy": "StrictEM uses E0.2b; semantic V/R/FR/FA and 9 cells use E1 mapping; strict counterparts retained.",
+    "weighted_denominators": "Exact Fraction masses; fractions are weights, not counts; U retained.",
+    "pair_policy": "Report original180, semantic-pair-equal104, exclude-train complete6, exclude-train-dev0 separately.",
+    "no_intervals_or_significance_tests": true,
+    "known_results": "Original ID results already inspected; post-hoc descriptive analysis, not preregistered confirmation.",
+    "defined_before_this_script_scores_model_answers": true
+  }
+}

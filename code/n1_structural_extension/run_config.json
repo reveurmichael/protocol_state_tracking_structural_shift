@@ -1,0 +1,164 @@
+{
+  "config_hash": "46b7aa2cacafdb551c95ec7b02aff2a87e88be0a048f8f46f6c5d40f3542de66",
+  "configuration": {
+    "stage": "N1_FROZEN_EXECUTION",
+    "version": 1,
+    "plan_hash": "afd79325c9d79fe3420ff782508d8216fd19652d3ff24321e0a07dfacef0fd73",
+    "plan_dir": "/root/autodl-tmp/protocol-state-tracking/outputs/paper_supplement/n1_frozen_mwitfq_x",
+    "helper_dir": "/root/autodl-tmp",
+    "implementation_files": {
+      "A5_N1_execution_common.py": {
+        "path": "/root/autodl-tmp/A5_N1_execution_common.py",
+        "sha256": "11991009b49405e7b178fd102e41d64cbad34b3b46d144b7f5dabd08b6002b7f",
+        "bytes": 16619
+      },
+      "A5_N1_runtime.py": {
+        "path": "/root/autodl-tmp/A5_N1_runtime.py",
+        "sha256": "a9bf6e44a290fb5cfa9bb979c4a16deb8347de837cdb7f3f2195e56b7be038a9",
+        "bytes": 27435
+      },
+      "A5_N1_analyze.py": {
+        "path": "/root/autodl-tmp/A5_N1_analyze.py",
+        "sha256": "a1e86fdd8d1c36e3ff05607655cf8f788befa6dcb0f577f73498f85bc7e47468",
+        "bytes": 29743
+      },
+      "A5_N1_run.py": {
+        "path": "/root/autodl-tmp/A5_N1_run.py",
+        "sha256": "6b1d12308c56bfc709815533fcded46c2e19bcdfe96e0593dc64dacab5a2864d",
+        "bytes": 9497
+      },
+      "A5_N1_freeze_design.py": {
+        "path": "/root/autodl-tmp/A5_N1_freeze_design.py",
+        "sha256": "10ebf10818f40b1408c7a4aaf3cf6c6bd82e80a687b56dadd1475094db769cc1",
+        "bytes": 34900
+      },
+      "A5_N1_build_feasibility.py": {
+        "path": "/root/autodl-tmp/A5_N1_build_feasibility.py",
+        "sha256": "102be065671f908b67aacd736152bff1a16eff1af0320088b50203fa9d5a32f3",
+        "bytes": 32576
+      },
+      "A5_N1_check_sources_and_tokens_v5.py": {
+        "path": "/root/autodl-tmp/A5_N1_check_sources_and_tokens_v5.py",
+        "sha256": "d8f48a950e699aff70385c84bdb2113cc25c03507f1256269bedbd4d86060cca",
+        "bytes": 68856
+      },
+      "A5_E0_2b_score_audit.py": {
+        "path": "/root/autodl-tmp/A5_E0_2b_score_audit.py",
+        "sha256": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+        "bytes": 20164
+      },
+      "A5_E1_run_pilot_v2.py": {
+        "path": "/root/autodl-tmp/A5_E1_run_pilot_v2.py",
+        "sha256": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473",
+        "bytes": 36771
+      },
+      "A5_E0_3_runtime_check_v2.py": {
+        "path": "/root/autodl-tmp/A5_E0_3_runtime_check_v2.py",
+        "sha256": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12",
+        "bytes": 35801
+      },
+      "A5_E2_scan_layer_groups.py": {
+        "path": "/root/autodl-tmp/A5_E2_scan_layer_groups.py",
+        "sha256": "d416ad17b9713128cd296b30f312c2a3957e73875b172b11af0c4e4603d794c5",
+        "bytes": 29122
+      },
+      "A5_E2_scan_projections.py": {
+        "path": "/root/autodl-tmp/A5_E2_scan_projections.py",
+        "sha256": "6f8bd5fe09de7106b5142d3a2605523aee736a22d378c0a1c067040bdfc2cd60",
+        "bytes": 27437
+      },
+      "A5_E2_run_confirmation.py": {
+        "path": "/root/autodl-tmp/A5_E2_run_confirmation.py",
+        "sha256": "6d2784cd30b7c55ed2f305c1b7191202a79ae6d12790848daf3dbb82ef9d17f9",
+        "bytes": 30316
+      },
+      "A5_E3_runtime_preflight.py": {
+        "path": "/root/autodl-tmp/A5_E3_runtime_preflight.py",
+        "sha256": "5e31010a6954bd772ed779a8cde0c5df1370bce886ccddcb5cdca1d39df2e840",
+        "bytes": 29654
+      }
+    },
+    "engineering_sources": [
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/inputs.jsonl",
+        "bytes": 1343569,
+        "sha256": "b0ca755ba8ce1eccc6d4402b2780ab0761e41b5980a22a1568271d4bdbff2fed"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/references.jsonl",
+        "bytes": 855639,
+        "sha256": "abf7fe58fc99b42d54734f73eab4c9c0b8194f2803e6b28ed92642fa56b296d0"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/length_slice_ids.json",
+        "bytes": 6823,
+        "sha256": "25adf0a4b1bd31a2cb356717febaa5f871b7a2b63ffe6b05fdc86d8aeca27091"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/smoke_ids.json",
+        "bytes": 2091,
+        "sha256": "4b7e1de2e87280e7d2dae0ad41b886d4baf7d403d9cbc0d45107cb43cef73028"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_preflight_6brnct9u/tokenization.json",
+        "sha256": "c3c9fa268b538aaf0280538f61a5124be5c3d51afb32c84c413f29402ecfe7fa",
+        "bytes": 6488619,
+        "exists": true
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44_maxnew256_full_20261027_v1/test_family_ood_predictions.jsonl",
+        "bytes": 888334,
+        "sha256": "f419bf4509eb985638a8d63cfbb6a36f07f10db5fd68e64c278c5ee745856d50"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44_maxnew256_full_20261027_v1/test_id_predictions.jsonl",
+        "bytes": 252112,
+        "sha256": "b3f6bb5c4b49648c748492eccc527044d35cb08be16bb85e5d71bdd1f0b5bfb4"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46_maxnew256_full_20261028_v1/test_family_ood_predictions.jsonl",
+        "bytes": 821463,
+        "sha256": "a022f3d7a917093abca1ceb8a0a03034b0ff53fee16ee52a981de3dfd093ee28"
+      },
+      {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46_maxnew256_full_20261028_v1/test_id_predictions.jsonl",
+        "bytes": 252112,
+        "sha256": "b3f6bb5c4b49648c748492eccc527044d35cb08be16bb85e5d71bdd1f0b5bfb4"
+      }
+    ],
+    "engineering_trace_ids": [
+      "v2_p_0194_pair_001_invalid",
+      "v2_p_0194_pair_001_valid",
+      "v2_p_0139_pair_005_invalid",
+      "v2_p_0139_pair_005_valid",
+      "v2_p_0059_pair_006_invalid",
+      "v2_p_0059_pair_006_valid",
+      "v2_p_0285_pair_006_invalid",
+      "v2_p_0285_pair_006_valid",
+      "v2_p_0201_pair_005_invalid",
+      "v2_p_0201_pair_005_valid",
+      "v2_p_0087_pair_002_invalid",
+      "v2_p_0087_pair_002_valid"
+    ],
+    "engineering_policy": "12 fixed original E3 inputs, all five conditions with repeat/noop/restore; disjoint from formal N1",
+    "models": [
+      "seed44",
+      "seed46"
+    ],
+    "conditions": [
+      "clean",
+      "target_off",
+      "control_L12_off",
+      "control_L15_off",
+      "control_L16_off"
+    ],
+    "formal_output_count": 7680,
+    "formal_inference_allowed_only_after_both_engineering_receipts": true,
+    "analysis_implementation": "All-input raw re-scoring; primary and secondary protocol-stratified paired intervals",
+    "numpy_version": "2.4.6",
+    "python_major_minor": [
+      3,
+      11
+    ]
+  }
+}

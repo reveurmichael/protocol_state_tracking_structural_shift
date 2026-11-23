@@ -1,0 +1,5 @@
+archive_contrast,run,comparison,delta_pp,adjusted_CI98_75_lower_pp,adjusted_CI98_75_upper_pp
+seed44_target_minus_clean,3,target_minus_clean,-0.5208333333333333,-1.4322916666666665,0.390625
+seed44_target_minus_control_mean,3,target_minus_control_mean,-0.17361111111111108,-1.1284722222222219,0.7378472222222223
+seed46_target_minus_clean,5,target_minus_clean,0.9114583333333334,0.26041666666666663,1.8229166666666667
+seed46_target_minus_control_mean,5,target_minus_control_mean,0.13020833333333331,-0.8680555555555556,1.0850694444444442

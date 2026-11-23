@@ -1,0 +1,18 @@
+{
+  "status": "N1_FULL_CONFIRMATION_ANALYZED",
+  "plan_hash": "afd79325c9d79fe3420ff782508d8216fd19652d3ff24321e0a07dfacef0fd73",
+  "config_hash": "46b7aa2cacafdb551c95ec7b02aff2a87e88be0a048f8f46f6c5d40f3542de66",
+  "native_outputs": 7680,
+  "files_sha256": {
+    "run_config.json": "cddad5d200b4ee31e28e16ea7f9e09a7ce87c1ea1e23f3511af85c23b4b722b6",
+    "binding_tests.json": "e8465467dfcf9ed36d493edc773034e6e90088671ea88fce2cee1407725bf6c2",
+    "launch_engineering.json": "1802bc56f336092ec154403d5f4fc5ee6afc37f2f5dbf8129274f29cbbeb6975",
+    "preflight_summary.json": "f8235e994892ed6d041350206b193ab194460c5e0321e202634e2d1b911fe000",
+    "preflight_summary.txt": "ce4ad4036a22d071931fa2c2d48d33f9160f7603f8988790b14bae8633ee3f82",
+    "launch_formal.json": "5a8edf2a7a553c0fcf9a75a50aa34af54e97721b0094b49443630ae2ce16d03d",
+    "scored_outputs.jsonl": "5117d3418aca5792730f484dc0e63c9fa910180ba418e5a2e4d04c3bfa321056",
+    "changed_and_error_cases.jsonl": "354699ff4bde16b747ba20866bc0840f5b34d97af292f5b62a810c37fc59d394",
+    "analysis.json": "c2b884eaae0fc7cef8d251bf791fd9f41862414c2bc53995a1f2f554d7e585ad",
+    "summary.txt": "f7dbc3fb9d4e64578ac56071d6bf27c9414ddc02b94f0150a5f631eaf5fcdfdf"
+  }
+}

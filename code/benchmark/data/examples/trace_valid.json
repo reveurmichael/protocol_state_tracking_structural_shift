@@ -1,0 +1,36 @@
+{
+  "trace_id": "p_0001_t_001",
+  "protocol_id": "p_0001",
+  "initial_state": "S0",
+  "events": ["OPEN", "ACK", "CLOSE"],
+  "states": ["S0", "S1", "S2", "S3"],
+  "steps": [
+    {
+      "step": 1,
+      "event": "OPEN",
+      "state_before": "S0",
+      "state_after": "S1",
+      "legal_actions": ["OPEN"],
+      "is_valid": true
+    },
+    {
+      "step": 2,
+      "event": "ACK",
+      "state_before": "S1",
+      "state_after": "S2",
+      "legal_actions": ["ACK"],
+      "is_valid": true
+    },
+    {
+      "step": 3,
+      "event": "CLOSE",
+      "state_before": "S2",
+      "state_after": "S3",
+      "legal_actions": ["CLOSE"],
+      "is_valid": true
+    }
+  ],
+  "is_valid": true,
+  "first_invalid_step": null,
+  "generator_seed": 2026080802
+}

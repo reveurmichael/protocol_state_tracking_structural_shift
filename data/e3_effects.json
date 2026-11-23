@@ -1,0 +1,714 @@
+{
+  "provenance": {
+    "source": "e3_original_backtest_v1/analysis.json",
+    "source_sha256": "f8f2152e6ebe167e4287a2911e07e44fb5e7292db6831481b1a44acbbd814950",
+    "source_status": "E3_FULL_BACKTEST_ANALYZED",
+    "plan_hash": "9639a355bce819bf05e701fca3744ca6fbb83beca778bf5ec04c229735faed08",
+    "config_hash": "e3b1f0aab02ac2573901c4ae760a0d8c98f680e759ef015f202d7d1e0f29be63",
+    "scope": "Exploratory original-task backtest; not E2 confirmation",
+    "comparison": "target_off minus clean",
+    "units": "percentage_points",
+    "bootstrap": {
+      "unit": "protocol_id within split",
+      "estimator": "Pooled sample/pair rates; protocol cluster bootstrap",
+      "paired": "Same protocol resample for clean and target_off",
+      "replicates": 20000,
+      "seed": 2026111203,
+      "interval": "Exploratory 95% percentile; no confirmatory claims"
+    },
+    "length_relation": "Exact nested Family subset; no additional generation",
+    "note": "All reported paired 95% percentile intervals are retained at source precision. The source metadata labels Length as point-estimate-only, but the frozen analyzer and archived delta results provide exploratory bootstrap intervals; the figure uses those archived intervals. No multiplicity adjustment is applied. Family and Length overlap and are not independent replications."
+  },
+  "effects": [
+    {
+      "checkpoint": "seed44",
+      "split": "test_id",
+      "metric": "StrictEM",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "target_off": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_id",
+      "metric": "SemV",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "target_off": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_id",
+      "metric": "SemR",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "target_off": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_id",
+      "metric": "FR",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_id",
+      "metric": "FA",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_family_ood",
+      "metric": "StrictEM",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 952,
+        "denominator": 1200,
+        "percent": 79.33333333333333
+      },
+      "target_off": {
+        "numerator": 863,
+        "denominator": 1200,
+        "percent": 71.91666666666667
+      },
+      "difference_pp": -7.416666666666657,
+      "interval_95_pp": [
+        -9.749999999999993,
+        -5.249999999999999
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_family_ood",
+      "metric": "SemV",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 1010,
+        "denominator": 1200,
+        "percent": 84.16666666666667
+      },
+      "target_off": {
+        "numerator": 926,
+        "denominator": 1200,
+        "percent": 77.16666666666667
+      },
+      "difference_pp": -7.0,
+      "interval_95_pp": [
+        -9.166666666666668,
+        -4.91666666666667
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_family_ood",
+      "metric": "SemR",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 1071,
+        "denominator": 1200,
+        "percent": 89.25
+      },
+      "target_off": {
+        "numerator": 1055,
+        "denominator": 1200,
+        "percent": 87.91666666666667
+      },
+      "difference_pp": -1.3333333333333286,
+      "interval_95_pp": [
+        -2.083333333333337,
+        -0.6666666666666599
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_family_ood",
+      "metric": "FR",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 190,
+        "denominator": 600,
+        "percent": 31.666666666666668
+      },
+      "target_off": {
+        "numerator": 274,
+        "denominator": 600,
+        "percent": 45.666666666666664
+      },
+      "difference_pp": 13.999999999999996,
+      "interval_95_pp": [
+        9.833333333333332,
+        18.333333333333336
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_family_ood",
+      "metric": "FA",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 0,
+        "denominator": 600,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 600,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_length_ood",
+      "metric": "StrictEM",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 141,
+        "denominator": 220,
+        "percent": 64.0909090909091
+      },
+      "target_off": {
+        "numerator": 140,
+        "denominator": 220,
+        "percent": 63.63636363636363
+      },
+      "difference_pp": -0.45454545454546036,
+      "interval_95_pp": [
+        -2.0837710084033643,
+        0.9433962264150941
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_length_ood",
+      "metric": "SemV",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 166,
+        "denominator": 220,
+        "percent": 75.45454545454545
+      },
+      "target_off": {
+        "numerator": 166,
+        "denominator": 220,
+        "percent": 75.45454545454545
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        -1.3392857142857206,
+        1.3392857142857206
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_length_ood",
+      "metric": "SemR",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 172,
+        "denominator": 220,
+        "percent": 78.18181818181819
+      },
+      "target_off": {
+        "numerator": 168,
+        "denominator": 220,
+        "percent": 76.36363636363636
+      },
+      "difference_pp": -1.8181818181818272,
+      "interval_95_pp": [
+        -4.01785714285714,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_length_ood",
+      "metric": "FR",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 54,
+        "denominator": 110,
+        "percent": 49.09090909090909
+      },
+      "target_off": {
+        "numerator": 54,
+        "denominator": 110,
+        "percent": 49.09090909090909
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        -2.67857142857143,
+        2.67857142857143
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed44",
+      "split": "test_length_ood",
+      "metric": "FA",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 0,
+        "denominator": 110,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 110,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_id",
+      "metric": "StrictEM",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "target_off": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_id",
+      "metric": "SemV",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "target_off": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_id",
+      "metric": "SemR",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "target_off": {
+        "numerator": 360,
+        "denominator": 360,
+        "percent": 100.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_id",
+      "metric": "FR",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_id",
+      "metric": "FA",
+      "input_count": 360,
+      "protocols": 30,
+      "clean": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 180,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_family_ood",
+      "metric": "StrictEM",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 779,
+        "denominator": 1200,
+        "percent": 64.91666666666667
+      },
+      "target_off": {
+        "numerator": 722,
+        "denominator": 1200,
+        "percent": 60.166666666666664
+      },
+      "difference_pp": -4.750000000000007,
+      "interval_95_pp": [
+        -6.166666666666664,
+        -3.3333333333333326
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_family_ood",
+      "metric": "SemV",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 979,
+        "denominator": 1200,
+        "percent": 81.58333333333333
+      },
+      "target_off": {
+        "numerator": 962,
+        "denominator": 1200,
+        "percent": 80.16666666666667
+      },
+      "difference_pp": -1.4166666666666572,
+      "interval_95_pp": [
+        -2.3333333333333317,
+        -0.5833333333333357
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_family_ood",
+      "metric": "SemR",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 790,
+        "denominator": 1200,
+        "percent": 65.83333333333333
+      },
+      "target_off": {
+        "numerator": 728,
+        "denominator": 1200,
+        "percent": 60.666666666666664
+      },
+      "difference_pp": -5.166666666666664,
+      "interval_95_pp": [
+        -6.500000000000005,
+        -3.833333333333333
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_family_ood",
+      "metric": "FR",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 209,
+        "denominator": 600,
+        "percent": 34.833333333333336
+      },
+      "target_off": {
+        "numerator": 231,
+        "denominator": 600,
+        "percent": 38.5
+      },
+      "difference_pp": 3.6666666666666643,
+      "interval_95_pp": [
+        2.3333333333333317,
+        5.16666666666667
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_family_ood",
+      "metric": "FA",
+      "input_count": 1200,
+      "protocols": 100,
+      "clean": {
+        "numerator": 12,
+        "denominator": 600,
+        "percent": 2.0
+      },
+      "target_off": {
+        "numerator": 7,
+        "denominator": 600,
+        "percent": 1.1666666666666667
+      },
+      "difference_pp": -0.8333333333333333,
+      "interval_95_pp": [
+        -1.6666666666666667,
+        -0.16666666666666669
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_length_ood",
+      "metric": "StrictEM",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 153,
+        "denominator": 220,
+        "percent": 69.54545454545455
+      },
+      "target_off": {
+        "numerator": 134,
+        "denominator": 220,
+        "percent": 60.90909090909091
+      },
+      "difference_pp": -8.63636363636364,
+      "interval_95_pp": [
+        -13.393087260677476,
+        -4.504504504504503
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_length_ood",
+      "metric": "SemV",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 218,
+        "denominator": 220,
+        "percent": 99.0909090909091
+      },
+      "target_off": {
+        "numerator": 219,
+        "denominator": 220,
+        "percent": 99.54545454545455
+      },
+      "difference_pp": 0.45454545454545325,
+      "interval_95_pp": [
+        0.0,
+        1.4285714285714235
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_length_ood",
+      "metric": "SemR",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 155,
+        "denominator": 220,
+        "percent": 70.45454545454545
+      },
+      "target_off": {
+        "numerator": 134,
+        "denominator": 220,
+        "percent": 60.90909090909091
+      },
+      "difference_pp": -9.545454545454547,
+      "interval_95_pp": [
+        -14.150943396226412,
+        -5.769230769230771
+      ],
+      "higher_is_better": true
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_length_ood",
+      "metric": "FR",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 0,
+        "denominator": 110,
+        "percent": 0.0
+      },
+      "target_off": {
+        "numerator": 0,
+        "denominator": 110,
+        "percent": 0.0
+      },
+      "difference_pp": 0.0,
+      "interval_95_pp": [
+        0.0,
+        0.0
+      ],
+      "higher_is_better": false
+    },
+    {
+      "checkpoint": "seed46",
+      "split": "test_length_ood",
+      "metric": "FA",
+      "input_count": 220,
+      "protocols": 52,
+      "clean": {
+        "numerator": 2,
+        "denominator": 110,
+        "percent": 1.8181818181818181
+      },
+      "target_off": {
+        "numerator": 1,
+        "denominator": 110,
+        "percent": 0.9090909090909091
+      },
+      "difference_pp": -0.9090909090909091,
+      "interval_95_pp": [
+        -2.8571428571428568,
+        0.0
+      ],
+      "higher_is_better": false
+    }
+  ]
+}

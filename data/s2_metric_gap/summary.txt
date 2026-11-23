@@ -1,0 +1,17 @@
+=== S2 E3 PAIRED METRIC-GAP REANALYSIS ===
+status: S2_METRIC_GAP_COMPLETE
+Verified/rescored 6240 existing outputs; all original E3 points/transitions reproduced.
+G = delta_R - delta_V; deltas = target_off - clean, percentage points.
+All 95% intervals exploratory; protocol-paired; not multiplicity adjusted.
+seed44 test_id: dR=+0.0000 dV=+0.0000 G=+0.0000 [+0.0000, +0.0000] pp
+seed46 test_id: dR=+0.0000 dV=+0.0000 G=+0.0000 [+0.0000, +0.0000] pp
+  fixed-checkpoint G46-G44=+0.0000 [+0.0000, +0.0000] pp
+seed44 test_family_ood: dR=-1.3333 dV=-7.0000 G=+5.6667 [+3.7500, +7.8333] pp
+seed46 test_family_ood: dR=-5.1667 dV=-1.4167 G=-3.7500 [-5.0833, -2.4167] pp
+  fixed-checkpoint G46-G44=-9.4167 [-12.0000, -7.0000] pp
+seed44 test_length_ood: dR=-1.8182 dV=+0.0000 G=-1.8182 [-3.7037, -0.4310] pp
+seed46 test_length_ood: dR=-9.5455 dV=+0.4545 G=-10.0000 [-14.5000, -6.1947] pp
+  fixed-checkpoint G46-G44=-8.1818 [-12.7453, -4.3097] pp
+Length is nested Family. No new GPU outputs; no general seed/equivalence/full-circuit claim.
+Archive integrity is checked; live model weights were not rehashed or loaded.
+Saved: C:\Users\zhuji\Documents\New project\output\paper_supplement\s2_metric_gap_i2b32enr\report.json

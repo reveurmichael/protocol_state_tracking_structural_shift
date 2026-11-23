@@ -1,0 +1,34 @@
+{
+  "original": {
+    "inputs": 360,
+    "valid": 180,
+    "invalid": 180,
+    "named_tasks": 127,
+    "protocol_IDs": 30,
+    "named_rules": 9,
+    "complete_pairs": 180
+  },
+  "exclude_train": {
+    "inputs": 37,
+    "valid": 6,
+    "invalid": 31,
+    "named_tasks": 32,
+    "protocol_IDs": 13,
+    "named_rules": 6,
+    "complete_pairs": 6
+  },
+  "exclude_train_and_dev": {
+    "inputs": 27,
+    "valid": 0,
+    "invalid": 27,
+    "named_tasks": 27,
+    "protocol_IDs": 12,
+    "named_rules": 6,
+    "complete_pairs": 0
+  },
+  "unique_tasks_by_class": {
+    "valid": 23,
+    "invalid": 104
+  },
+  "semantic_pair_count": 104
+}

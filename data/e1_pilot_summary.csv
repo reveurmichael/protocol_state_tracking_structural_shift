@@ -1,0 +1,7 @@
+model,full_history_semv,lookup_semv,initial_hint_semv,state_hint_semv,fr_initial,fr_state,fa_initial,fa_state,em_repaired,em_regressed,em_delta_pp,false_to_true,true_to_false,correct_records_wrong_initial,correct_records_wrong_state
+base,50.00,50.00,50.00,50.00,,,,,,,,,,,
+seed42,55.21,86.46,54.17,54.17,19,10,25,34,5,10,-5.21,18,0,0,9
+seed43,52.08,89.58,52.08,53.12,26,16,20,29,1,10,-9.38,20,1,0,9
+seed44,53.12,91.67,47.92,51.04,32,21,18,26,5,6,-1.04,19,0,0,7
+seed45,55.21,82.29,48.96,52.08,14,2,35,44,5,13,-8.33,21,0,0,19
+seed46,55.21,88.54,56.25,54.17,19,14,23,30,1,8,-7.29,12,0,1,11

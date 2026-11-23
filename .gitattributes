@@ -1,0 +1,13 @@
+# Preserve archived evidence and reproducibility hashes across platforms.
+data/** -text -whitespace
+code/benchmark/** -text -whitespace
+code/e1_followup/** -text -whitespace
+code/e2_confirmation/** -text -whitespace
+code/e3_backtest/** -text -whitespace
+code/n1_structural_extension/** -text -whitespace
+code/n2_n3/** -text -whitespace
+code/supplementary_analysis/** -text -whitespace
+*.pdf binary
+*.png binary
+*.zip binary
+*.gz binary

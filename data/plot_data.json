@@ -1,0 +1,220 @@
+{
+  "provenance": {
+    "source": "Reported manuscript tables and experiment summaries; see appendix.pdf for the sample definitions and individual comparisons",
+    "five_seed": "tab:qwen-ood; Qwen seeds42--46, sample SD not CI",
+    "matched": "tab:qwen-matched-four and tab:llama-matched-four; Qwen seed44 and Llama seed46, all percentages",
+    "errors": "Five-seed error-direction text, class-specific denominators",
+    "locations": "tab:qwen-five-seed-errors; first five exclusive categories, overlapping prefix row excluded",
+    "overlap": "Length is contained in Family; do not add or treat as independent populations",
+    "inference": "No new inference. Heatmap and shares derive from reported aggregates. No layer/head causal data."
+  },
+  "five_seed": {
+    "splits": [
+      "Test-ID",
+      "Family OOD",
+      "Length subset"
+    ],
+    "exact": {
+      "mean": [
+        99.72,
+        84.43,
+        76.91
+      ],
+      "sd": [
+        0.28,
+        12.52,
+        11.27
+      ]
+    },
+    "pair": {
+      "mean": [
+        99.44,
+        74.03,
+        63.64
+      ],
+      "sd": [
+        0.56,
+        19.09,
+        15.63
+      ]
+    }
+  },
+  "matched": {
+    "Qwen": {
+      "baseline": {
+        "exact": [
+          100,
+          100,
+          79.33,
+          64.09
+        ],
+        "pair": [
+          100,
+          100,
+          63.17,
+          42.73
+        ]
+      },
+      "guarded": {
+        "exact": [
+          89.72,
+          87.78,
+          75,
+          76.36
+        ],
+        "pair": [
+          79.44,
+          75.56,
+          60.33,
+          56.36
+        ]
+      },
+      "schema": {
+        "exact": [
+          89.72,
+          87.78,
+          75,
+          76.36
+        ],
+        "pair": [
+          79.44,
+          75.56,
+          60.33,
+          56.36
+        ]
+      }
+    },
+    "Llama": {
+      "baseline": {
+        "exact": [
+          100,
+          100,
+          52.08,
+          48.18
+        ],
+        "pair": [
+          100,
+          100,
+          34.33,
+          31.82
+        ]
+      },
+      "guarded": {
+        "exact": [
+          100,
+          100,
+          49.08,
+          46.82
+        ],
+        "pair": [
+          100,
+          100,
+          28.83,
+          30
+        ]
+      },
+      "schema": {
+        "exact": [
+          100,
+          100,
+          47.17,
+          41.36
+        ],
+        "pair": [
+          100,
+          100,
+          29.33,
+          28.18
+        ]
+      }
+    }
+  },
+  "errors": {
+    "fr": {
+      "counts": [
+        437,
+        60
+      ],
+      "denominators": [
+        3000,
+        550
+      ]
+    },
+    "fa": {
+      "counts": [
+        30,
+        7
+      ],
+      "denominators": [
+        3000,
+        550
+      ]
+    }
+  },
+  "locations": {
+    "categories": [
+      "Other legal transition",
+      "Legal self-loop",
+      "Invalid-field position",
+      "Beyond input length",
+      "Entry into terminal state"
+    ],
+    "family": [
+      304,
+      66,
+      33,
+      24,
+      10
+    ],
+    "length": [
+      17,
+      29,
+      0,
+      7,
+      7
+    ]
+  },
+  "confirm_effects": {
+    "metric": [
+      "Validity accuracy",
+      "Exact-match",
+      "Trajectory-match",
+      "Pair accuracy",
+      "False rejection",
+      "False acceptance"
+    ],
+    "delta_pp": [
+      0.7161,
+      -0.1953,
+      -0.5208,
+      -0.5208,
+      -2.7344,
+      1.3021
+    ],
+    "ci_low": [
+      0.0,
+      -1.5641,
+      -1.8229,
+      -2.9948,
+      -4.1667,
+      0.5208
+    ],
+    "ci_high": [
+      1.5625,
+      1.237,
+      0.7813,
+      1.8262,
+      -1.4323,
+      2.0833
+    ],
+    "beneficial_direction": [
+      "higher",
+      "higher",
+      "higher",
+      "higher",
+      "lower",
+      "lower"
+    ],
+    "source": "tab:qwen-confirm; pooled three-adapter confirmation snapshot; protocol-cluster percentile bootstrap 95% CI; changes in percentage points"
+  }
+}

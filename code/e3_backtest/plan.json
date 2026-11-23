@@ -1,0 +1,520 @@
+{
+  "plan": {
+    "stage": "E3_original_task_exploratory_backtest",
+    "version": 1,
+    "scope": "Known historical test sets; exploratory transfer audit, not independent E2 confirmation or causal error attribution.",
+    "e2_plan_hash": "01c054c93282d32ebc6742a5bcc55e3a42b35faff7643bcc7df721b65d164aa8",
+    "e2_config_hash": "67aa7b54a6a6f72d1d3b9b63460c2e6d8e40cfe30ddc20c6d3eb43cb6a47509a",
+    "models": [
+      "seed44",
+      "seed46"
+    ],
+    "splits_to_generate": [
+      "test_id",
+      "test_family_ood"
+    ],
+    "conditions": [
+      {
+        "name": "clean",
+        "scale_factor": 1.0
+      },
+      {
+        "name": "target_off",
+        "scale_factor": 0.0
+      }
+    ],
+    "intervention": {
+      "layer_zero_based": 18,
+      "projection": "o_proj",
+      "object": "LoRA update only",
+      "positions": "All input and cached generation positions",
+      "base_projection_retained": true
+    },
+    "native_generation": {
+      "max_length": 1024,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "enable_thinking": false,
+      "add_generation_prompt": true,
+      "tokenizer_call_add_special_tokens": "Historical default retained",
+      "pad_token_id": "tokenizer.eos_token_id as in historical evaluator",
+      "truncation": "Forbidden; fail preflight if historical input would exceed budget"
+    },
+    "clean_policy": "Generate clean and target_off anew; historical raw outputs are comparison references only.",
+    "count": {
+      "inputs_per_model_condition": 1560,
+      "model_condition_jobs": 4,
+      "split_jobs": 8,
+      "native_outputs": 6240,
+      "length_slice": 220,
+      "additional_length_inference": 0,
+      "engineering_smoke_inputs": 12,
+      "engineering_outputs_excluded_from_main_count": true
+    },
+    "metrics": [
+      "StrictEM",
+      "SemV",
+      "SemR",
+      "FR",
+      "FA",
+      "unscored_validity",
+      "unusable_records",
+      "correct_records_wrong_judgment",
+      "correct_records_unscored_judgment",
+      "first_invalid_step_accuracy_on_invalid",
+      "pair_complete_accuracy",
+      "correct_to_wrong",
+      "wrong_to_correct",
+      "unscored_to_correct",
+      "correct_to_unscored"
+    ],
+    "metric_policy": {
+      "strict": "Frozen E0.2b scorer",
+      "semantic": "Frozen E1 compatibility mapping; no gold-based repair",
+      "denominator": "All inputs; FR/FA use all gold-valid/all gold-invalid inputs respectively",
+      "comparison": "target_off minus clean",
+      "D_and_Q4": "Not defined on these non-quartet inputs"
+    },
+    "statistics": {
+      "unit": "protocol_id within each split; retain all its paired traces and both conditions",
+      "intervals": "Exploratory paired protocol 95% percentile bootstrap",
+      "replicates": 20000,
+      "seed": 2026111203,
+      "multiple_comparisons": "No confirmatory significance claims"
+    },
+    "descriptive_slices": [
+      "nested Length",
+      "gold-valid contains ACK",
+      "gold-valid self-loop count",
+      "trace length"
+    ],
+    "case_policy": "Known ACK/rejection cases are retrospective examples; not outcome-selected overall denominators.",
+    "runtime_identity_from_E2": {
+      "script_sha256": "66b84b5a1c7e70a1f048e18730a284acd8ba41b9da3526acbd26791ce73feb25",
+      "runtime_sha256": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12",
+      "scorer_sha256": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+      "model_path": "/root/autodl-tmp/models/Qwen3-8B",
+      "base_weights": {
+        "model-00001-of-00005.safetensors": {
+          "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+          "bytes": 3996250744,
+          "mtime_ns": 1787301736934501945
+        },
+        "model-00002-of-00005.safetensors": {
+          "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+          "bytes": 3993160032,
+          "mtime_ns": 1787301967413844359
+        },
+        "model-00003-of-00005.safetensors": {
+          "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+          "bytes": 3959604768,
+          "mtime_ns": 1787302194373284577
+        },
+        "model-00004-of-00005.safetensors": {
+          "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+          "bytes": 3187841392,
+          "mtime_ns": 1787302377618079509
+        },
+        "model-00005-of-00005.safetensors": {
+          "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+          "bytes": 1244659840,
+          "mtime_ns": 1787302450752886390
+        }
+      },
+      "small_model_files": {
+        "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "adapters": {
+        "seed44": {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44",
+          "weight_sha256": "5ebd78e09d2542ffa191b0609391c15c7c0e94d4e68725d18301d8513b7575d7",
+          "config_sha256": "df72adf7787e54f76b01f5a594a614def75ef42211013304f5c3e981fdeb81d0"
+        },
+        "seed46": {
+          "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46",
+          "weight_sha256": "6d279752c41df7588f55ecd13a379048070024b89baae3e39527ccb66ee83b48",
+          "config_sha256": "0833515b9195463dd69d46a633ab96fa32c9b8cd2ec00aae6cc02519d4ca9388"
+        }
+      },
+      "models": [
+        "seed44",
+        "seed46"
+      ],
+      "packages": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.6.0",
+        "peft": "0.18.1",
+        "bitsandbytes": "0.50.2",
+        "accelerate": "1.11.0"
+      },
+      "expected_attention_backend": "sdpa",
+      "quantization": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "generation_config": {
+        "max_length": null,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": true,
+        "num_beams": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.6.0"
+      },
+      "max_length": 1024,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "seed_for_runtime": 0,
+      "e0_report_sha256": "34e981ecf590f7104e4873c625327ddbb3dfff8f1837bfda470b05e04f154932",
+      "samples": 384,
+      "no_hooks": true,
+      "score_policy": {
+        "strict_native": "Frozen audited schema, all-input denominators",
+        "semantic_native": "Unchanged E1 compatibility mapping; no repair",
+        "diagnostic": "Full true,/false, continuation; Boolean-token secondary",
+        "statistics": "Discovery description only; no confirmation or component selection",
+        "lookup_D": "Explicit state rule lookup; not inferred-history sensitivity"
+      },
+      "stage": "E2_discovery_baseline",
+      "helper_hashes": {
+        "A5_E1_run_pilot_v2.py": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473",
+        "A5_E0_3_runtime_check_v2.py": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12",
+        "A5_E0_2b_score_audit.py": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+        "A5_E1_analyze_pilot.py": "05fbb675cd6d4a71980eafb895231c6ffeb889de5e04b7e4b8d995873a3810d1",
+        "A5_E2_prepare_data.py": "0313e0778debe7b4519f830ead1ffd0322287d228d3a47874a91de017487960d",
+        "A5_E1_build_pilot.py": "70548fb3d432384bcd50503a8cebbc28ad3662dd905ccaebca50728d325b91de",
+        "A5_E1_build_lookup_control.py": "061c8bc197746e0f0738055d8fd611c27970ca1950cd27dfcc8797292e5654d1"
+      },
+      "data_dir": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f",
+      "data_design_sha256": "34043027363ad0217fca6f30c275c8e61bbfb2829b4c6c20aeebc949e3aee470",
+      "data_ready_sha256": "ddad5a6d6a7922086d7f60ac61c8dbac383f019313fd8e3017b497f1cf379110",
+      "discovery_files_sha256": {
+        "source_binding.json": "7fa8cb091a32e132427d18fcffdf2cab4656b904f9d99ad4aba672f83094d036",
+        "analysis_plan.json": "037a7d2016ee624d88a5d084e7fc1a266fd962e15feb647b8ee504766d541def",
+        "discovery/lookup/manifest.json": "fd3bb5595f782561cb3ec21cff77c3bef8935076be56f80f9265c1102f5b774d",
+        "discovery/lookup/inputs.jsonl": "de766c81e5b6ceff080a898ee8dcc96f3b6830f309dd6b42037346c86c8ad57e",
+        "discovery/lookup/tokenization.json": "b1e40571a0786bdf03f2e5a6cc564393eb042eca45ceece39128896e8a4e0aa0",
+        "discovery/history/manifest.json": "3c90c8aa2fbcd15b51548a254218959e706cefb17cd988dfa1226b6b80270c46",
+        "discovery/history/inputs.jsonl": "ca9f389a6d6d97d4aa3b61ba4f47bd3ff0d00cfa659db31fb5a09e39b223b561",
+        "discovery/history/tokenization.json": "7bff0a158fceca7727e2ef2a1e0dd24644e07289d868029b2b4be1ab2f47cca7"
+      },
+      "jobs": [
+        "seed44_lookup",
+        "seed44_history",
+        "seed46_lookup",
+        "seed46_history"
+      ],
+      "partition": "discovery",
+      "confirmation_inference": false,
+      "arm_order": [
+        "lookup",
+        "history"
+      ],
+      "max_log_interval": 16,
+      "first_sample_repeat_check": true
+    },
+    "ready_to_start_full_inference": false,
+    "preflight_required": [
+      "Fresh tokenization and actual prompt/token hashes for all inputs",
+      "Base shard content hashes if not checked at preparation",
+      "12 fixed inputs for both checkpoints; repeat/noop and target scale/restore checks",
+      "Clean historical replay comparison; report rather than silently accept any drift",
+      "Same-checkpoint layer/module identity and effective scaling verification",
+      "Bind runner and analyzer implementation hashes before full inference"
+    ],
+    "prepared_files": {
+      "inputs.jsonl": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/inputs.jsonl",
+        "bytes": 1343569,
+        "sha256": "b0ca755ba8ce1eccc6d4402b2780ab0761e41b5980a22a1568271d4bdbff2fed"
+      },
+      "references.jsonl": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/references.jsonl",
+        "bytes": 855639,
+        "sha256": "abf7fe58fc99b42d54734f73eab4c9c0b8194f2803e6b28ed92642fa56b296d0"
+      },
+      "length_slice_ids.json": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/length_slice_ids.json",
+        "bytes": 6823,
+        "sha256": "25adf0a4b1bd31a2cb356717febaa5f871b7a2b63ffe6b05fdc86d8aeca27091"
+      },
+      "smoke_ids.json": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e3_original_prepare_uabxiq4q/smoke_ids.json",
+        "bytes": 2091,
+        "sha256": "4b7e1de2e87280e7d2dae0ad41b886d4baf7d403d9cbc0d45107cb43cef73028"
+      }
+    },
+    "source_files": {
+      "e2_config": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f_baseline_v1_coarse_v1_fine_v1_projections_v1_confirm_plan_v1_run_v1/run_config.json",
+        "bytes": 11980,
+        "sha256": "daaddc7798585f6f2f04e4970d63342d2b133872f47876fa26ece16d04972fde"
+      },
+      "e2_analysis": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f_baseline_v1_coarse_v1_fine_v1_projections_v1_confirm_plan_v1_run_v1/analysis.json",
+        "bytes": 33065044,
+        "sha256": "70a67cd461543400c98169f9a24b5257e46417dca613c8bd3b4687990ba28d30"
+      },
+      "e2_receipt": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/a5_mechanistic/e2_data_m9m8eh8f_baseline_v1_coarse_v1_fine_v1_projections_v1_confirm_plan_v1_run_v1/implementation_receipt.json",
+        "bytes": 492,
+        "sha256": "e8d6f0c81ee81c835103feab1ec0c543f1c5b28d59f7e5c2c8befa016abc581c"
+      },
+      "this_script": {
+        "path": "/root/autodl-tmp/A5_E3_prepare_original_backtest.py",
+        "bytes": 27816,
+        "sha256": "24e82044f63e7c9e410eaf1046952e9a6c35bf0e5b02a5e52e1875fb709685fa"
+      },
+      "helper/A5_E1_run_pilot_v2.py": {
+        "path": "/root/autodl-tmp/A5_E1_run_pilot_v2.py",
+        "bytes": 36771,
+        "sha256": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473"
+      },
+      "helper/A5_E0_3_runtime_check_v2.py": {
+        "path": "/root/autodl-tmp/A5_E0_3_runtime_check_v2.py",
+        "bytes": 35801,
+        "sha256": "029d6fddc706f13a40ea89b46c60c7b5ec4e32392e7d819bb6c9e81ea2e99f12"
+      },
+      "helper/A5_E0_2b_score_audit.py": {
+        "path": "/root/autodl-tmp/A5_E0_2b_score_audit.py",
+        "bytes": 20164,
+        "sha256": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060"
+      },
+      "helper/A5_E1_analyze_pilot.py": {
+        "path": "/root/autodl-tmp/A5_E1_analyze_pilot.py",
+        "bytes": 25852,
+        "sha256": "05fbb675cd6d4a71980eafb895231c6ffeb889de5e04b7e4b8d995873a3810d1"
+      },
+      "helper/A5_E2_prepare_data.py": {
+        "path": "/root/autodl-tmp/A5_E2_prepare_data.py",
+        "bytes": 27392,
+        "sha256": "0313e0778debe7b4519f830ead1ffd0322287d228d3a47874a91de017487960d"
+      },
+      "helper/A5_E1_build_pilot.py": {
+        "path": "/root/autodl-tmp/A5_E1_build_pilot.py",
+        "bytes": 30417,
+        "sha256": "70548fb3d432384bcd50503a8cebbc28ad3662dd905ccaebca50728d325b91de"
+      },
+      "helper/A5_E1_build_lookup_control.py": {
+        "path": "/root/autodl-tmp/A5_E1_build_lookup_control.py",
+        "bytes": 21415,
+        "sha256": "061c8bc197746e0f0738055d8fd611c27970ca1950cd27dfcc8797292e5654d1"
+      },
+      "historical_evaluator": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/scripts/evaluate_qwen3_qlora.py",
+        "bytes": 5752,
+        "sha256": "21d01097050c3cb61279bde33984fccd2abff28b4a1ac5b7cfc29f90aa035575"
+      },
+      "model/config.json": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/config.json",
+        "bytes": 728,
+        "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30"
+      },
+      "model/generation_config.json": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/generation_config.json",
+        "bytes": 239,
+        "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+      },
+      "model/tokenizer.json": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "model/tokenizer_config.json": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/tokenizer_config.json",
+        "bytes": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "seed44/weights": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44/adapter_model.safetensors",
+        "bytes": 61380432,
+        "sha256": "5ebd78e09d2542ffa191b0609391c15c7c0e94d4e68725d18301d8513b7575d7"
+      },
+      "seed44/config": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44/adapter_config.json",
+        "bytes": 1116,
+        "sha256": "df72adf7787e54f76b01f5a594a614def75ef42211013304f5c3e981fdeb81d0"
+      },
+      "seed46/weights": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46/adapter_model.safetensors",
+        "bytes": 61380432,
+        "sha256": "6d279752c41df7588f55ecd13a379048070024b89baae3e39527ccb66ee83b48"
+      },
+      "seed46/config": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46/adapter_config.json",
+        "bytes": 1014,
+        "sha256": "0833515b9195463dd69d46a633ab96fa32c9b8cd2ec00aae6cc02519d4ca9388"
+      },
+      "data/test_id": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/test_id.jsonl",
+        "bytes": 364258,
+        "sha256": "e6e5366ac2794050b8bba57163b0a0b9a15625c45727cb2daec7aa0c2ce1555b"
+      },
+      "data/test_family_ood": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/test_family_ood.jsonl",
+        "bytes": 1249320,
+        "sha256": "9e12ed7d732c3be58b5663f581f45b33fb7dc244e3620ce81007ae406910b52b"
+      },
+      "data/test_length_ood": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta/test_length_ood.jsonl",
+        "bytes": 264107,
+        "sha256": "039168d5d05347e9d7f7f21a127c66f3fdc65c4315c9ed038760c67471fce176"
+      },
+      "seed44/historical_run": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44_maxnew256_full_20261027_v1/run.json",
+        "bytes": 441,
+        "sha256": "1a48348a4b932ef85856ed02bb3117fdd6a6e2373f11650552f6b341838398b1"
+      },
+      "seed44/historical_test_id": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44_maxnew256_full_20261027_v1/test_id_predictions.jsonl",
+        "bytes": 252112,
+        "sha256": "b3f6bb5c4b49648c748492eccc527044d35cb08be16bb85e5d71bdd1f0b5bfb4"
+      },
+      "seed44/historical_test_family_ood": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44_maxnew256_full_20261027_v1/test_family_ood_predictions.jsonl",
+        "bytes": 888334,
+        "sha256": "f419bf4509eb985638a8d63cfbb6a36f07f10db5fd68e64c278c5ee745856d50"
+      },
+      "seed44/historical_test_length_ood": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed44_maxnew256_full_20261027_v1/test_length_ood_predictions.jsonl",
+        "bytes": 203335,
+        "sha256": "bab8982df5890d5cae4be6251b6fe8f2edec9d9dd41f8f4747f2cd67d9f618a3"
+      },
+      "seed46/historical_run": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46_maxnew256_full_20261028_v1/run.json",
+        "bytes": 441,
+        "sha256": "68f1749375d8966e861595fa7647a2541389948ded0f875add069f260e553bc1"
+      },
+      "seed46/historical_test_id": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46_maxnew256_full_20261028_v1/test_id_predictions.jsonl",
+        "bytes": 252112,
+        "sha256": "b3f6bb5c4b49648c748492eccc527044d35cb08be16bb85e5d71bdd1f0b5bfb4"
+      },
+      "seed46/historical_test_family_ood": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46_maxnew256_full_20261028_v1/test_family_ood_predictions.jsonl",
+        "bytes": 821463,
+        "sha256": "a022f3d7a917093abca1ceb8a0a03034b0ff53fee16ee52a981de3dfd093ee28"
+      },
+      "seed46/historical_test_length_ood": {
+        "path": "/root/autodl-tmp/protocol-state-tracking/outputs/qwen3_compact_seed46_maxnew256_full_20261028_v1/test_length_ood_predictions.jsonl",
+        "bytes": 198973,
+        "sha256": "d9d4c8aced82b75de1d66e50a3f6b2b42500e6a1f90b7b91c437e9391e977a51"
+      }
+    },
+    "base_shards": {
+      "model-00001-of-00005.safetensors": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/model-00001-of-00005.safetensors",
+        "bytes": 3996250744,
+        "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f"
+      },
+      "model-00002-of-00005.safetensors": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/model-00002-of-00005.safetensors",
+        "bytes": 3993160032,
+        "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282"
+      },
+      "model-00003-of-00005.safetensors": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/model-00003-of-00005.safetensors",
+        "bytes": 3959604768,
+        "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836"
+      },
+      "model-00004-of-00005.safetensors": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/model-00004-of-00005.safetensors",
+        "bytes": 3187841392,
+        "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a"
+      },
+      "model-00005-of-00005.safetensors": {
+        "path": "/root/autodl-tmp/models/Qwen3-8B/model-00005-of-00005.safetensors",
+        "bytes": 1244659840,
+        "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+      }
+    },
+    "base_content_verified_this_run": true,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.6.0",
+      "peft": "0.18.1",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.11.0"
+    }
+  },
+  "plan_hash": "9639a355bce819bf05e701fca3744ca6fbb83beca778bf5ec04c229735faed08"
+}

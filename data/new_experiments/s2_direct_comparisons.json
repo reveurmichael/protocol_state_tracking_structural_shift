@@ -1,0 +1,246 @@
+{
+  "results": {
+    "test_id": {
+      "models": {
+        "seed44": {
+          "delta_SemR": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "delta_SemV": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "delta_StrictEM": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "G_deltaR_minus_deltaV": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "seed46": {
+          "delta_SemR": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "delta_SemV": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "delta_StrictEM": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "G_deltaR_minus_deltaV": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fixed_checkpoint_interaction_G46_minus_G44": {
+        "estimate_pp": 0.0,
+        "interval_95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "replicates": 20000,
+      "rng_seed": 2026111802,
+      "protocols": 30,
+      "count": 360,
+      "unit": "protocol_id; all paired traces, both conditions, both metrics and both fixed checkpoints co-resampled",
+      "scope": "exploratory 95% percentile intervals; no multiplicity adjustment or confirmatory claims"
+    },
+    "test_family_ood": {
+      "models": {
+        "seed44": {
+          "delta_SemR": {
+            "estimate_pp": -1.3333333333333333,
+            "interval_95_pp": [
+              -2.0833333333333335,
+              -0.6666666666666666
+            ]
+          },
+          "delta_SemV": {
+            "estimate_pp": -7.0,
+            "interval_95_pp": [
+              -9.25,
+              -5.0
+            ]
+          },
+          "delta_StrictEM": {
+            "estimate_pp": -7.416666666666667,
+            "interval_95_pp": [
+              -9.75,
+              -5.333333333333333
+            ]
+          },
+          "G_deltaR_minus_deltaV": {
+            "estimate_pp": 5.666666666666667,
+            "interval_95_pp": [
+              3.75,
+              7.833333333333333
+            ]
+          }
+        },
+        "seed46": {
+          "delta_SemR": {
+            "estimate_pp": -5.166666666666667,
+            "interval_95_pp": [
+              -6.583333333333333,
+              -3.8333333333333335
+            ]
+          },
+          "delta_SemV": {
+            "estimate_pp": -1.4166666666666667,
+            "interval_95_pp": [
+              -2.3333333333333335,
+              -0.5833333333333334
+            ]
+          },
+          "delta_StrictEM": {
+            "estimate_pp": -4.75,
+            "interval_95_pp": [
+              -6.168749999999998,
+              -3.3333333333333335
+            ]
+          },
+          "G_deltaR_minus_deltaV": {
+            "estimate_pp": -3.75,
+            "interval_95_pp": [
+              -5.083333333333333,
+              -2.416666666666667
+            ]
+          }
+        }
+      },
+      "fixed_checkpoint_interaction_G46_minus_G44": {
+        "estimate_pp": -9.416666666666668,
+        "interval_95_pp": [
+          -12.0,
+          -7.0
+        ]
+      },
+      "replicates": 20000,
+      "rng_seed": 2026111803,
+      "protocols": 100,
+      "count": 1200,
+      "unit": "protocol_id; all paired traces, both conditions, both metrics and both fixed checkpoints co-resampled",
+      "scope": "exploratory 95% percentile intervals; no multiplicity adjustment or confirmatory claims"
+    },
+    "test_length_ood": {
+      "models": {
+        "seed44": {
+          "delta_SemR": {
+            "estimate_pp": -1.8181818181818181,
+            "interval_95_pp": [
+              -4.054054054054054,
+              0.0
+            ]
+          },
+          "delta_SemV": {
+            "estimate_pp": 0.0,
+            "interval_95_pp": [
+              -1.3274336283185841,
+              1.3274336283185841
+            ]
+          },
+          "delta_StrictEM": {
+            "estimate_pp": -0.45454545454545453,
+            "interval_95_pp": [
+              -2.0202020202020203,
+              0.9523809523809523
+            ]
+          },
+          "G_deltaR_minus_deltaV": {
+            "estimate_pp": -1.8181818181818181,
+            "interval_95_pp": [
+              -3.703703703703704,
+              -0.4310344827586208
+            ]
+          }
+        },
+        "seed46": {
+          "delta_SemR": {
+            "estimate_pp": -9.545454545454545,
+            "interval_95_pp": [
+              -14.090909090909092,
+              -5.752212389380531
+            ]
+          },
+          "delta_SemV": {
+            "estimate_pp": 0.45454545454545453,
+            "interval_95_pp": [
+              0.0,
+              1.4423076923076923
+            ]
+          },
+          "delta_StrictEM": {
+            "estimate_pp": -8.636363636363637,
+            "interval_95_pp": [
+              -13.425925925925926,
+              -4.464064710042452
+            ]
+          },
+          "G_deltaR_minus_deltaV": {
+            "estimate_pp": -10.0,
+            "interval_95_pp": [
+              -14.5,
+              -6.1946902654867255
+            ]
+          }
+        }
+      },
+      "fixed_checkpoint_interaction_G46_minus_G44": {
+        "estimate_pp": -8.181818181818182,
+        "interval_95_pp": [
+          -12.745348139255702,
+          -4.3097290640394625
+        ]
+      },
+      "replicates": 20000,
+      "rng_seed": 2026111804,
+      "protocols": 52,
+      "count": 220,
+      "unit": "protocol_id; all paired traces, both conditions, both metrics and both fixed checkpoints co-resampled",
+      "scope": "exploratory 95% percentile intervals; no multiplicity adjustment or confirmatory claims"
+    }
+  },
+  "definitions": {
+    "G": "(SemR_off-SemR_clean)-(SemV_off-SemV_clean), percentage points",
+    "positive": "Record accuracy changes more favorably than judgment accuracy; not necessarily improvement.",
+    "negative": "Record accuracy changes less favorably than judgment accuracy.",
+    "failure_policy": "Unscored/unusable field is incorrect in the all-input accuracy; U counts separately reported.",
+    "scope": "Post-hoc paired reanalysis of known E3 data; not a new independent or confirmatory experiment.",
+    "checkpoints": "Only the two originally frozen E3 checkpoints, not selected anew from S1.",
+    "nested": "Length is a nested Family subset, not independent replication.",
+    "uncertainty": "95% protocol percentile bootstrap; all metrics and checkpoints share each protocol draw.",
+    "limitations": "No stability/equivalence, pure length effect, generic-seed or full-circuit claim."
+  }
+}

@@ -1,0 +1,23 @@
+.build/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.aux
+*.log
+*.out
+*.spl
+*.synctex.gz
+.DS_Store
+Thumbs.db
+.env
+*.pem
+
+# Generated plots and verification outputs
+/figures/
+/.audit/
+/paper/
+/protocol_state_tracking_structural_shift*.pdf
+/protocol_state_tracking_structural_shift*.tex

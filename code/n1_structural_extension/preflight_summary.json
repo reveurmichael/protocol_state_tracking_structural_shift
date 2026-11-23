@@ -1,0 +1,498 @@
+{
+  "status": "N1_PREFLIGHT_PASS",
+  "config_hash": "46b7aa2cacafdb551c95ec7b02aff2a87e88be0a048f8f46f6c5d40f3542de66",
+  "plan_hash": "afd79325c9d79fe3420ff782508d8216fd19652d3ff24321e0a07dfacef0fd73",
+  "engineering_native_outputs": 360,
+  "formal_native_outputs": 0,
+  "models": {
+    "seed44": {
+      "status": "N1_ENGINEERING_PASS",
+      "config_hash": "46b7aa2cacafdb551c95ec7b02aff2a87e88be0a048f8f46f6c5d40f3542de66",
+      "model": "seed44",
+      "phases": {
+        "clean": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "repeat": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "noop": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            },
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            },
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            },
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0439453125,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            },
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0537109375,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            },
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0625,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            },
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.08984375,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "target_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "target_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "target_off"
+        },
+        "restored_after_target_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "control_L12_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "control_L12_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "control_L12_off"
+        },
+        "restored_after_control_L12_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "control_L15_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "control_L15_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "control_L15_off"
+        },
+        "restored_after_control_L15_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "control_L16_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "control_L16_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "control_L16_off"
+        },
+        "restored_after_control_L16_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        }
+      },
+      "formal_N1_outputs": 0,
+      "exception_restoration_pass": true,
+      "historical_clean_match": {
+        "matched": 12,
+        "count": 12
+      },
+      "engineering_outputs": 180,
+      "tokenization_formal_checked": 768,
+      "adapter_files_unchanged": true,
+      "all_scalings_restored": true,
+      "peak_allocated_gib": 5.896693229675293
+    },
+    "seed46": {
+      "status": "N1_ENGINEERING_PASS",
+      "config_hash": "46b7aa2cacafdb551c95ec7b02aff2a87e88be0a048f8f46f6c5d40f3542de66",
+      "model": "seed46",
+      "phases": {
+        "clean": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "repeat": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "noop": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            },
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            },
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            },
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0517578125,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            },
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.053955078125,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            },
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.056640625,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            },
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.111328125,
+              "output_equals_base": false,
+              "observed_scale": 2.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "target_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "target_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.18.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "target_off"
+        },
+        "restored_after_target_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "control_L12_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "control_L12_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.12.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "control_L12_off"
+        },
+        "restored_after_control_L12_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "control_L15_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "control_L15_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.15.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "control_L15_off"
+        },
+        "restored_after_control_L15_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        },
+        "control_L16_off": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "base_retained": true,
+              "max_abs_adapter_effect": 0.0,
+              "output_equals_base": true,
+              "observed_scale": 0.0
+            }
+          },
+          "hooks_removed": true,
+          "scalings_restored": true
+        },
+        "control_L16_off_repeat": {
+          "count": 12,
+          "observer": {
+            "base_model.model.model.layers.16.self_attn.o_proj": {
+              "full_sequence_calls": 12,
+              "cached_single_token_calls": 766
+            }
+          },
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "control_L16_off"
+        },
+        "restored_after_control_L16_off": {
+          "count": 12,
+          "observer": {},
+          "effective_probes": {},
+          "hooks_removed": true,
+          "scalings_restored": true,
+          "token_reproduction": "clean"
+        }
+      },
+      "formal_N1_outputs": 0,
+      "exception_restoration_pass": true,
+      "historical_clean_match": {
+        "matched": 12,
+        "count": 12
+      },
+      "engineering_outputs": 180,
+      "tokenization_formal_checked": 768,
+      "adapter_files_unchanged": true,
+      "all_scalings_restored": true,
+      "peak_allocated_gib": 5.896693229675293
+    }
+  },
+  "base_content_hashed": 5,
+  "full_run_started": false,
+  "scope": "Engineering validation only; no N1 task results"
+}

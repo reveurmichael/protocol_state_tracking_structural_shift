@@ -1,0 +1,68 @@
+{
+  "primary": {
+    "seed44_target_minus_clean": {
+      "delta_pp": -0.5208333333333333,
+      "interval_98_75_pp": [
+        -1.4322916666666665,
+        0.390625
+      ],
+      "negative_interval": false,
+      "positive_interval": false,
+      "interval_level": 0.9875,
+      "family_size": 4
+    },
+    "seed44_target_minus_control_mean": {
+      "delta_pp": -0.17361111111111108,
+      "interval_98_75_pp": [
+        -1.1284722222222219,
+        0.7378472222222223
+      ],
+      "negative_interval": false,
+      "positive_interval": false,
+      "interval_level": 0.9875,
+      "family_size": 4
+    },
+    "seed46_target_minus_clean": {
+      "delta_pp": 0.9114583333333334,
+      "interval_98_75_pp": [
+        0.26041666666666663,
+        1.8229166666666667
+      ],
+      "negative_interval": false,
+      "positive_interval": true,
+      "interval_level": 0.9875,
+      "family_size": 4
+    },
+    "seed46_target_minus_control_mean": {
+      "delta_pp": 0.13020833333333331,
+      "interval_98_75_pp": [
+        -0.8680555555555556,
+        1.0850694444444442
+      ],
+      "negative_interval": false,
+      "positive_interval": false,
+      "interval_level": 0.9875,
+      "family_size": 4
+    }
+  },
+  "statistics": {
+    "unit": "protocol_id, all eight traces and paired conditions retained",
+    "strata": {
+      "L4_1-2__L8_1-4": 32,
+      "L4_2-4__L8_4-8": 32,
+      "L4_1-4__L8_1-8": 32
+    },
+    "strata_definition": "Three preexisting mutation-position allocation patterns; not protocol-family strata",
+    "resampling": "Within each stratum sample 32 protocols with replacement. Identical sampled IDs for both checkpoints, every condition, metric and length.",
+    "draws": 50000,
+    "seed": 2026111904,
+    "rng": "numpy.default_rng PCG64",
+    "quantile_method": "linear",
+    "primary_intervals": "Two-sided percentile 98.75%; Bonferroni family of four at nominal 5%; bootstrap coverage approximate",
+    "secondary_intervals": "Paired protocol-stratified 95%, descriptive; no confirmatory claims or unplanned multiplicity-free testing",
+    "degenerate": "A zero-width interval is conditional on these groups, not proof of population invariance"
+  },
+  "complete_outputs": 7680,
+  "independent_protocol_units": 96,
+  "checkpoint_count": 2
+}

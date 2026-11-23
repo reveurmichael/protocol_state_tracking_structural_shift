@@ -1,0 +1,17 @@
+{
+  "stage": "N3_ID_weighting_and_overlap_sensitivity",
+  "status": "N3_ID_SENSITIVITY_ANALYZED",
+  "inference_run": false,
+  "training_run": false,
+  "old_results_modified": false,
+  "descriptive_only": true,
+  "confidence_intervals_or_tests_run": false,
+  "limitations": [
+    "Known historical ID inputs; no new model outputs or independent test population.",
+    "Task-equal has23 valid and104 invalid tasks; class-balanced weighting is separate.",
+    "27 train/dev-unmatched inputs are invalid-only and use previously seen rule tables.",
+    "N/A is not zero. FR and pair accuracy undefined on the invalid-only subset.",
+    "Semantic CC is not necessarily StrictEM. Incomplete pairs excluded only from pair denominator, not input metrics.",
+    "Weight/selection differences are compositional descriptions, not proof of memorization or a causal training effect."
+  ]
+}

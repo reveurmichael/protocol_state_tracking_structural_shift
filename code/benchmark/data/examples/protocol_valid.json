@@ -1,0 +1,27 @@
+{
+  "protocol_id": "p_0001",
+  "family_id": "linear",
+  "states": ["S0", "S1", "S2", "S3"],
+  "initial_state": "S0",
+  "terminal_states": ["S3"],
+  "events": ["OPEN", "ACK", "CLOSE"],
+  "transitions": [
+    {
+      "source": "S0",
+      "event": "OPEN",
+      "target": "S1"
+    },
+    {
+      "source": "S1",
+      "event": "ACK",
+      "target": "S2"
+    },
+    {
+      "source": "S2",
+      "event": "CLOSE",
+      "target": "S3"
+    }
+  ],
+  "motifs": ["linear"],
+  "generator_seed": 2026080801
+}

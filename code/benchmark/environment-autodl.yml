@@ -1,0 +1,21 @@
+name: protocol-qwen3
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - setuptools
+  - wheel
+  - git
+  - pip:
+      - hypothesis==6.138.2
+      - networkx==3.5
+      - numpy==2.3.2
+      - pandas==2.3.1
+      - pydantic==2.11.7
+      - pyyaml==6.0.2
+      - scikit-learn==1.7.1
+      - pytest==8.4.1
+      - pytest-cov==6.2.1
+      - ruff==0.12.7
+      - mypy==1.17.1

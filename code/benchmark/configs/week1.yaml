@@ -1,0 +1,20 @@
+seed: 20260807
+protocols: 50
+traces_per_protocol: 20
+pairs_per_protocol: 4
+max_unique_attempts: 50
+balance_invalid_positions: true
+ood_family: retry_loop
+train_max_length: 6
+valid_trace_ratio: 0.6
+state_count:
+  min: 4
+  max: 8
+event_count:
+  min: 4
+  max: 10
+trace_lengths: [4, 8, 12, 16]
+motifs:
+  - linear
+  - branch_merge
+  - retry_loop

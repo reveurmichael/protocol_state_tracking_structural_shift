@@ -1,0 +1,55 @@
+[project]
+name = "protocol-state-tracking"
+version = "0.1.0"
+description = "Executable protocol state-tracking research environment"
+requires-python = ">=3.11"
+dependencies = [
+  "hypothesis==6.138.2",
+  "networkx==3.5",
+  "numpy==2.3.2",
+  "pandas==2.3.1",
+  "pydantic==2.11.7",
+  "pyyaml==6.0.2",
+  "scikit-learn==1.7.1",
+]
+
+[project.optional-dependencies]
+ml = [
+  "accelerate==1.11.0",
+  "datasets==4.0.0",
+  "llamafactory==0.9.5",
+  "peft==0.18.1",
+  "sentencepiece==0.2.2",
+  "transformers==5.6.0",
+]
+dev = [
+  "mypy==1.17.1",
+  "pytest==8.4.1",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.7",
+  "types-PyYAML==6.0.12.20250516",
+  "types-networkx==3.6.1.20260728",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --disable-warnings"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn", "sklearn.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["peft", "peft.*", "torch", "torch.*", "transformers", "transformers.*"]
+ignore_missing_imports = true
+
+[tool.setuptools.package-data]
+protocol_state_tracking = ["py.typed"]
