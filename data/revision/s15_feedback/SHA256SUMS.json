@@ -1,0 +1,16 @@
+{
+  "archived_analysis.json": "3bd1d0b0ed3bfcbe0577add151c3cfa940a9c5fe26328c5e25aeb833be00db43",
+  "archived_scores/direct.jsonl.gz": "a64f92a55f03e8c27ec53b078837d73ebc7bdfe9b4892dfc7716c5ec41978f1a",
+  "archived_scores/rule_feedback.jsonl.gz": "eeb45f5de96fdaa1abf0d09d85f86c7fe6b6df5b0bead4e65769b99c37f230af",
+  "archived_scores/self_review.jsonl.gz": "22b178c3073c1e445c7dae960f682da54f5604682d8f4e7242c95d4816c261b9",
+  "binding.json": "a596f31c212073369c7fb0a32211dc2e6ebd898086ad57397132872b189692ff",
+  "feedback_audit.json": "c900c044b66abe56c09956ff2dbd2ae4b3595c6e9c0d23ab20803008129b7c06",
+  "groups.json": "f5f2d16a435629613a2335b428d1fb936c37d74d051a77f8488101c92fba91fc",
+  "plan.json": "60375c196c3f548d6463aa0f04693113dd9d2033ead87c4a71a24225db3bbb12",
+  "provenance.json": "20dd990a6102cd6867d5fccda56a912e8df1ab6e8432e8e01f239b84b1c463b3",
+  "raw/direct.jsonl.gz": "90faa3174a3def58b833efab9d637faaff0bc4bccd950a31754c35fadcd22136",
+  "raw/revisions.jsonl.gz": "9af47c81e352fa98a31767242ea9ea074e0d81d01d91b28084e8f86e9d8986ef",
+  "README.md": "002d66b33f2b5227f68141c1c780f9850312f80a8447cc1a3f0f73af5686d438",
+  "references.json": "a221b9fc403b3751e3f0cc23af027702fdc3c7e40321735322dae6a89b60a22f",
+  "requests.json.gz": "f73c543cb88d7a2d250abc3d4335a484207b088deab7c9e9f9190c61c5dff232"
+}

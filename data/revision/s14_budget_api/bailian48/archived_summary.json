@@ -1,0 +1,649 @@
+{
+  "scope": {
+    "protocols": 24,
+    "valid_invalid_pairs": 24,
+    "inputs_per_model": 48,
+    "length4_inputs_per_model": 24,
+    "length8_inputs_per_model": 24,
+    "models": [
+      "siliconflow/deepseek-v3.2",
+      "ZHIPU/GLM-5.4",
+      "MiniMax/MiniMax-M4"
+    ],
+    "successful_api_responses": 143,
+    "retained_api_failures": 1,
+    "interpretation": "Small exploratory hosted-model pilot; descriptive only, not confirmatory, not equal-compute, and not a replacement for the paper primary comparisons."
+  },
+  "primary_metric_for_this_pilot": "Frozen StrictEM over all 48 selected requests; a retained no-response remains a failure in the denominator.",
+  "results": {
+    "siliconflow/deepseek-v3.2": {
+      "n": 48,
+      "gold_valid_n": 24,
+      "gold_invalid_n": 24,
+      "StrictEM": {
+        "numerator": 3,
+        "denominator": 48,
+        "percent": 6.25
+      },
+      "SemV": {
+        "numerator": 6,
+        "denominator": 48,
+        "percent": 12.5
+      },
+      "SemR": {
+        "numerator": 3,
+        "denominator": 48,
+        "percent": 6.25
+      },
+      "SemJ": {
+        "numerator": 3,
+        "denominator": 48,
+        "percent": 6.25
+      },
+      "json_syntax": {
+        "numerator": 15,
+        "denominator": 48,
+        "percent": 31.25
+      },
+      "typed_schema": {
+        "numerator": 15,
+        "denominator": 48,
+        "percent": 31.25
+      },
+      "internal_consistency": {
+        "numerator": 15,
+        "denominator": 48,
+        "percent": 31.25
+      },
+      "unscored_validity": {
+        "numerator": 33,
+        "denominator": 48,
+        "percent": 68.75
+      },
+      "unusable_records": {
+        "numerator": 33,
+        "denominator": 48,
+        "percent": 68.75
+      },
+      "false_rejection": {
+        "numerator": 9,
+        "denominator": 24,
+        "percent": 37.5
+      },
+      "false_acceptance": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "invalid_step_correct": {
+        "numerator": 2,
+        "denominator": 24,
+        "percent": 8.333333333333334
+      },
+      "pair_complete_accuracy": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "missing_final_text": 1,
+      "length4": {
+        "n": 24,
+        "StrictEM": {
+          "numerator": 3,
+          "denominator": 24,
+          "percent": 12.5
+        },
+        "SemV": {
+          "numerator": 4,
+          "denominator": 24,
+          "percent": 16.666666666666668
+        },
+        "SemR": {
+          "numerator": 3,
+          "denominator": 24,
+          "percent": 12.5
+        },
+        "SemJ": {
+          "numerator": 3,
+          "denominator": 24,
+          "percent": 12.5
+        },
+        "json_syntax": {
+          "numerator": 8,
+          "denominator": 24,
+          "percent": 33.333333333333336
+        },
+        "typed_schema": {
+          "numerator": 8,
+          "denominator": 24,
+          "percent": 33.333333333333336
+        },
+        "internal_consistency": {
+          "numerator": 8,
+          "denominator": 24,
+          "percent": 33.333333333333336
+        },
+        "unscored_validity": {
+          "numerator": 16,
+          "denominator": 24,
+          "percent": 66.66666666666667
+        },
+        "unusable_records": {
+          "numerator": 16,
+          "denominator": 24,
+          "percent": 66.66666666666667
+        },
+        "false_rejection": {
+          "numerator": 4,
+          "denominator": 12,
+          "percent": 33.333333333333336
+        },
+        "false_acceptance": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        }
+      },
+      "length8": {
+        "n": 24,
+        "StrictEM": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "SemV": {
+          "numerator": 2,
+          "denominator": 24,
+          "percent": 8.333333333333334
+        },
+        "SemR": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "SemJ": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "json_syntax": {
+          "numerator": 7,
+          "denominator": 24,
+          "percent": 29.166666666666668
+        },
+        "typed_schema": {
+          "numerator": 7,
+          "denominator": 24,
+          "percent": 29.166666666666668
+        },
+        "internal_consistency": {
+          "numerator": 7,
+          "denominator": 24,
+          "percent": 29.166666666666668
+        },
+        "unscored_validity": {
+          "numerator": 17,
+          "denominator": 24,
+          "percent": 70.83333333333333
+        },
+        "unusable_records": {
+          "numerator": 17,
+          "denominator": 24,
+          "percent": 70.83333333333333
+        },
+        "false_rejection": {
+          "numerator": 5,
+          "denominator": 12,
+          "percent": 41.666666666666664
+        },
+        "false_acceptance": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        }
+      },
+      "responses_received": 47,
+      "responses_with_final_text": 47,
+      "retained_api_failures": 1,
+      "strict_em_response_only_descriptive": {
+        "numerator": 3,
+        "denominator": 47,
+        "percent": 6.382978723404255
+      },
+      "usage_price_estimate_cny": 0.052545,
+      "provider_bill_is_authoritative": true,
+      "mean_prompt_tokens_received": 437.17021276595744,
+      "mean_completion_tokens_received": 81.2127659574468,
+      "mean_latency_seconds_all_calls": 6.005541225817676,
+      "mean_latency_seconds_received": 6.122132466234108,
+      "returned_model_ids": {
+        "siliconflow/deepseek-v3.2": 47
+      },
+      "finish_reasons": {
+        "stop": 47
+      }
+    },
+    "ZHIPU/GLM-5.4": {
+      "n": 48,
+      "gold_valid_n": 24,
+      "gold_invalid_n": 24,
+      "StrictEM": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "SemV": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "SemR": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "SemJ": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "json_syntax": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "typed_schema": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "internal_consistency": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "unscored_validity": {
+        "numerator": 0,
+        "denominator": 48,
+        "percent": 0.0
+      },
+      "unusable_records": {
+        "numerator": 0,
+        "denominator": 48,
+        "percent": 0.0
+      },
+      "false_rejection": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "false_acceptance": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "invalid_step_correct": {
+        "numerator": 24,
+        "denominator": 24,
+        "percent": 100.0
+      },
+      "pair_complete_accuracy": {
+        "numerator": 24,
+        "denominator": 24,
+        "percent": 100.0
+      },
+      "missing_final_text": 0,
+      "length4": {
+        "n": 24,
+        "StrictEM": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemV": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemR": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemJ": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "json_syntax": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "typed_schema": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "internal_consistency": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "unscored_validity": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "unusable_records": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "false_rejection": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        },
+        "false_acceptance": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        }
+      },
+      "length8": {
+        "n": 24,
+        "StrictEM": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemV": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemR": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemJ": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "json_syntax": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "typed_schema": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "internal_consistency": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "unscored_validity": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "unusable_records": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "false_rejection": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        },
+        "false_acceptance": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        }
+      },
+      "responses_received": 48,
+      "responses_with_final_text": 48,
+      "retained_api_failures": 0,
+      "strict_em_response_only_descriptive": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "usage_price_estimate_cny": 0.578536,
+      "provider_bill_is_authoritative": true,
+      "mean_prompt_tokens_received": 437.7916666666667,
+      "mean_completion_tokens_received": 305.375,
+      "mean_latency_seconds_all_calls": 4.015836992281645,
+      "mean_latency_seconds_received": 4.015836992281645,
+      "returned_model_ids": {
+        "ZHIPU/GLM-5.4": 48
+      },
+      "finish_reasons": {
+        "stop": 48
+      }
+    },
+    "MiniMax/MiniMax-M4": {
+      "n": 48,
+      "gold_valid_n": 24,
+      "gold_invalid_n": 24,
+      "StrictEM": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "SemV": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "SemR": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "SemJ": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "json_syntax": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "typed_schema": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "internal_consistency": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "unscored_validity": {
+        "numerator": 0,
+        "denominator": 48,
+        "percent": 0.0
+      },
+      "unusable_records": {
+        "numerator": 0,
+        "denominator": 48,
+        "percent": 0.0
+      },
+      "false_rejection": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "false_acceptance": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "invalid_step_correct": {
+        "numerator": 24,
+        "denominator": 24,
+        "percent": 100.0
+      },
+      "pair_complete_accuracy": {
+        "numerator": 24,
+        "denominator": 24,
+        "percent": 100.0
+      },
+      "missing_final_text": 0,
+      "length4": {
+        "n": 24,
+        "StrictEM": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemV": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemR": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemJ": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "json_syntax": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "typed_schema": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "internal_consistency": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "unscored_validity": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "unusable_records": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "false_rejection": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        },
+        "false_acceptance": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        }
+      },
+      "length8": {
+        "n": 24,
+        "StrictEM": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemV": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemR": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "SemJ": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "json_syntax": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "typed_schema": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "internal_consistency": {
+          "numerator": 24,
+          "denominator": 24,
+          "percent": 100.0
+        },
+        "unscored_validity": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "unusable_records": {
+          "numerator": 0,
+          "denominator": 24,
+          "percent": 0.0
+        },
+        "false_rejection": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        },
+        "false_acceptance": {
+          "numerator": 0,
+          "denominator": 12,
+          "percent": 0.0
+        }
+      },
+      "responses_received": 48,
+      "responses_with_final_text": 48,
+      "retained_api_failures": 0,
+      "strict_em_response_only_descriptive": {
+        "numerator": 48,
+        "denominator": 48,
+        "percent": 100.0
+      },
+      "usage_price_estimate_cny": 0.30506,
+      "provider_bill_is_authoritative": true,
+      "mean_prompt_tokens_received": 614.9166666666666,
+      "mean_completion_tokens_received": 164.04166666666666,
+      "mean_latency_seconds_all_calls": 2.699621020932682,
+      "mean_latency_seconds_received": 2.699621020932682,
+      "returned_model_ids": {
+        "MiniMax/MiniMax-M4": 48
+      },
+      "finish_reasons": {
+        "stop": 48
+      }
+    }
+  },
+  "limitations": [
+    "Only 24 protocols and 48 examples per hosted model; all percentages are descriptive.",
+    "No significance test or population-level claim is made.",
+    "One DeepSeek API request failed before a response and was not retried; it remains a no-output row in the 48-request denominator.",
+    "Response-only StrictEM is reported as a secondary descriptive diagnostic and is conditional on a returned final text.",
+    "Usage-based yuan estimates are client-side estimates; the Bailian bill is authoritative.",
+    "The sample is from the previously studied N1 subset and is not an independent confirmation set."
+  ]
+}

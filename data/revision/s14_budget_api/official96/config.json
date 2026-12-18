@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09",
+  "inputs": 96,
+  "reused": 24,
+  "new": 72,
+  "protocols": 12,
+  "pairs": 48,
+  "condition": {
+    "provider": "DeepSeek official API",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "max_tokens": 4096,
+    "stream": false,
+    "temperature": "omitted; not supported in thinking mode",
+    "tools": "not supplied",
+    "response_format": "plain text default"
+  },
+  "transport_retries": 2,
+  "max_attempts": 90,
+  "new_smoke_calls": 0,
+  "concurrency": 1,
+  "outcome_retries": 0,
+  "automatic_expansion": false,
+  "gemma_baseline": "Subset of gemma_budget/outputs_on2048.jsonl selected by the 96 input trace IDs.",
+  "cohort_note": "Separate from Bailian48; 10 shared trace identifiers. No pooled totals or equal-compute ranking."
+}

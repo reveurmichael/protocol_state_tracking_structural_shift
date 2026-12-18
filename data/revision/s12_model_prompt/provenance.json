@@ -1,0 +1,381 @@
+{
+  "archives": [
+    {
+      "name": "R1_R1S02_results.tar.gz",
+      "sha256": "1a21d782c5f7c8bc100f7da0a43d0893b43e82c9f02da2bf594c420ad508930a"
+    },
+    {
+      "name": "QWEN07_results.tar.gz",
+      "sha256": "fe883ed526272b7bcb18cfbc0ce7b6ff696697472002094f3fef7344d534be10"
+    }
+  ],
+  "data_files": [
+    {
+      "file": "gemma/original/unadapted.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/raw/gemma31b_unadapted/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "b76acd822db07340ed83addbd6928d4c345231eb6d5f1f7e772d3d7df8914481",
+      "published_sha256": "d25f8e7abec09534a364538b8a4f9351dc17b6e40b4c835f5b4eafc5d39730d6",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/unadapted.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/analysis/details/gemma31b_unadapted__n1_structural.jsonl",
+      "uncompressed_sha256": "02506cbc82a26bee2ef4c86dc745865334fc77c04f9eabef2e73ed08d9d03768",
+      "published_sha256": "c010f60cc91ad79824509db4d523c3ba3ab1b299337f4df1230326a1c5b36dc6",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/unadapted.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/raw/gemma31b_unadapted/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "45ba156ef519581c01d3923433622b4cbca9ee8111c57900314b2375392c04b2",
+      "published_sha256": "e41a69d1259e78e3b791cd3b0c89bda2cfb1e136f704b1c5691dee0dbd100f7f",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/unadapted.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/analysis/details/new__gemma31b_unadapted.jsonl",
+      "uncompressed_sha256": "0fbb08076d7e87e9a0d97ba579435422f44292b59e0b1756fa2a9a680cc0d354",
+      "published_sha256": "5fde327bc52b8096649ace8e00c6577d36dcd34a7e6e573ed223d23911b60989",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/unadapted.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_unadapted/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "3a2736d620c0d29d977a26e914802afbdec37303cfaec36c213341b1f8e107f1",
+      "published_sha256": "92bf07979e0e579fcea079b0730a2fdea0358e251ac68fc1793d38a9ce099e22",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/unadapted.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_unadapted__n1_structural.jsonl",
+      "uncompressed_sha256": "355d45785deca5ecc86ee036b9d697c048e7a93c75f79511346da8c92997e0f3",
+      "published_sha256": "a7081ad8784f1fd1c94422e3129311692f4a5b4175835b4037c0bfb9cebff21b",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/unadapted.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_unadapted/n1_schema_explicit/raw_outputs.jsonl",
+      "uncompressed_sha256": "c112cf6ad424b2c632c9705677a7fd58afcb66e84540f0ed5b448518176957df",
+      "published_sha256": "54f98a440217d9ea9de8a747ac9256f9d6899fe84f910bf651ba2b9a62b09060",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/unadapted.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_unadapted__n1_schema_explicit.jsonl",
+      "uncompressed_sha256": "b4351d788de2783d65f728613fdf5c6aa6ab8ef237baefc82ee2ebc51583dad0",
+      "published_sha256": "c9484f07e1d6f132338343147231892b45513945f5b52c3a7c5d55f9c40ca02e",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/sft_seed101.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/raw/gemma31b_sft_seed101/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "732e7415fb45207a296590004543eac209ac678da922271db16fa23f352ff75c",
+      "published_sha256": "3b30dee6283f4a38fa652bed206576d9c819cb84a915cd268de42a6bc744bc16",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/sft_seed101.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/analysis/details/gemma31b_sft_seed101__n1_structural.jsonl",
+      "uncompressed_sha256": "265a198554301b68dfae7e98894f275f417a062aa5b5885817896f68941c9ee7",
+      "published_sha256": "77d9e421fe987678eb64869e12fea140b69f04f0be7eb5aeee7c3a8a01bcf495",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/sft_seed101.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/raw/gemma31b_sft_seed101/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "f34669e0fcf047aa711e83e8c56a80b998e38c411350c9aa1f2334841174f275",
+      "published_sha256": "23227e3dda9a6e93a1b507be3786b83f774330898d960a31aa7375f9fd7d9154",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/sft_seed101.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/analysis/details/new__gemma31b_sft_seed101.jsonl",
+      "uncompressed_sha256": "af8108554458f953f1ddf8834af6dc286f899d43faff237de42f9a6d076aa5ff",
+      "published_sha256": "563e7a729c0bdd8fec16c9bb1aa3ce3ae8c6154df92a42140821b6004ef7eb01",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/sft_seed101.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_sft_seed101/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "eb2b8a3997b4d8404183349b47a89e894d2312875415e30d5259c7e2018bf22c",
+      "published_sha256": "fdf692f849e8e7f8c908b3b91b26655729fc8e4e817520c0762aea83620640c8",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/sft_seed101.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_sft_seed101__n1_structural.jsonl",
+      "uncompressed_sha256": "11204f5508670e6d5e2b451fabbea8aa4b05440dae57c70c14b15fcfdb39375e",
+      "published_sha256": "549c5e50f771c00056ade5b3d0d7dfc35dab263d21c32bcaeed8e3ae1b4573b5",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/sft_seed101.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_sft_seed101/n1_schema_explicit/raw_outputs.jsonl",
+      "uncompressed_sha256": "0938160b991108c71111097672d3c8a981114610cc6a102257617758a985c64a",
+      "published_sha256": "e274fecf06f8932e23edfe709a05a0b7d39d8babef444ef63ac3e8b33827459f",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/sft_seed101.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_sft_seed101__n1_schema_explicit.jsonl",
+      "uncompressed_sha256": "01abc5b191cba595801e1dd6afb29c8460bbdf09c4fce380dd463c4373186700",
+      "published_sha256": "74c3794e7ea10ad29e53994abfd2142a6102e6995adfce0dade3d3e786f85c09",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/sft_seed102.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/raw/gemma31b_sft_seed102/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "e5e64ed385ce5e96679d97650dd1bf0012ce181a16a559f86d3d0e58aa464219",
+      "published_sha256": "3ebc802701b513ab47b351a072e88ad3bac86b8da2e4bfe4d3987e537afa064f",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/sft_seed102.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/analysis/details/gemma31b_sft_seed102__n1_structural.jsonl",
+      "uncompressed_sha256": "a885eb567d0348934e90c8d30366422d6118615ff435f752d03f4c782e32353d",
+      "published_sha256": "32b47e94c8f628489d53a737d9445b5f29e693cb9ee165b80f8daf9249a1a2c4",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/sft_seed102.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/raw/gemma31b_sft_seed102/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "e7f3e4e6fc5b1eb0adc142a8e66de525949622aab4a074a1b84265572ce87c58",
+      "published_sha256": "23eebe8788ef3523723a094376e2a2074fb826feb36dbde8c16bb0b12bd66be2",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/sft_seed102.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/analysis/details/new__gemma31b_sft_seed102.jsonl",
+      "uncompressed_sha256": "e96bc2b6f067f31ad266da7c4b9a2a829de45e0a155c063211e28226406e5d7a",
+      "published_sha256": "f68ab1d98f1a125922cc6db8f95a8c6441b5b94fe7a650b6ccb7b6b8e68a4e2b",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/sft_seed102.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_sft_seed102/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "c42e13488a005ad50355a31cd5e71db90b29c0c267ee895e350ae6caa692607f",
+      "published_sha256": "9edc96d10bd99059663b79bc3921cbc2ecb5cbbcd314a8b25eaea5e484c33fe6",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/sft_seed102.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_sft_seed102__n1_structural.jsonl",
+      "uncompressed_sha256": "332966edc61a938f6c573267c5504419c7b8ad1afb5d1ddc963239c425030a6f",
+      "published_sha256": "0158f39cc417cc64375542d61faf93ad009d7795621412f13a3fd3afc5bfff1f",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/sft_seed102.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_sft_seed102/n1_schema_explicit/raw_outputs.jsonl",
+      "uncompressed_sha256": "2c09c11a34c901d6cbda4486335216cbdbb38598aad2eb67590ce38a3aeb54b9",
+      "published_sha256": "79d2e0a0352aa33753aec6e25a2d018fa7bb8be6b5f6d05d4130c9579610ccaf",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/sft_seed102.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_sft_seed102__n1_schema_explicit.jsonl",
+      "uncompressed_sha256": "e57ae23c7ea3633bd39410c347a38d5efbef136ab1c58a76503eb0f0439d4178",
+      "published_sha256": "e421098375f431fd6edd61403559dfc6acc736f62aba71139a0c668c2c078062",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/sft_seed103.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/raw/gemma31b_sft_seed103/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "2a765695b8d60b01b2830d2e4e68512c138de89256d85453fae4c46021c042be",
+      "published_sha256": "0465ff93db800cb061f074ae42aa3c32f69931e2bc6b49a237c20458c2eb5db7",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/original/sft_seed103.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1_formal_outputs_v1/analysis/details/gemma31b_sft_seed103__n1_structural.jsonl",
+      "uncompressed_sha256": "46c3f339fc088fe33bad78313e14db56036e8a11f3fe0c31387e01c440f37f35",
+      "published_sha256": "efde6d0554017eb3053c22f4526f5578a4947b2a99dfd4f7c6534243c90955f7",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/sft_seed103.raw.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/raw/gemma31b_sft_seed103/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "4087d838c0ab189a9bbd73e19b1fc1e49c94ec047cad931088e9743d4520da4e",
+      "published_sha256": "9dbcb9a081689735809bf21940297f90a8fba165f775dc601ac8dfbe311bac84",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "gemma/explicit/sft_seed103.scored.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s02_schema_outputs_v1/analysis/details/new__gemma31b_sft_seed103.jsonl",
+      "uncompressed_sha256": "deecbd75cce3277d231b4c5b4002debe06fdefd93d1a7cab0ad187030d90a985",
+      "published_sha256": "54d838021d962f7a76d3197a7204c214bd634e56e339c519f9375ea3cf4b1bba",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/sft_seed103.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_sft_seed103/n1_structural/raw_outputs.jsonl",
+      "uncompressed_sha256": "8afb0ada4457453069a66e52ee277da486c02962c5a30c57e710a569a95f3be4",
+      "published_sha256": "0c7024158247a84673a2f2aade2d43e466c9912a1275c20410395ad06e7dd7a0",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/original/sft_seed103.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_sft_seed103__n1_structural.jsonl",
+      "uncompressed_sha256": "e000e2620cb87e45f342369dad67a825a6a8cb4c3d6bea07704afd5f7c136d4d",
+      "published_sha256": "b4aba01949fc195b757c989a5c1418f82bf1fd7c0926059034b1f9726848adc1",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/sft_seed103.raw.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/raw/qwen4_gguf_sft_seed103/n1_schema_explicit/raw_outputs.jsonl",
+      "uncompressed_sha256": "f3608c1eb04abbf313f6fcca899d8ea4ced302a62a7ea4a132748dfe0ca7c953",
+      "published_sha256": "45699632a2e95d30393c0f028f72401edfc5982bc2c9eca20402ac04222cf38a",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "qwen4/explicit/sft_seed103.scored.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_formal_v1/analysis/qwen4_gguf_sft_seed103__n1_schema_explicit.jsonl",
+      "uncompressed_sha256": "9bf249fd140cdce6885828663b8bff496d98ae32225625dfb61f19c5c08066d2",
+      "published_sha256": "2be5fccc46cc5dbb07512963d5c1bdbcb5f720f4598a7172fd63dca8f5fb1892",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "inputs/gemma_explicit.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s01_schema_prepare_wd077i_a/candidate_inputs.jsonl",
+      "uncompressed_sha256": "329640d4c6de23d38a1d7442a286f55ffeeeede1f5fb26cb6f4d1c456cc62782",
+      "published_sha256": "94ab2d5407ada10947905c89eca02b2409559a86de1f843a6e305652c191c41b",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "inputs/gemma_references.jsonl.gz",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s01_schema_prepare_wd077i_a/references.jsonl",
+      "uncompressed_sha256": "d4ce72c1c6ff55de8e541baed2c7944b5847f5205a0b9f1753568ea8c11ccf20",
+      "published_sha256": "afca95bf1af48d24c473ab23b089b788ddeb67c7904b0c1c255f4574f50ef146",
+      "transformation": "gzip only"
+    },
+    {
+      "file": "inputs/schema_instruction.txt",
+      "source_archive": "R1_R1S02_results.tar.gz",
+      "source_member": "r1s01_schema_prepare_wd077i_a/schema_instruction.txt",
+      "uncompressed_sha256": "96b34a7d4c3c12658056029fb019f1af80e99c576aa7dcdc3e115d7c5a0cc947",
+      "published_sha256": "96b34a7d4c3c12658056029fb019f1af80e99c576aa7dcdc3e115d7c5a0cc947",
+      "transformation": "none"
+    },
+    {
+      "file": "inputs/qwen4_inputs.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_plan_tftm1nx1/evaluation_inputs.jsonl",
+      "source_sha256": "849d6c618fe07fbcfa67f96fcf4558c50ab6a0966cabcadae0c10aebd42bd0a9",
+      "uncompressed_sha256": "b519c37b27ce7e80503e8a87a142634058ee6e35a4bc8660978403d3b5482398",
+      "published_sha256": "613853911fa03504bf3d94522f56a1d6f076712dcc96406631cb5940988bada1",
+      "transformation": "select the two 768-input structural conditions; JSON reserialized; all selected fields retained"
+    },
+    {
+      "file": "inputs/qwen4_references.jsonl.gz",
+      "source_archive": "QWEN07_results.tar.gz",
+      "source_member": "qwen4_gguf_plan_tftm1nx1/evaluation_references.jsonl",
+      "source_sha256": "98cf12f98fee1cac7356bb20d6d7c35c0468ea92cbc36b81b46079ce44e3ea2d",
+      "uncompressed_sha256": "cb2f1992a8eaf170eba579b58926b0fb1a5660bcaee8e3c3ed89eb0bd401f114",
+      "published_sha256": "f135e66b7ebb92d0c5a25ff6a450b5971322a26afff92643afa28eb5d5102de2",
+      "transformation": "select the two 768-input structural conditions; JSON reserialized; all selected fields retained"
+    }
+  ],
+  "source_reference": [
+    {
+      "file": "source_reference/A5_R1_formal_trainer.py",
+      "original_sha256": "ff77368d7716d196610b4eece32f9b626f6e0898dbe8cccc3ce525199f7ab0f8",
+      "published_sha256": "928ec109d9ebdfe861dcebd9a2ded5522f466485b1111e66de510b3f90b1cf9e",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/A5_R1_run_formal.py",
+      "original_sha256": "e227e185e1f54546e244ebaee3d603389e16fc1cbbb8ccbe31a108bcd674d822",
+      "published_sha256": "332358716e66768a5bb7c38a40f6a422684713e7d98edd80c4c3473f65ab6da5",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/r013_inference_runtime.py",
+      "original_sha256": "4a80fab04821a6ca686b9f3d32a9ec197bad84a72ca273330134a14c6a1b2203",
+      "published_sha256": "d4c2c813f17576e6962569fb9a7c7f180d444d7677c37604e0352f88615cecfb",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/A5_R1S_01_prepare_schema.py",
+      "original_sha256": "0f096989a68163d95643c792be2354ea2a6cf3362c0e8d393e83e02ababcbfd8",
+      "published_sha256": "7c5f8dbc653fecdd230e64e930fdf85d3736bee44766ac4a37f930fc32f3dfa8",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/A5_R1S_02_run.py",
+      "original_sha256": "ff4add08df782734f3a7476804a12293cc137640fbfba7822f1440bd3a4a2559",
+      "published_sha256": "26aacd5fc83beb63f7419f96c6d1fea7e040b1160f1c3352ab397a324a6c6add",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/A5_R1S_02_analyze.py",
+      "original_sha256": "a825cf15e0dd856a9114f4a52ac5a5762df50fc154cf674ae0cde4970c1cb4d3",
+      "published_sha256": "7a8e94363411de12654313ad186df73a61a5c33de65a1f697b01fe2436533db0",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/prediction_boundary.py",
+      "original_sha256": "0ed08ea4fa2be5f01b80a4a0152bf4f798c13707ea5b2debd69956700342b485",
+      "published_sha256": "402caf684e45d68b3fc5c5df7e3f3c24bad629a4c059cdee61232461f03a4b63",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/qwen07_common.py",
+      "original_sha256": "c4109b8b4233002a869a454cd09dfd5172d78329df891134504c6d54bb8e3e39",
+      "published_sha256": "e1763f01820f71a23b77c8cb368a25051f75544511bd18e8324aaf9bf14977cf",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/qwen07_runtime.py",
+      "original_sha256": "a1e85c4f38c0c1bdaa2c63c2d55332bbc8cd9fb9de54dfd843202c825538cd8a",
+      "published_sha256": "6d5e9c7dd3f7ba4f813d8948704ae25bb5dd124cfca0cb7124d015082bc69d36",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    },
+    {
+      "file": "source_reference/qwen07_analyze.py",
+      "original_sha256": "91922e006a5a5b5a41e0d2f13e726a3566bb3cbec67ea4cb9b9b00919af4c484",
+      "published_sha256": "c5f4f3cb943a4b4ff8127d959dec47fad378744d78e087a601910b98a140627c",
+      "changes": "Machine root replaced by EXPERIMENT_ROOT (default ./experiment_workspace) where defined, and relative example paths. Experiment logic and frozen guards retained; historical bindings need original dependencies."
+    }
+  ],
+  "frozen_scorers": {
+    "A5_E0_2b_score_audit.py": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+    "A5_E1_run_pilot_v2.py": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473"
+  },
+  "scorer_transformation": "Extract exact scoring function source text and required constants/imports; omit unrelated old CLI and machine paths. No scoring logic changes.",
+  "scope": "Only S12 Gemma31B and Qwen4 structural original/explicit prompts. Gemma12B and older test_id/family outputs were not selected because they are not the S12 comparison.",
+  "settings_transformation": "Selected scientific fields from recorded plans/bindings; local model paths represented relative to experiment_workspace; v17 training summary and phase hardware statement included."
+}

@@ -10,15 +10,23 @@ import tempfile
 import numpy as np
 
 sys.dont_write_bytecode = True
-ROOT = Path('C:/Users/zhuji/Documents/New project')
-SOURCE = ROOT / 'output/a5_e3_paper_document/source'
-DATA = ROOT / 'protocol-state-tracking/datasets/protocol_state_tracking_v1/chat/compact_delta'
-SCRIPT = Path('C:/Users/zhuji/Desktop/A5_S1_analyze_joint_errors.py')
+ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--source-dir', type=Path, default=ROOT / '.audit/e3/extracted_archive',
+                    help='Verified E3 extraction produced by code/e3_backtest/verify.py')
+parser.add_argument('--helpers-dir', type=Path, default=ROOT / '.audit/legacy/helpers',
+                    help='Frozen helpers prepared by code/prepare_legacy_helpers.py')
+parser.add_argument('--data-dir', type=Path,
+                    default=ROOT / 'data/benchmark/protocol_state_tracking_v1/chat/compact_delta')
+options = parser.parse_args()
+SOURCE = options.source_dir.resolve()
+DATA = options.data_dir.resolve()
+SCRIPT = options.helpers_dir.resolve() / 'A5_S1_analyze_joint_errors.py'
 spec = importlib.util.spec_from_file_location('joint', SCRIPT)
 joint = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(joint)
-scorer, strict_info = joint.load_frozen(SOURCE / 'A5_E0_2b_score_audit.py', joint.STRICT_HASH, 'strict_qa')
-sem, sem_info = joint.load_frozen(SOURCE / 'A5_E1_run_pilot_v2.py', joint.SEMANTIC_HASH, 'sem_qa')
+scorer, strict_info = joint.load_frozen(options.helpers_dir / 'A5_E0_2b_score_audit.py', joint.STRICT_HASH, 'strict_qa')
+sem, sem_info = joint.load_frozen(options.helpers_dir / 'A5_E1_run_pilot_v2.py', joint.SEMANTIC_HASH, 'sem_qa')
 expected = {
     ('44', 'test_id'): (360, 360, 360, 0, 0, 0),
     ('44', 'test_family_ood'): (952, 1010, 1071, 116, 190, 0),

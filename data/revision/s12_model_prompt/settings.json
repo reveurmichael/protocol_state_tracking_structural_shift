@@ -1,0 +1,288 @@
+{
+  "scope": "S12 fixed 768-input set; models and seeds from the recorded experiments; CPU rescoring is the verified public entry point.",
+  "hardware": {
+    "Qwen3_and_Llama": "RTX 4090 24 GB",
+    "Gemma4_and_Qwen4": "RTX 5090 32 GB",
+    "provenance": "Phase-level experiment record, not individual per-run receipts; no matched cross-GPU experiment."
+  },
+  "gemma": {
+    "source_archive": "R1_R1S02_results.tar.gz",
+    "repository": "google/gemma-4-31B-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "boundary": {
+      "architecture": "Gemma4ForConditionalGeneration",
+      "eos_token_ids": [
+        1,
+        106,
+        50
+      ],
+      "eos_token_literals": {
+        "1": "<eos>",
+        "106": "<turn|>",
+        "50": "<|tool_response>"
+      },
+      "files_sha256": {
+        "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+        "config.json": "e967dd38bc5cfd38bd09a995a7bf4a754075df2b46aba68f7fbb5a791e6d8dd1",
+        "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+        "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+      },
+      "folder": "gemma-4-31B-it-842da379",
+      "model_type": "gemma4",
+      "path": "experiment_workspace/models/gemma-4-31B-it-842da379",
+      "repository": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "tokenizer_class": "GemmaTokenizer"
+    },
+    "decoder": {
+      "batch_size": 1,
+      "do_sample": false,
+      "enable_thinking": false,
+      "input_cap": 512,
+      "max_new_tokens": 512,
+      "num_beams": 1,
+      "pad_token_id": 0,
+      "prompt_plus_output_envelope": 1024,
+      "sampling_only_generation_fields": "ALL_NONE",
+      "use_cache": true
+    },
+    "training": {
+      "quantization": "NF4 base, BF16 computation",
+      "seeds": [
+        101,
+        102,
+        103
+      ],
+      "examples": 1626,
+      "epochs": 3,
+      "updates_per_seed": 612,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0,
+      "selection": "final third-epoch checkpoint fixed by design; development loss diagnostic only"
+    }
+  },
+  "qwen4": {
+    "model": {
+      "exact_gguf_parent_bf16_revision_proven": false,
+      "expert_stacks": 80,
+      "files": [
+        {
+          "bytes": 20516282464,
+          "path": "experiment_workspace/models/Qwen4-35B-A3B-GGUF-3260a77d-UD-IQ4_XS/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+        },
+        {
+          "bytes": 11520258240,
+          "path": "experiment_workspace/models/Qwen4-35B-A3B-GGUF-3260a77d-UD-IQ4_XS/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+        }
+      ],
+      "native_tokenizer_repository": "Qwen/Qwen4-35B-A3B",
+      "native_tokenizer_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "ngram_table": "frozen file-backed row lookup",
+      "quantization": "UD-IQ4_XS mixed packed GGUF, not NF4",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "runtime_class": "Qwen4ExpForCausalLM",
+      "runtime_text_layers": 40,
+      "same_base_for_all_conditions": true
+    },
+    "training": {
+      "all_checkpoints_retained": true,
+      "checkpoint_contents": [
+        "adapter",
+        "optimizer",
+        "scheduler",
+        "Python/NumPy/CPU/CUDA RNG",
+        "data cursor",
+        "source/plan hashes"
+      ],
+      "checkpoint_selection": "final epoch3/update612 only; no best-dev or best-seed selection",
+      "checkpointing": "non-reentrant",
+      "checkpoints_at_updates": [
+        102,
+        204,
+        306,
+        408,
+        510,
+        612
+      ],
+      "clip_norm": 1.0,
+      "dev_rows": 360,
+      "development": "360 losses before training and at each epoch end; diagnostics only; restore RNG afterward",
+      "engineering_adapter_reuse": false,
+      "epoch_tail_loss_divisor": 2,
+      "epoch_tail_microbatches": 2,
+      "epoch_updates": 204,
+      "epochs": 3,
+      "fresh_base_and_adapter_per_seed": true,
+      "full_token_cap": 512,
+      "gradient_accumulation": 8,
+      "labels": "mask entire generation prefix including empty think tags; supervise answer and im_end only",
+      "lora": {
+        "alpha": 32,
+        "bias": "none",
+        "dropout": 0.0,
+        "excluded": [
+          "indexer",
+          "experts",
+          "PLE",
+          "head"
+        ],
+        "rank": 16,
+        "target": "190 self_attn/linear_attn projections as step03.attention_target",
+        "task_type": "CAUSAL_LM",
+        "trainable_tensors": 380
+      },
+      "loss_weighting": "mean of per-example answer-only mean cross entropy",
+      "microbatch_size": 1,
+      "native_trailing_newline": "verify native masked newline, omit it from candidate after terminal im_end",
+      "optimizer": {
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "foreach": false,
+        "fused": false,
+        "lr": 0.0001,
+        "name": "torch.optim.AdamW",
+        "weight_decay": 0.0
+      },
+      "packing": false,
+      "schedule": "training_order.jsonl; pair shuffle and within-pair shuffle using random.Random(seed*1000003+epoch)",
+      "scheduler": {
+        "cycles": 0.5,
+        "initial_lr": 0.0,
+        "name": "get_cosine_schedule_with_warmup",
+        "step_order": "accumulate -> finite checks -> clip -> optimizer.step -> scheduler.step -> zero_grad",
+        "total_steps": 612,
+        "warmup_steps": 20
+      },
+      "seed_microbatches": 4878,
+      "seed_updates": 612,
+      "seeds": [
+        101,
+        102,
+        103
+      ],
+      "total_microbatches": 14634,
+      "total_updates": 1836,
+      "train_rows": 1626,
+      "truncation": false
+    },
+    "evaluation": {
+      "assistant_gold_in_inference_inputs": false,
+      "conditions": [
+        "qwen4_gguf_unadapted",
+        "qwen4_gguf_sft_seed101",
+        "qwen4_gguf_sft_seed102",
+        "qwen4_gguf_sft_seed103"
+      ],
+      "core_original_prompt_outputs": 9312,
+      "do_sample": false,
+      "extra_length_generations": 0,
+      "failure_policy": "All expected inputs retained in denominator; missing rows block completion. Technical errors are saved outcomes, never silently retried or dropped.",
+      "jobs": 16,
+      "length_is_family_subset": true,
+      "length_rows_per_condition": 220,
+      "max_new_tokens": 512,
+      "max_prompt_tokens": 512,
+      "native_boundary": "step05.native_boundary; optional terminal stop removed; reject other control tokens; no fence repair",
+      "native_reasoning_effort": "off",
+      "new_outputs": 12384,
+      "num_beams": 1,
+      "original_and_schema_reference_ids_identical": true,
+      "pad_id": 248044,
+      "raw_evidence": [
+        "input and output token IDs",
+        "latency",
+        "budget hits",
+        "status/error",
+        "source and adapter hashes"
+      ],
+      "resumption": "Continue only unrecorded IDs with identical source/binding; completed error outcomes are not replaced.",
+      "schema_sensitivity_outputs": 3072,
+      "splits": {
+        "n1_schema_explicit": 768,
+        "n1_structural": 768,
+        "test_family_ood": 1200,
+        "test_id": 360
+      },
+      "stop_ids": [
+        248046,
+        248044
+      ],
+      "use_cache": true
+    },
+    "analysis": {
+      "bootstrap": {
+        "draws": 50000,
+        "implementation": "NumPy default_rng; sample32 with replacement per sorted stratum, retain all8 rows; percentile(method=linear)",
+        "interpretation": "Descriptive approximate95 protocol interval; conditional on these three seeds; not new-seed uncertainty",
+        "interval_percentiles": [
+          2.5,
+          97.5
+        ],
+        "paired": true,
+        "protocols_per_stratum": 32,
+        "seed": 2026121006,
+        "shared_draws_across_conditions_and_prompts": true,
+        "strata": 3,
+        "unit": "whole protocol with every valid-invalid pair retained"
+      },
+      "metrics_must_preserve_frozen_semantics": true,
+      "no_outcome_based_exclusions": true,
+      "original_results_preserved": true,
+      "primary": "N1 original-prompt StrictEM: equal mean of three SFT seeds minus unadapted same GGUF",
+      "scorer_files": {
+        "A5_E0_2b_score_audit.py": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+        "A5_E1_run_pilot_v2.py": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473"
+      },
+      "secondary": [
+        "N1 schema-prompt same contrast",
+        "schema minus original paired prompt effects for each condition",
+        "test_id, Family and derived Length descriptive scores",
+        "N1 length4/length8 slices",
+        "SemV/SemR/SemJ, JSON/schema/consistency, FR/FA with their denominators, unscorable judgments/records, budget hits and cost"
+      ],
+      "unscorable_not_equal_to_zero_error": true
+    },
+    "runtime": {
+      "causal_conv1d": "retain preflight reference implementation; no automatic kernel/package upgrades",
+      "compiler_disabled": true,
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "dtype": "bfloat16",
+      "python_env": "experiment_workspace/qwen4_gguf_env_v1",
+      "sdpa": "MATH only",
+      "tf32": false,
+      "versions": {
+        "gguf": "0.19.0",
+        "peft": "0.22.0",
+        "torch": "2.8.0+cu128",
+        "torchao": "0.13.0",
+        "transformers": "5.18.0",
+        "unsloth": "2026.12.5",
+        "unsloth-zoo": "2026.12.4"
+      },
+      "warn_only": false
+    },
+    "limits": [
+      "Previously studied data, not independent confirmation.",
+      "Quantization and runtime differ from Gemma; cross-model differences do not isolate architecture.",
+      "StrictEM includes format compliance; semantic and schema metrics must be reported alongside it.",
+      "Third-party GGUF byte identity is pinned; exact parent BF16 revision remains unproven.",
+      "Schema sensitivity was motivated by earlier Gemma results; it is planned here before formal Qwen outputs."
+    ]
+  },
+  "availability": {
+    "weights_and_adapters_included": false,
+    "gpu_generation_reexecuted_for_release": false,
+    "tokenizer_decode_reexecuted_by_cpu_verifier": false,
+    "cpu_verifier": "Replays presented rules, verifies stored raw/scoring boundary, reruns frozen score functions, and compares row scores and reported aggregates. It does not load model tokenizers or weights."
+  }
+}

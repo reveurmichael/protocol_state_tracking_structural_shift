@@ -1,0 +1,163 @@
+{
+  "manuscript_version": "v17",
+  "prepared_date": "2026-12-18",
+  "base_commit": "b9881db2d8b5f2ade30ca69a878c2977b1fdfbb7",
+  "scope": "CPU rescoring and recorded-data verification; no new training, model generation, or API requests.",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.3"
+  },
+  "appendix": {
+    "sha256": "ac43a5242ad05b0eaad799a9a7336a81d5b54f217f00a1046abb83529bef2bc9",
+    "pages": 49,
+    "matches_approved_v17_pdf": true,
+    "source_matches_approved_v17": true
+  },
+  "checks": [
+    {
+      "command": "python code/benchmark/verify_dataset.py",
+      "status": "PASS",
+      "manifest_files": 44,
+      "representation_rows_checked": 30128,
+      "length_nested_in_family": true
+    },
+    {
+      "command": "python code/e2_confirmation/verify.py data/raw/a5_e2_paper_materials.zip --output-dir .audit/e2",
+      "status": "PASS",
+      "manifest_members_checked": 66415,
+      "raw_outputs_rescored": 18432,
+      "conditions": 24,
+      "primary_intervals_reproduced": 4
+    },
+    {
+      "command": "python code/e3_backtest/verify.py --archive data/raw/a5_e3_results.tar.gz --output-dir .audit/e3",
+      "status": "PASS",
+      "raw_outputs_rescored": 6240,
+      "preflight_file_hashes_checked": 158,
+      "intervals_reproduced": 66,
+      "maximum_interval_error_pp": 0
+    },
+    {
+      "command": "python code/make_e2_confirmation.py",
+      "status": "PASS",
+      "scope": "Aggregate-to-figure reproduction"
+    },
+    {
+      "command": "python code/make_structural_extension_figure.py",
+      "status": "PASS",
+      "scope": "Aggregate-to-figure reproduction"
+    },
+    {
+      "command": "python code/n2_n3/A5_N2_analyze.py --self-test",
+      "status": "PASS",
+      "constructed_cases": 21,
+      "scope": "Constructed regression cases, not new experiment results"
+    },
+    {
+      "command": "python code/revision/s12_model_prompt/verify.py",
+      "status": "PASS",
+      "raw_outputs_rescored": 12288,
+      "shared_inputs": 768,
+      "tables": [
+        "S40",
+        "S41"
+      ],
+      "frozen_scorer_regression_cases": 13
+    },
+    {
+      "command": "python code/revision/s13_reasoning/verify.py",
+      "status": "PASS",
+      "raw_outputs_rescored": 1536,
+      "shared_inputs": 192,
+      "bootstrap_draws": 50000,
+      "tables": [
+        "S42",
+        "S43"
+      ]
+    },
+    {
+      "command": "python code/revision/s14_budget_api/verify.py",
+      "status": "PASS",
+      "gemma_outputs_rescored": 768,
+      "bailian_planned_requests": 144,
+      "bailian_failed_requests_retained": 1,
+      "official_deepseek_outputs": 96,
+      "api_cohort_trace_id_overlap": 10,
+      "tables": [
+        "S44",
+        "S45",
+        "S46"
+      ],
+      "bootstrap_draws": 50000
+    },
+    {
+      "command": "python code/revision/s14_budget_api/verify.py --tokenizer-json <exact-archived-tokenizer.json> --output .audit/s14/tokenizer_report.json",
+      "status": "PASS",
+      "scope": "Optional original-tokenizer check performed locally; tokenizer is not bundled",
+      "gemma_continuations_redecoded": 768,
+      "tokenizers_version": "0.22.1"
+    },
+    {
+      "check": "S14 alternate --data-dir integrity regression",
+      "status": "PASS",
+      "alternate_directory_verified": true,
+      "changed_data_byte_rejected": true
+    },
+    {
+      "command": "python code/revision/s15_feedback/feedback.py",
+      "status": "PASS",
+      "constructed_cases": 12,
+      "scope": "Constructed bounded-feedback contract cases"
+    },
+    {
+      "command": "python code/revision/s15_feedback/verify.py",
+      "status": "PASS",
+      "reused_initial_outputs_rescored": 192,
+      "revision_outputs_rescored": 384,
+      "revision_requests_reconstructed": 384,
+      "bootstrap_draws": 50000,
+      "tables": [
+        "S47",
+        "S48",
+        "S49"
+      ]
+    },
+    {
+      "command": "python code/verify_legacy_analysis.py --full",
+      "status": "PASS",
+      "frozen_helpers_checked": 13,
+      "n3_constructed_cases": 27,
+      "strict_scorer_constructed_cases": 13,
+      "s2_constructed_cases": 11,
+      "s1_archived_model_split_checks": 6,
+      "s1_separately_labelled_synthetic_pipeline_checks": 1,
+      "s2_raw_outputs_rescored": 6240,
+      "s2_bootstrap_draws": 20000,
+      "s2_numerical_files_byte_identical": [
+        "e3_metric_gap.csv",
+        "protocol_gap.csv",
+        "per_input_gap.jsonl"
+      ],
+      "scope": "N3 constructed tests only; S1 two archived checkpoints; S2 complete paired metric-gap numerical reproduction."
+    }
+  ],
+  "limits": [
+    "No full GPU or hosted-service regeneration was attempted; model artifacts and complete historical environments are not bundled.",
+    "S12/S13/S15 CPU checks use archived text and native-boundary metadata, without reloading the original tokenizer to independently decode all tokens.",
+    "Historical aggregate-only pilot/prompt results retain their original availability limits.",
+    "Source-reference excerpts are not standalone model launchers; source transformations and omissions are documented.",
+    "Exact BF16 parent for the Qwen4 GGUF and individual 5090 run-specific hardware receipts remain unavailable.",
+    "S15 reuses S13 direct outputs; cohorts and checkpoint evaluations are not independent samples and counts must not be pooled.",
+    "Legacy N3 validation covers constructed tests, not a complete five-checkpoint numerical rerun; S1 empirical checks cover two checkpoints and three nested splits."
+  ],
+  "release_integrity": {
+    "status": "PASS",
+    "scientific_files_checked": 372,
+    "staged_scientific_files_match_working_bytes": true,
+    "relative_markdown_links_checked": 91,
+    "missing_relative_links": 0,
+    "git_diff_check": "PASS",
+    "new_or_updated_python_sources_syntax_checked": 35,
+    "credential_and_personal_path_pattern_scan": "No matches in 156 added/updated text or decompressed files; this is a pattern scan, not a claim of exhaustive detection."
+  }
+}

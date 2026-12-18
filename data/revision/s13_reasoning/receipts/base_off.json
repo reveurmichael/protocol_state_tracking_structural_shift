@@ -1,0 +1,27 @@
+{
+  "files_sha256": {
+    "raw_outputs.jsonl": "9f651ad8158f4f0b37912698687d0f555edce65d332ebdcd5e38f40c88dd55c0"
+  },
+  "gguf_before": [
+    {
+      "bytes": 20516282464,
+      "file": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "mtime_ns": 1796869437104110662,
+      "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+    },
+    {
+      "bytes": 11520258240,
+      "file": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+      "mtime_ns": 1796873079437575544,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "job": "base_off",
+  "plan_hash": "3b0e403285bb88e40abc486de74a9aff9caab8999a92fddae7bd3432aca93211",
+  "result": {
+    "adapter_sha256": null,
+    "rows": 192,
+    "technical_errors": 0
+  },
+  "status": "QWEN08_GENERATION_JOB_COMPLETE"
+}

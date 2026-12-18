@@ -1,0 +1,51 @@
+{
+  "bootstrap_seed": 2026121305,
+  "conditions": [
+    "direct",
+    "self_review",
+    "rule_feedback"
+  ],
+  "controls": {
+    "base_tokens": 248044,
+    "stop_ids": [
+      248046,
+      248044
+    ],
+    "think_end": 248069,
+    "think_start": 248068,
+    "vocab_size": 248320
+  },
+  "direct_reused": 192,
+  "failures": "append failure once and stop; manual start continues after recorded rows, never retries a recorded outcome; partial tail stops",
+  "formal_new_outputs": 384,
+  "generation_source_sha256": "7d713d5e22ea4fb90bcbada1ebfb8beddb209a6f7d6206605130cb8545d28902",
+  "generation_started": false,
+  "input_cap": 1536,
+  "model": "same unadapted GGUF and fresh zero-B adapter as base_off; trained adapter not loaded",
+  "order": "same384 interleaved requests frozen in R5.01",
+  "output_cap": 1024,
+  "package_sha256": "6e776adc1ee8afe49aaffc1cd5c434319645aed7203480a1a238be0af853c3cd",
+  "plan_hash": "91f473d6abc63a5e2285f7e0b8dc831523b8343edcca3733cc018ebaeb158397",
+  "preformal_capture_check": "first two saved synthetic smoke records must exactly replay via actual capture wrapper",
+  "primary": "rule_feedback minus self_review StrictEM; all192; protocol-stratified50000 paired draws",
+  "r5_02_package_sha256": "d1aba757a10ab8149c2ffb9ab84d53bf0a87f0f2cca527f48c7df5362bc9afbf",
+  "reasoning_effort": "off",
+  "requests_sha256": "4a745d572f6175e2395d1554c4d5aa90a1a2f6703087a8afd3dc79d5696a1ee4",
+  "sampling": "greedy; one beam; MATH; original pinned runtime",
+  "scorer_sha256": "91922e006a5a5b5a41e0d2f13e726a3566bb3cbec67ea4cb9b9b00919af4c484",
+  "seed": 101,
+  "source_files_sha256": {
+    "r5_01_review_plan_v1/feedback_audit.json": "c900c044b66abe56c09956ff2dbd2ae4b3595c6e9c0d23ab20803008129b7c06",
+    "r5_01_review_plan_v1/groups.json": "f5f2d16a435629613a2335b428d1fb936c37d74d051a77f8488101c92fba91fc",
+    "r5_01_review_plan_v1/plan.json": "60375c196c3f548d6463aa0f04693113dd9d2033ead87c4a71a24225db3bbb12",
+    "r5_01_review_plan_v1/prepare_complete.json": "eb2da4fbcd47cc2cb22233cbb74e384839266653a29fb16011aa49b65469d97a",
+    "r5_01_review_plan_v1/references.json": "a221b9fc403b3751e3f0cc23af027702fdc3c7e40321735322dae6a89b60a22f",
+    "r5_01_review_plan_v1/report.json": "115b1536519fec7207141158eb6adfd852a6f774c37f0fba19d135bbf82345fe",
+    "r5_01_review_plan_v1/requests.json": "4a745d572f6175e2395d1554c4d5aa90a1a2f6703087a8afd3dc79d5696a1ee4",
+    "r5_02_preflight_v1/binding/binding.json": "5dcd0035ab4b4eb10eae145c01fcd3495daad078570072c522242e265f5d9204",
+    "r5_02_preflight_v1/binding/binding_complete.json": "750df171fc8518e323053d60b4021873a775d1623b566d6af982a7e870441be3",
+    "r5_02_preflight_v1/runtime/preflight_complete.json": "d439e63328e9018075d2c0adc101199b4c8146db42941f21e334ff95fc644d2a"
+  },
+  "status": "R5_03_FORMAL_RUNNER_AND_SCORER_BOUND_NOT_STARTED",
+  "training_run": false
+}

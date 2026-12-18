@@ -1,0 +1,1571 @@
+% !TeX program = xelatex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{indentfirst}
+\usepackage{url}
+\usepackage{longtable,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{headfill}{HTML}{EFF3F1}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Appendix\par}
+\vspace{6pt}
+{\large High Accuracy in Validity Judgments Can Mask Protocol Execution Errors in Fine-Tuned Language Models\par}
+\end{center}
+
+This appendix provides the task and scoring specifications, complete experimental results, and methods for reproducing the analyses. Data, model predictions, code, and configurations are available in the companion repository.\footnotemark
+\footnotetext{Materials: \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift}{GitHub repository}, \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/tree/main/data}{data and results}, and \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/tree/main/code}{code and configurations}.}
+
+\section{Task specification and scoring conventions}
+\label{sec:supp-contract}
+\subsection{Reference fields and execution boundary}
+The task requires a validity decision, ordered state-change records, and the first illegal event position. Table~\ref{tab:fields} gives their JSON keys; the output representation is named \path{compact_delta} in the code. We use Qwen3 and Llama as abbreviations for Qwen3-8B and Llama-3.1-8B-Instruct. Gemma4 and Qwen4 denote Gemma-4-31B-it and the tested quantized Qwen4-35B-A3B implementation, respectively. Reference execution reads \path{initial_state}, \path{events}, and \path{protocol.transitions}, applies each legal transition in order, and stops before the first illegal event. Legal self-loops contribute records even when the state is unchanged. Reference labels do not depend on model outputs.
+
+\begin{table}[!htbp]
+\caption{Exact JSON fields corresponding to the three task outputs described in the main paper.}
+\label{tab:fields}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{headfill}
+Field & Meaning\\
+\midrule
+\path{is_valid} & Boolean decision indicating whether every supplied event is legal.\\
+\path{state_changes} & Ordered state-change records for the legal prefix, including executed self-loops.\\
+\path{first_invalid_step} & One-based position of the first illegal event; \texttt{null} for a valid sequence.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The boundary $t^\star=n+1$ in the reference algorithm denotes complete legal execution. Its serialized error-position field is \texttt{null}, not the integer $n+1$. For an invalid sequence, the field contains $t^\star\in\{1,\ldots,n\}$. A model that rejects an input and reports position $n+1$ is therefore predicting an error beyond the supplied events. This differs from using $n+1$ internally to denote successful completion.
+
+\subsection{Formal task notation}
+We represent a protocol as
+\begin{equation}
+P=(Q,X,\Sigma,T,q_0),
+\end{equation}
+where $Q$ is the finite state set, $X$ denotes the state fields, $\Sigma$ is the event set, $T$ is the transition set, and $q_0$ is the initial state. The rules induce a partial transition function $\delta_P$. For $\tau=(e_1,\ldots,e_n)$, execution starts from $c_0=q_0$ and follows $c_t=\delta_P(c_{t-1},e_t)$ whenever the transition is legal. Execution stops before the first event for which $\delta_P$ is undefined. A legal event contributes a record even when it leaves the state unchanged, as in a self-loop. Validity requires every supplied event to be legal; reaching a terminal state is not required.
+
+Let $\mathcal I_\tau$ contain only the first illegal event position, or be empty if all events are legal. The execution boundary and validity label are
+\begin{equation}
+\begin{aligned}
+t^\star&=\begin{cases}
+\min\mathcal I_\tau, & \mathcal I_\tau\ne\emptyset,\\
+n+1, & \mathcal I_\tau=\emptyset,
+\end{cases}\\
+y_{\mathrm{valid}}&=\mathbf{1}[t^\star=n+1].
+\end{aligned}
+\end{equation}
+The internal boundary $t^\star=n+1$ means that all supplied events were executed legally. It does not denote an additional event. A response that rejects the sequence at this position therefore reports an error beyond the input. The decision, records, and reported position must agree with this same execution.
+
+\subsection{Parsing, compatibility, and denominators}
+The primary evaluation parses responses, applies predefined compatibility mappings, canonicalizes list representations, validates fields, and compares the result with deterministic replay. The key \path{first_invalid_event} is accepted as an alias for \path{first_invalid_step}. Conditions are matched by \path{trace_id}, and identifiers are checked before aggregation. Missing values receive no inferred replacements. Malformed JSON counts as a parse failure; absent required fields count as structure or field errors.
+
+Complete-output accuracy (EM, exact match) requires equality of all canonical output components; state-record accuracy (TM, trajectory match) compares only the ordered state-change records. First-invalid-step accuracy uses reference-invalid traces. Pair accuracy (PairAcc) uses valid--invalid pairs and requires both complete predictions to be correct. False-rejection rate (FR) and false-acceptance rate (FA) use valid and invalid traces, respectively, as their denominators; $n_{\mathrm{FR}}$ and $n_{\mathrm{FA}}$ denote the corresponding error counts. Rates are reported as percentages and their changes in percentage points (pp).
+
+In the single-checkpoint base-versus-LoRA comparison, the untuned model often uses \path{valid} and \path{trajectory}. Its validity decisions are scored using the \path{valid}/\path{is_valid} mapping. The alternative record representation is outside the primary output specification, so base-model results cover parseability, schema compliance, and validity accuracy. Complete-output and pair accuracy are reported only for the fine-tuned model.
+
+The state-information pilot, projection studies, original-task backtest, and eight-state extension use the stricter scoring procedure. Validity accuracy (SemV) accepts the predefined \path{is_valid}/\path{valid} mapping; conflicting aliases and unusable predictions receive no credit. State-record accuracy (SemR) uses the record/trajectory mapping without repairing or inferring missing transitions. Strict complete-output exact match (StrictEM) additionally requires the prescribed typed schema, internal consistency, and complete reference equality. All inputs remain in accuracy denominators. In the main-paper tables, Complete output, Validity, and State records correspond to StrictEM, SemV, and SemR, respectively. These scores remain distinct from benchmark EM and TM because the normalization and complete-output checks differ.
+
+Output consistency measures agreement among response components. We exclude its aggregate estimate from the matched four-split comparison because the event-extraction procedure can mix the protocol event inventory with the numbered input events. This limitation concerns that estimate; missing and malformed responses still count as failures under the applicable scoring rules.
+
+\section{Benchmark, prompt comparisons, and error audits}
+\label{sec:supp-identifiers}
+\subsection{Dataset and prompt mapping}
+The main benchmark is identified as \path{protocol_state_tracking_v1}. Its training and development sets contain 1,626 and 360 instances. Test-ID contains 360 traces; Family OOD contains 1,200, of which 220 belong to the Length subset and 980 to the shorter group. The separate Nested evaluation contains 400 traces and covers Qwen3 runs~1--3. Length is not an additional disjoint population.
+
+Prompt confirmation uses 64 protocols, 256 valid--invalid pairs, and 512 sequences. The protocols comprise 32 linear paths, 16 branching-and-merging paths, and 16 retry-loop protocols, labeled \path{linear}, \path{branch_merge}, and \path{retry_loop} in the data. Input filtering reduces exact duplication with the benchmark while retaining these structural motifs.
+
+The guarded prompt, \path{guarded_loop_only}, explicitly permits legal self-loops. The Schema condition combines these instructions with JSON Schema-constrained decoding; its identifier is \path{guarded_loop_only_schema_v1}, and its Llama implementation uses \path{lm-format-enforcer}. Relative to baseline, Schema changes both the instructions and the generation constraint.
+
+\subsection{Matched four-split baseline results}
+\label{sec:matched-baselines-supp}
+The matched comparison uses the fixed checkpoint from Qwen3 run~3 and one fixed Llama checkpoint on the same four split definitions. Table~\ref{tab:matched-baselines-supp} gives the exact values underlying the matched-baseline curve in the main text; Length is nested within Family OOD.
+\Needspace{15\baselineskip}
+\begingroup
+\footnotesize
+\begin{longtable}{@{}llrr@{}}
+\caption{Baseline complete-output (EM) and pair (PairAcc) accuracy in the matched four-split comparison. Each model uses one fixed checkpoint; $N$ counts sequences. Values are percentages.}\label{tab:matched-baselines-supp}\\
+\toprule
+\rowcolor{headfill}
+Split ($N$) & Model & EM & PairAcc\\
+\midrule
+Dev (360) & Qwen3 run~3 & 100.00 & 100.00\\
+Dev (360) & Llama & 100.00 & 100.00\\
+Test-ID (360) & Qwen3 run~3 & 100.00 & 100.00\\
+Test-ID (360) & Llama & 100.00 & 100.00\\
+Family OOD (1,200) & Qwen3 run~3 & 79.33 & 63.17\\
+Family OOD (1,200) & Llama & 52.08 & 34.33\\
+Length subset (220) & Qwen3 run~3 & 64.09 & 42.73\\
+Length subset (220) & Llama & 48.18 & 31.82\\
+\bottomrule
+\end{longtable}
+\endgroup
+The matched Llama comparison uses condition-level evaluation summaries. Its repair and regression counts are inconsistent with those scores and are therefore excluded. This limits the Llama evidence to condition-level performance. The Qwen3 prompt-confirmation and projection results additionally undergo prediction-level rescoring, as described in Section~\ref{sec:supp-runtime}.
+
+\subsection{Matched Qwen3 prompt transitions}
+Relative to baseline, guarded repairs 0 complete outputs and regresses on 37 in the development set, with corresponding repair/regression counts of 0/44 on the in-distribution test, 175/227 on unseen protocol structures, and 62/35 on the longer-sequence subset. Schema and guarded predictions were identical on the in-distribution and structural-shift tests; their two development-set representation differences did not change complete-output correctness. The gain on longer sequences therefore occurs alongside regressions on the other three sets.
+
+\subsection{Additional error-audit details}
+One additional check asks whether the record supports the model's claimed stopping point. For a reported position $k$, the exact-prefix flag requires the record to match replay through event $k-1$, with integer $1\leq k\leq n+1$. The flag is not applicable when the position is missing or unusable. It is reported separately from the mutually exclusive location categories. The main-paper row \emph{Error reported just beyond input} refers specifically to $k=n+1$, the first position after the supplied events, rather than every out-of-range position.
+
+Across the five fine-tuning runs, the test of unseen protocol structures contained 437 false rejections among 3,000 valid instances (14.57\%) and 30 false acceptances among 3,000 invalid instances (1.00\%). On its longer-sequence subset, there were 60/550 false rejections (10.91\%) and 7/550 false acceptances (1.27\%). These totals pool repeated evaluation cases across fine-tuning runs; the full-set and subset counts must not be added.
+
+The main paper describes events by their roles: acknowledgment events are labeled \path{ACK}; the first event in the illustrated retry sequence is \path{OPEN}, and its permitted retries are \path{RETRY}. These categories describe the reference event at each model-reported rejection position, with separate categories for unusable or out-of-range positions. Error profiles vary across training runs: on unseen protocol structures, Qwen3 run~5 rejected 209 valid examples, all at reference-legal ACK transitions; 208 were placed at step 2 and met the exact-prefix criterion. Qwen3 run~3 produced 190 false rejections on the full structural-shift test and 54 on its longer-sequence subset; 29 of the subset errors occurred at legal self-loops, and none of those 29 was marked as an exact match to the reference prefix before the reported position. This flag concerns the claimed stopping boundary: a complete correct state-change record can still fail the exact-prefix test when the model reports an earlier rejection.
+
+Among the 53 structural-shift cases whose reported position maps to a legal self-loop, 17 had a completely correct trajectory and 24 had a correct strict prefix; in the longer-sequence subset, 17 of 29 had a completely correct trajectory. These examples reveal field-level disagreement: validity, first-invalid-step, and state-change outputs can diverge after a legal transition.
+
+\subsection{Illustrated execution failures}
+The workflow and representative error panels show Qwen3 run~3 predictions checked against deterministic replay. Table~\ref{tab:cases} identifies the corresponding inputs and describes each failure.
+
+\begin{table}[!htbp]
+\caption{Source identifiers of the illustrated legal traces.}
+\label{tab:cases}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{headfill}
+Case & Protocol / trace & Observed prediction\\
+\midrule
+Input-end boundary; workflow example & \path{v2_p_0003}\newline\path{pair_001_valid} & All four state-change records are correct, but the model rejects a nonexistent fifth event.\\
+Terminal boundary & \path{v2_p_0006}\newline\path{pair_004_valid} & The model records seven events and rejects the legal eighth event.\\
+Legal self-loop & \path{v2_p_0018}\newline\path{pair_001_valid} & Only OPEN is recorded; the model rejects the first legal RETRY at position two.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The nested-path diagnostic, \path{nested_depth1_pathisolated_v2}, contains 64 examples. All 16 errors occur in the \path{path_02_valid} group: both prompts stop before the final legal transition of $S0\rightarrow S1\rightarrow S4\rightarrow S5\rightarrow S6$. A separate 200-input replay check uses training-familiar names (\path{training_names}), and the exploratory Qwen3 prompt tests use 26 legal chain-with-loop examples (\path{chain_loop}). These purpose-built subsets characterize selected behaviors rather than provide independent estimates of benchmark generalization.
+
+\subsection{Paired prompt cases}
+Across the three prompt-confirmation adapters on the 512-trace expansion set, guarded repairs 11, 13, and 36 complete outputs while introducing 26, 25, and 12 regressions, respectively. Replay and manual review of nine candidate cases classify three as repaired, three as regressed, and three as wrong under both prompts. These cases illustrate why decision changes must be checked against both record correctness and error direction.
+
+\subsection{Auxiliary behavioral diagnostics}
+\label{sec:exploratory-probes}
+
+The remaining analyses examine selected structural and prompt sensitivities. Their small, purpose-built inputs and comparisons across training configurations characterize local failure patterns; they do not provide additional independent estimates of benchmark generalization.
+
+\subsubsection{Llama structural controls}
+The structural diagnostic suite compares baseline and guarded prompts on the same Llama adapter across six paired controls. Across them, guarded repaired 22 examples and regressed on none. Repairs concentrate in right-branch-priority and branch-merging conditions; controls with separate terminal states, unequal-length branch merging, and nested terminal states show no paired improvement (Table~\ref{tab:llama-diagnostic}). These small, hand-designed controls characterize selected behaviors; they do not estimate OOD generalization rates.
+
+\begin{table}[!htbp]
+\caption{Llama-3.1-8B-Instruct same-adapter structural diagnostic. Values show baseline $\to$ guarded. EM is a proportion; false rejections are counts.}
+\label{tab:llama-diagnostic}
+\centering\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\centering\arraybackslash}p{0.22\textwidth}>{\centering\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{headfill}
+Diagnostic set & EM & $n_{\mathrm{FR}}$ & Interpretation\\
+\midrule
+Right-branch priority & 0.750 $\rightarrow$ 1.000 & 16 $\rightarrow$ 0 & Right-branch errors selectively repaired\\
+Branch merge & 0.906 $\rightarrow$ 1.000 & 6 $\rightarrow$ 0 & Merge errors repaired\\
+Separate terminal states & 0.500 $\rightarrow$ 0.500 & 32 $\rightarrow$ 32 & Changing terminal structure is insufficient\\
+Transition ordering & 1.000 $\rightarrow$ 1.000 & 0 $\rightarrow$ 0 & Saturated control\\
+Unequal-length branch merge & 0.750 $\rightarrow$ 0.750 & 16 $\rightarrow$ 16 & No repair observed\\
+Nested terminal state & 0.750 $\rightarrow$ 0.750 & 16 $\rightarrow$ 16 & Terminal boundary remains difficult\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Terminal-boundary and transition-order errors}
+On a 64-input diagnostic isolating paths in a shallow nested protocol, all 16 errors arose on the same legal path. The reference trajectory is the legal four-step path $S0\rightarrow S1\rightarrow S4\rightarrow S5\rightarrow S6$. Baseline and guarded made identical predictions, rejecting the final $S5\rightarrow S6$ transition and retaining only the first three state changes. This locates the observed failure at a legal terminal transition, affecting both the validity decision and the state record.
+
+A separate 64-example control combines distinct terminal states with right-branch priority and yielded validity and complete-output accuracy of 0.75 but state-record accuracy of 1.00 under baseline, with 16 false rejections; guarded reached 1.00 on all three measures and removed those rejections. Reordering the same transition table into path-priority order yielded validity, complete-output, and state-record accuracy of 1.00 under both conditions, with zero label mismatches. However, on a 32-example left-branch control, both conditions retained validity and complete-output accuracy of 0.50 despite state-record accuracy of 1.00 and 16 false rejections. The results indicate that transition presentation order and branch direction can change errors, while a correct trajectory alone does not guarantee a correct validity decision.
+
+\subsubsection{Exploratory prompt and training diagnostics}
+Exploratory diagnostics probe additional prompt sensitivities. Three exploratory Qwen3 prompt variants left the 26 legal chain-with-loop examples in the Qwen3 run~3 checkpoint unchanged; an explicit-rule probe improved complete-output accuracy from 15/48 to 17/48, with pair accuracy at 7/24. An auxiliary Llama Schema test reached 100\% on development under baseline, guarded, and guarded-plus-schema conditions. We use these diagnostics to contextualize the main repeated-run and matched-split evaluations.
+
+Four additional Llama fine-tuning configurations provide exploratory context; their training data, context lengths, prompts, and adapters differ. The controlled four-split comparison uses the fixed Llama checkpoint identified in Section~\ref{sec:supp-runtime}.
+
+\subsubsection{Cross-model event-neutral probe}
+On a balanced 96-example probe, both baseline and guarded reject every input for each model. Validity and complete-output accuracy are 50\%, pair accuracy is zero, and each model--prompt condition has 48 false rejections with no false acceptances; Qwen3 state-record accuracy is also 50\%. These local results exhibit an all-invalid response pattern under both prompts.
+
+\section{Experimental settings and verification}
+\label{sec:supp-runtime}
+\subsection{Generation settings and model scope}
+
+The Qwen3-8B benchmark evaluation script (\texttt{evaluate\_qwen3\_qlora.py}) sets \texttt{enable\_thinking=False} when applying the chat template. The training script uses the same setting to construct prompts. This documents the intended configuration for the five runs. We could not independently verify the rendered prompt for every run. The original-task backtest has a separate record of its decoding configuration (Section~S6).
+
+Training-run standard deviations use the sample convention, with denominator $n-1$, where $n$ is the number of independently fine-tuned checkpoints contributing to that result.
+
+The five-run Qwen3 benchmark and base-versus-LoRA comparison use \path{max_length}=1024 and \path{max_new_tokens}=256. The matched prompt comparison and Qwen3 prompt confirmation use 2048 and 512, respectively. Generation is deterministic; the matched Llama comparison uses \path{num_beams}=1. Projection confirmation uses a 1,024-token input budget, at most 256 generated tokens, and \path{do_sample}=false. These execution settings take precedence over the base model's default generation configuration.
+
+\Needspace{8\baselineskip}\subsection{Training runs and checkpoint reuse}
+Runs~1--5 identify independently fine-tuned Qwen3 checkpoints with training seeds 42--46 (Table~\ref{tab:run-mapping}). Projection discovery, confirmation, and the original-task backtest reuse runs~3 and~5; repeated evaluations of these checkpoints do not add training replications. The matched Llama checkpoint has seed 46 and is distinct from Qwen3 run~5. The base-versus-LoRA comparison uses one adapter, identified as \path{qwen3_compact} in the configuration. In the archived software records and tables, E2 denotes projection confirmation and E3 denotes the original-task backtest.
+
+\Needspace{18\baselineskip}
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}c>{\raggedright\arraybackslash}p{0.59\linewidth}@{}}
+\caption{Training seeds and evaluation roles. All five Qwen3 runs enter the main benchmark, state-information pilot, and eight-state evaluation; Nested uses runs~1--3.}\label{tab:run-mapping}\\
+\toprule\rowcolor{headfill}Model / run & Seed & Additional role\\\midrule
+Qwen3 run~1 & 42 & Nested evaluation.\\*
+Qwen3 run~2 & 43 & Nested evaluation.\\*
+Qwen3 run~3 & 44 & Nested evaluation; matched model comparison; illustrated cases; fixed checkpoint in E2 and E3.\\*
+Qwen3 run~4 & 45 & Main evaluation and state-information pilot.\\*
+Qwen3 run~5 & 46 & Fixed checkpoint in E2 and E3.\\*
+Matched Llama & 46 & Matched four-split model comparison; distinct from Qwen3 run~5.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Training seeds identify independent fine-tuning runs. Control selection and bootstrap resampling use separate random seeds, specified with each analysis.
+
+\Needspace{8\baselineskip}\subsection{Server allocation and software environment}
+\label{sec:implementation-environment}
+Table~\ref{tab:server-environment} specifies the server allocation, platform image, and experiment-specific software. The CPU allocation is expressed in virtual CPUs. Package versions from the experiment configurations are listed separately from the platform image because they describe different environments.
+
+\Needspace{220pt}
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\caption{Hardware allocation, platform image, and software used for generation and analysis.}\label{tab:server-environment}\\
+\toprule\rowcolor{headfill}Record & Configuration\\\midrule
+GPU allocation & One NVIDIA GeForce RTX 4090, 24 GB GPU memory.\\*
+CPU allocation & 20 vCPUs on an Intel Xeon Platinum 8470Q processor.\\*
+System memory & 90 GB RAM.\\*
+Platform image & Ubuntu 22.04; Python 3.12; PyTorch 2.8.0; CUDA 12.8.\\*
+E2/E3 generation packages & PyTorch 2.11.0+cu128; Transformers 5.6.0; PEFT 0.18.1; bitsandbytes 0.50.2; Accelerate 1.11.0.\\*
+E3 device and CUDA runtime & One visible NVIDIA GeForce RTX 4090; PyTorch CUDA runtime 12.8.\\*
+E2/E3 analysis packages & Python 3.11.15; NumPy 2.4.6.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The generation package versions are specified in \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/code/e2_confirmation/run_config.json}{\nolinkurl{code/e2_confirmation/run_config.json}} and in the backtest configuration. Runtime checks verify the backtest packages, visible GPU, and CUDA runtime. The Python and NumPy versions refer to analysis, and do not specify the fine-tuning environment. Platform-image versions and installed experiment packages are therefore reported separately.
+
+\subsection{State-information input construction}
+The pilot crosses two rule variants with two histories in each of 24 source protocol groups, yielding two valid and two invalid inputs per group. Here the current state is the state immediately before the query event. All four conditions reuse these 96 source inputs per checkpoint. The explicit-state single-event condition substitutes the correct current state as the initial state, keeps only the query event, and adjusts the reference output to that task. The two full-history notes preserve the rules, complete history, and original reference output, and instruct the model not to reset execution. Their source inputs align completely, and their executed token lengths are equal. The primary comparison is current-state note minus initial-state reminder. For complete-output accuracy, its percentage-point change is $100(n_{\mathrm{repaired}}-n_{\mathrm{regressed}})/96$, where repairs and regressions count changes in complete-output correctness on the same inputs. The comparisons are descriptive and have no significance test.
+
+\subsection{Projection intervention and diagnostic scoring}
+The selected update is \path{L18_o_proj}: zero-based layer 18, or the nineteenth Transformer layer, in Qwen3-8B. The three fixed controls are \path{L12_o_proj}, \path{L15_o_proj}, and \path{L16_o_proj}. Condition identifiers use zero-based layer numbers. The six conditions are clean execution, target strength zero, target strength one-half, and each control disabled separately. Only the selected LoRA update is scaled; the base projection remains active. Scaling applies to all input and cached generation positions. This is a projection-update intervention, not individual attention-head ablation.
+
+The confirmation plan selects the common top positive explicit-state effect across the two discovery checkpoints, within the projections examined in the discovery-selected layers. Controls were sampled without replacement from the recorded middle-layer pool using random seed 2026111101, without selecting or redrawing them by observed scores. They match projection type, adapter rank, and the number of intervened modules, but not exact layer position, learned update norm, or activation magnitude. The control comparison uses their equal-weight mean.
+
+For each input, diagnostic scoring compares the fixed continuations \texttt{true,} and \texttt{false,} after the fixed diagnostic prefix. It sums natural-log probabilities over both continuation tokens, including the comma. Their token sequences are $[1866,11]$ and $[3849,11]$, respectively. A secondary Boolean-only score retains only the true or false answer token and omits the comma contribution. The runtime and scorer use the same prefix and tokenization in every condition. Candidate scoring evaluates fixed continuations and is separate from complete-response generation.
+
+Confirmation uses 192 new protocol groups from the same generation scheme. Each group crosses two rules and two histories in order $(A,h_0),(A,h_1),(B,h_0),(B,h_1)$, with reference validity pattern true--false--false--true. The explicit-state and full-history tasks each have 768 inputs, labeled lookup and history in the data. Two checkpoints, two tasks, and six conditions yield 24 condition combinations and 18,432 generated responses. Discovery uses a separate set of 96 protocol groups. The confirmation analysis plan was specified after discovery and before confirmation generation; it was not externally preregistered.
+
+For the four primary explicit-state contrasts, paired protocol bootstrap uses 20,000 replicates, random seed 2026111102, and one common resampling index draw across conditions, tasks, and checkpoints. Whole four-input protocol groups are retained. The 98.75\% intervals use linear percentile quantiles 0.00625 and 0.99375, applying Bonferroni adjustment to four contrasts; secondary intervals use 0.025 and 0.975. Their uncertainty is conditional on the fixed checkpoints and controls. Generation-accuracy differences are computed before rounding the displayed values.
+
+\subsection{Reference and numerical verification}
+Replay reproduces the validity labels of all 400 checked inputs. On a separate 200-input subset with training-familiar names, replay outputs are parseable and achieve 100\% complete-output, state-record, and field-consistency scores. These checks establish agreement between references and rule execution. Because they share the label-generation procedure, they do not independently validate that procedure. Replay scores are kept separate from model performance.
+
+For the protocol-paired prompt confirmation, we use 10,000 paired protocol-cluster bootstrap replicates and percentile 95\% confidence intervals (CIs). If $\hat m_G$ and $\hat m_B$ denote a metric proportion under guarded and baseline, respectively, the effect and its interval are
+\begin{equation}
+\begin{aligned}
+\widehat{\Delta}_m&=100(\hat m_G-\hat m_B)\,\mathrm{pp},\\
+\mathrm{CI}_{.95}(m)&=\bigl[Q_{.025}(\{\Delta_m^{(b)}\}_{b=1}^{10000}),\\[-2pt]
+&\qquad Q_{.975}(\{\Delta_m^{(b)}\}_{b=1}^{10000})\bigr].
+\end{aligned}
+\end{equation}
+where $Q_\alpha$ is the empirical bootstrap quantile. Each replicate resamples protocol clusters and retains paired condition outputs within each sampled cluster. McNemar tests provide a secondary trace-paired analysis; their interpretation is limited by their omission of protocol-level clustering.
+
+Secondary trace-aligned McNemar tests produced two-sided $p$-values of 0.856984 for complete-output accuracy, 0.519491 for state-record accuracy, and 0.070756 for validity accuracy.
+
+Prompt-confirmation verification parses all 3,072 responses, checks protocol, label, pair, and sequence identifiers, tests for duplicate inputs and predictions, and inspects prompts for direct reference-answer leakage. Recomputed metrics agree with the reported results, and the checks find no direct answer leakage. Protocol-cluster bootstrap uses 10,000 replicates and 95\% percentile intervals for the estimated contrasts; the field-consistency contrast is reported as a descriptive point estimate only. Trace-paired McNemar tests supplement these intervals without correcting protocol-level clustering.
+
+Projection-confirmation verification checks file integrity, regenerates references by rule replay, rescores all 18,432 generated responses, and reproduces the four primary bootstrap intervals from the candidate probabilities. The analysis plan, runtime configuration, verification report, and verification script are provided in \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/tree/main/code/e2_confirmation}{\nolinkurl{code/e2_confirmation/}}. Complete condition results and effect intervals are provided in \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/data/e2_conditions.csv}{\nolinkurl{data/e2_conditions.csv}} and \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/data/e2_effects.json}{\nolinkurl{data/e2_effects.json}}. Replay shares the reference-generation procedure, so this verification checks consistency rather than supplying an independently implemented labeling system.
+\section{State-information pilot}
+\label{section:ext-e2-pilot}
+
+The state-information pilot uses 24 source protocol groups. Crossing two rule variants with two histories gives four inputs per group, or 96 inputs per checkpoint and condition, balanced between 48 valid and 48 invalid examples. The pilot evaluates the base model and all five fine-tuned checkpoints. The derived prompts change how these source inputs are presented; the number of source protocol groups remains 24.
+
+\Needspace{6\baselineskip}\subsection{Conditions, shared inputs, and validity outcomes}
+
+The full-history condition preserves the original event sequence. The explicit-state single-event condition replaces the initial state with the replay-derived current state, retains only the query event, and adjusts the reference output accordingly. The other two conditions preserve the complete history and original reference: they append either an initial-state reminder or the correct current state, with instructions to evaluate the original sequence rather than restart from the supplied state. The two full-history note conditions have matching source inputs and equal token lengths.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Validity accuracy (SemV, \%) under all four conditions; every denominator is 96. The single-event condition jointly changes the supplied state, history length, and required output.}\label{tab:ext-e2-pilot-validity}\\
+\toprule\rowcolor{headfill}Checkpoint & Full history & Single event & Initial reminder & State note\\\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Checkpoint & Full history & Single event & Initial reminder & State note\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Base & 50.00 & 50.00 & 50.00 & 50.00\\*
+Run~1 & 55.21 & 86.46 & 54.17 & 54.17\\*
+Run~2 & 52.08 & 89.58 & 52.08 & 53.12\\*
+Run~3 & 53.12 & 91.67 & 47.92 & 51.04\\*
+Run~4 & 55.21 & 82.29 & 48.96 & 52.08\\*
+Run~5 & 55.21 & 88.54 & 56.25 & 54.17\\
+\end{longtable}
+\endgroup
+
+The explicit-state single-event condition raises validity accuracy in every fine-tuned checkpoint, whereas the full-history notes produce smaller changes with mixed directions. Because the single-event task has a different reference output, its advantage does not directly measure a repair of the full task. The matched full-history comparison tests the effect of this particular state note while preserving the execution task.
+
+\Needspace{6\baselineskip}\subsection{Paired changes and decision direction}
+
+Table~\ref{tab:ext-e2-pilot-paired} separates changes in complete-output correctness from flips in the generated validity decision. An invalid-to-valid flip can repair a false rejection on a valid input or create a false acceptance on an invalid input; decision flips are therefore not correctness repairs. The paired complete-output change is computed from repairs minus regressions, with denominator 96.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lccccc@{}}
+\caption{Paired changes from initial-state reminder to current-state note. $n_{\mathrm{FR}}$ and $n_{\mathrm{FA}}$ are counts among 48 valid and 48 invalid inputs, respectively; flips, repairs, and regressions use 96 inputs. $F\to T$ denotes invalid-to-valid decisions and $T\to F$ the reverse; $\Delta$StrictEM is in percentage points.}\label{tab:ext-e2-pilot-paired}\\
+\toprule\rowcolor{headfill}Run & $n_{\mathrm{FR}}$ & $n_{\mathrm{FA}}$ & $F\to T$ / $T\to F$ & Repair / regress & $\Delta$StrictEM\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & $n_{\mathrm{FR}}$ & $n_{\mathrm{FA}}$ & $F\to T$ / $T\to F$ & Repair / regress & $\Delta$StrictEM\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Run~1 & $19\to10$ & $25\to34$ & 18 / 0 & 5 / 10 & $-5.21$\\*
+Run~2 & $26\to16$ & $20\to29$ & 20 / 1 & 1 / 10 & $-9.38$\\*
+Run~3 & $32\to21$ & $18\to26$ & 19 / 0 & 5 / 6 & $-1.04$\\*
+Run~4 & $14\to2$ & $35\to44$ & 21 / 0 & 5 / 13 & $-8.33$\\*
+Run~5 & $19\to14$ & $23\to30$ & 12 / 0 & 1 / 8 & $-7.29$\\
+\end{longtable}
+\endgroup
+
+Every fine-tuned checkpoint has fewer false rejections, more false acceptances, and more complete-output regressions than repairs. Separating records from decisions clarifies this pattern: Run~4 has correct records in 25/96 inputs with the initial reminder and 36/96 with the state note, yet outputs with both correct records and correct validity fall from 25/96 to 17/96. Correct-record/wrong-decision outputs change from $0,0,0,0,1$ to $9,9,7,19,11$ for Runs~1--5, respectively.
+
+Validity accuracy changed by $-2.08$ to $+3.12$ percentage points, while complete-output accuracy fell by 1.04--9.38 points in all five runs. Each run had more complete-output regressions than repairs. Prediction flips favored acceptance: 12--21 decisions changed from invalid to valid per run, compared with only 0--1 in the reverse direction. Such flips can repair valid cases or introduce errors on invalid cases, so they are distinct from correctness transitions.
+
+\Needspace{6\baselineskip}\subsection{Candidate readouts alongside full generations}
+
+The full-candidate readout compares the two answer continuations including their comma suffix; the Boolean readout retains only the Boolean-token contribution. In Table~\ref{tab:ext-e2-pilot-margins}, $D$ is rule discrimination, $B$ is the mean candidate margin within a four-input group, and Q4 counts groups whose four candidate decisions are all correct. Both readouts show increased $B$ without improved Q4, consistent with the shift toward acceptance in generated outputs.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Diagnostic changes, state note minus initial reminder. $D$ and $B$ are score differences; Q4 gives before/after group counts out of 24. Boolean columns exclude the comma contribution. Pilot comparisons are descriptive, without significance tests.}\label{tab:ext-e2-pilot-margins}\\
+\toprule\rowcolor{headfill}Run & $\Delta D$ & $\Delta B$ & Q4 & Boolean $\Delta D$ & Boolean $\Delta B$\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & $\Delta D$ & $\Delta B$ & Q4 & Boolean $\Delta D$ & Boolean $\Delta B$\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Run~1 & $+0.031$ & $+1.733$ & $0\to0$ & $+0.094$ & $+1.354$\\*
+Run~2 & $-0.008$ & $+2.215$ & $0\to0$ & $+0.073$ & $+2.031$\\*
+Run~3 & $+0.047$ & $+2.234$ & $0\to0$ & $+0.052$ & $+1.729$\\*
+Run~4 & $+0.091$ & $+2.716$ & $0\to0$ & $+0.062$ & $+1.990$\\*
+Run~5 & $+0.195$ & $+1.142$ & $1\to0$ & $+0.182$ & $+1.294$\\
+\end{longtable}
+\endgroup
+
+The pilot results use condition-level and paired summaries. Code specifies condition construction, scoring, and input matching; this analysis does not independently rescore per-input predictions. It is descriptive and does not estimate position-specific effects or confidence intervals. The base model accepts every input under both full-history notes and has zero complete-output accuracy, although some state records are scorable.
+
+\section{Projection-intervention confirmation}
+\label{section:ext-e2-confirmation}
+
+The projection confirmation evaluates 24 combinations of two fixed Qwen3 checkpoints, explicit-state single-event and full-history tasks, and six intervention conditions. Every combination evaluates the same 192 protocol groups and 768 inputs, with 384 valid and 384 invalid inputs. Control layers 13, 16, and 17 use natural numbering and correspond to zero-based indices 12, 15, and 16 in the code; the target is layer 19. Each control disables only its own output-projection LoRA update, leaving the target and base projections active.
+
+\Needspace{6\baselineskip}\subsection{Diagnostic quantities and all conditions}
+
+For the quartet ordered as $(A,h_0),(A,h_1),(B,h_0),(B,h_1)$, the reference validity pattern is TFFT. Let $m_{A,h_0},m_{A,h_1},m_{B,h_0},m_{B,h_1}$ denote the full-candidate log-probability margins. Alongside $D$, defined in the main paper, the mean acceptance margin and quartet-correct rate are
+
+\begin{equation}
+\begin{aligned}
+B_g&=\tfrac14(m_{A,h_0}+m_{A,h_1}+m_{B,h_0}+m_{B,h_1}),\\
+Q4&=\frac{100}{G}\sum_{g=1}^{G}\mathbf{1}
+ \{m_{A,h_0}>0,\ m_{A,h_1}<0,\ m_{B,h_0}<0,\ m_{B,h_1}>0\}.
+\end{aligned}
+\label{eq:ext-e2-bq4}
+\end{equation}
+
+Here $G=192$; a zero margin is a tie and receives no correctness credit. A higher $B$ indicates a stronger acceptance tendency in the candidate readout, rather than better performance. Q4 uses signs of the fixed candidate margins, not correctness of four complete generated outputs. The two result types are listed separately to compare candidate discrimination with generated execution records.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Diagnostic results for every condition. $D$, $B$, and Boolean $D$ are protocol means; Q4 is a group count (\%), with denominator 192. Full candidates include the comma; Boolean $D$ retains only the Boolean token.}\label{tab:ext-e2-diagnostics}\\
+\toprule\rowcolor{headfill}Condition & $D$ & $B$ & Boolean $D$ & Q4\\\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Condition & $D$ & $B$ & Boolean $D$ & Q4\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~3 / explicit-state}}\\*
+Clean & 14.7208 & 0.9238 & 14.7148 & 144 (75.00)\\*
+Target off & 13.6766 & 1.0873 & 13.6908 & 135 (70.31)\\*
+Target half & 14.2400 & 0.9830 & 14.2155 & 138 (71.88)\\*
+Control 13 off & 14.5093 & 1.2297 & 14.5527 & 137 (71.35)\\*
+Control 16 off & 14.2401 & 1.0647 & 14.1816 & 138 (71.88)\\*
+Control 17 off & 14.5319 & 1.0578 & 14.4382 & 139 (72.40)\\
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~3 / full-history}}\\*
+Clean & 0.4857 & -1.7170 & 0.4720 & 0 (0.00)\\*
+Target off & 0.4230 & -1.1871 & 0.4193 & 1 (0.52)\\*
+Target half & 0.4377 & -1.4711 & 0.4382 & 0 (0.00)\\*
+Control 13 off & 0.4640 & -1.1703 & 0.4525 & 1 (0.52)\\*
+Control 16 off & 0.4264 & -1.2630 & 0.4121 & 0 (0.00)\\*
+Control 17 off & 0.4277 & -1.1271 & 0.4303 & 3 (1.56)\\
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~5 / explicit-state}}\\*
+Clean & 17.5202 & 4.3530 & 17.2428 & 135 (70.31)\\*
+Target off & 16.5253 & 4.2684 & 16.3327 & 135 (70.31)\\*
+Target half & 17.0393 & 4.3145 & 16.8086 & 136 (70.83)\\*
+Control 13 off & 16.9963 & 4.6189 & 16.7448 & 128 (66.67)\\*
+Control 16 off & 17.1762 & 4.5820 & 16.8887 & 128 (66.67)\\*
+Control 17 off & 17.3303 & 4.4924 & 17.0332 & 132 (68.75)\\
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~5 / full-history}}\\*
+Clean & 0.7536 & 1.7039 & 0.7585 & 0 (0.00)\\*
+Target off & 0.6771 & 1.8119 & 0.6673 & 1 (0.52)\\*
+Target half & 0.7038 & 1.7437 & 0.6973 & 0 (0.00)\\*
+Control 13 off & 0.6580 & 2.2970 & 0.6947 & 1 (0.52)\\*
+Control 16 off & 0.6982 & 2.2739 & 0.6836 & 0 (0.00)\\*
+Control 17 off & 0.7331 & 2.2238 & 0.7194 & 1 (0.52)\\
+\end{longtable}
+\endgroup
+
+Explicit-state $D$ decreases in order from full to half to zero target strength in both checkpoints. Full-history inputs have lower baseline $D$, and their complete-generation changes need to be read alongside the next set of metrics. These three prespecified strengths provide response point estimates; no dose-response curve or cross-task/checkpoint interaction test was fitted.
+
+The secondary Boolean-only diagnostic omits the comma suffix. Disabling the target reduces its explicit-state rule-discrimination score by 1.0241 [0.9772, 1.0703] for Qwen3 run~3 and 0.9102 [0.8568, 0.9635] for Qwen3 run~5 (descriptive 95\% intervals). The positive effects therefore extend beyond the comma contribution to the full candidate.
+
+The three prespecified target scales give ordered explicit-state rule-discrimination scores: 14.721, 14.240, and 13.677 for Qwen3 run~3, and 17.520, 17.039, and 16.525 for Qwen3 run~5, at full, half, and zero strength.
+
+\Needspace{6\baselineskip}\subsection{Complete generated outputs and error accounting}
+
+Table~\ref{tab:ext-e2-generations} reports correct counts and percentages for all 768 inputs per condition. StrictEM requires the prescribed typed structure, internal consistency, and complete reference equality. SemV and SemR score validity and complete records separately using the predefined compatibility mappings. Unscorable outputs receive no credit and remain in the denominators.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lrrr@{}}
+\caption{Complete-output, validity, and record accuracy for every intervention condition. Cells give correct counts (\%), with denominator 768 throughout.}\label{tab:ext-e2-generations}\\
+\toprule\rowcolor{headfill}Condition & StrictEM & SemV & SemR\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Condition & StrictEM & SemV & SemR\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~3 / explicit-state}}\\*
+Clean & 506 (65.89) & 714 (92.97) & 535 (69.66)\\*
+Target off & 489 (63.67) & 714 (92.97) & 519 (67.58)\\*
+Target half & 499 (64.97) & 714 (92.97) & 528 (68.75)\\*
+Control 13 off & 504 (65.62) & 711 (92.58) & 532 (69.27)\\*
+Control 16 off & 492 (64.06) & 711 (92.58) & 523 (68.10)\\*
+Control 17 off & 503 (65.49) & 714 (92.97) & 532 (69.27)\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~3 / full-history}}\\*
+Clean & 176 (22.92) & 407 (52.99) & 179 (23.31)\\*
+Target off & 176 (22.92) & 396 (51.56) & 178 (23.18)\\*
+Target half & 174 (22.66) & 402 (52.34) & 176 (22.92)\\*
+Control 13 off & 181 (23.57) & 403 (52.47) & 185 (24.09)\\*
+Control 16 off & 182 (23.70) & 404 (52.60) & 185 (24.09)\\*
+Control 17 off & 182 (23.70) & 404 (52.60) & 185 (24.09)\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~5 / explicit-state}}\\*
+Clean & 661 (86.07) & 728 (94.79) & 670 (87.24)\\*
+Target off & 642 (83.59) & 726 (94.53) & 655 (85.29)\\*
+Target half & 652 (84.90) & 726 (94.53) & 663 (86.33)\\*
+Control 13 off & 641 (83.46) & 722 (94.01) & 650 (84.64)\\*
+Control 16 off & 651 (84.77) & 726 (94.53) & 661 (86.07)\\*
+Control 17 off & 658 (85.68) & 727 (94.66) & 667 (86.85)\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~5 / full-history}}\\*
+Clean & 156 (20.31) & 405 (52.73) & 181 (23.57)\\*
+Target off & 182 (23.70) & 408 (53.12) & 200 (26.04)\\*
+Target half & 173 (22.53) & 404 (52.60) & 197 (25.65)\\*
+Control 13 off & 164 (21.35) & 403 (52.47) & 199 (25.91)\\*
+Control 16 off & 170 (22.14) & 406 (52.86) & 200 (26.04)\\*
+Control 17 off & 168 (21.88) & 401 (52.21) & 197 (25.65)\\
+\end{longtable}
+\endgroup
+
+Error accounting separately retains false-rejection counts ($n_{\mathrm{FR}}$), false-acceptance counts ($n_{\mathrm{FA}}$), unscorable validity ($U_V$), and unusable records ($U_R$). The error counts use 384 valid and 384 invalid inputs, respectively; $U_V$ and $U_R$ use all 768 inputs. With $N_V$ denoting the number of correct validity decisions, each row satisfies $N_V+n_{\mathrm{FR}}+n_{\mathrm{FA}}+U_V=768$. For example, Qwen3 run~5 full-history clean gives $405+174+185+4=768$, so the unscorable category cannot be omitted when reconciling decisions.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Decision errors and unscorable outputs. $n_{\mathrm{FR}}$ and $n_{\mathrm{FA}}$ are counts among 384 valid and 384 invalid inputs, respectively; $U_V$ and $U_R$ each use 768 inputs. Unscorable decisions are not included in either error count.}\label{tab:ext-e2-errors}\\
+\toprule\rowcolor{headfill}Condition & $n_{\mathrm{FR}}$ & $n_{\mathrm{FA}}$ & $U_V$ & $U_R$\\\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Condition & $n_{\mathrm{FR}}$ & $n_{\mathrm{FA}}$ & $U_V$ & $U_R$\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~3 / explicit-state}}\\*
+Clean & 30 & 24 & 0 & 0\\*
+Target off & 31 & 23 & 0 & 0\\*
+Target half & 30 & 24 & 0 & 0\\*
+Control 13 off & 29 & 28 & 0 & 0\\*
+Control 16 off & 32 & 25 & 0 & 0\\*
+Control 17 off & 30 & 24 & 0 & 0\\
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~3 / full-history}}\\*
+Clean & 299 & 62 & 0 & 0\\*
+Target off & 301 & 71 & 0 & 0\\*
+Target half & 301 & 65 & 0 & 0\\*
+Control 13 off & 287 & 78 & 0 & 0\\*
+Control 16 off & 292 & 72 & 0 & 0\\*
+Control 17 off & 283 & 81 & 0 & 0\\
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~5 / explicit-state}}\\*
+Clean & 10 & 30 & 0 & 0\\*
+Target off & 13 & 29 & 0 & 0\\*
+Target half & 12 & 30 & 0 & 0\\*
+Control 13 off & 10 & 36 & 0 & 0\\*
+Control 16 off & 11 & 31 & 0 & 0\\*
+Control 17 off & 10 & 31 & 0 & 0\\
+\addlinespace[4pt]\multicolumn{5}{@{}l}{\textbf{Qwen3 run~5 / full-history}}\\*
+Clean & 174 & 185 & 4 & 4\\*
+Target off & 175 & 180 & 5 & 5\\*
+Target half & 173 & 185 & 6 & 6\\*
+Control 13 off & 150 & 209 & 6 & 6\\*
+Control 16 off & 155 & 202 & 5 & 5\\*
+Control 17 off & 155 & 206 & 6 & 6\\
+\end{longtable}
+\endgroup
+
+\Needspace{6\baselineskip}\subsection{Primary contrasts, intervals, and task-dependent responses}
+
+The primary comparisons concern explicit-state rule discrimination. For each checkpoint, we estimate the mean decrease after target removal, $\bar E_t$, and its difference from the mean control effect, $\Delta\bar E_t$:
+\begin{equation}
+\begin{aligned}
+\bar E_t&=\frac{1}{G}\sum_{g=1}^{G}
+ \bigl(D_{g,\mathrm{clean}}-D_{g,t,\mathrm{off}}\bigr),\\
+\Delta\bar E_t&=\bar E_t-\frac{1}{3}\sum_{c=1}^{3}\bar E_c.
+\end{aligned}
+\label{eq:ext-e2-primary-contrasts}
+\end{equation}
+Here $G=192$, and $\bar E_c$ is the corresponding mean effect of disabling control $c$ while retaining the target. Positive values indicate a decrease in discrimination after target removal and a larger decrease than the control mean, respectively. Table~\ref{tab:ext-e2-primary} lists the four prespecified primary contrasts with Bonferroni-adjusted 98.75\% intervals. The bootstrap resamples whole paired protocol groups 20,000 times, conditional on the fixed checkpoints and controls.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}llrr@{}}
+\caption{Four primary explicit-state-$D$ contrasts. Units are candidate log-probability score differences, not percentage points; intervals are adjusted 98.75\% intervals.}\label{tab:ext-e2-primary}\\
+\toprule\rowcolor{headfill}Checkpoint & Contrast & Estimate & 98.75\% interval\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Checkpoint & Contrast & Estimate & 98.75\% interval\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Qwen3 run~3 & Target dependence & 1.0443 & [0.9679, 1.1204]\\*
+Qwen3 run~3 & Excess over control mean & 0.7505 & [0.6863, 0.8144]\\*
+Qwen3 run~5 & Target dependence & 0.9949 & [0.9067, 1.0844]\\*
+Qwen3 run~5 & Excess over control mean & 0.6423 & [0.5506, 0.7322]\\
+\end{longtable}
+\endgroup
+
+Secondary generation changes use the opposite subtraction order: target off minus clean, in percentage points. Table~\ref{tab:ext-e2-secondary} reports all 12 changes with descriptive 95\% intervals. The primary diagnostic contrasts and secondary generation effects answer different questions; only the primary contrasts determine whether the prespecified confirmation criterion is met.
+
+\begingroup
+\fontsize{10.5}{13.2}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}lrr@{}}
+\caption{Generation changes, target off minus clean, in percentage points. Intervals are descriptive, unadjusted 95\% paired-protocol bootstrap intervals. Changes are computed before rounding.}\label{tab:ext-e2-secondary}\\
+\toprule\rowcolor{headfill}Metric & Change & 95\% interval\\\midrule\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Metric & Change & 95\% interval\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\textbf{Qwen3 run~3 / explicit-state}}\\*
+StrictEM & $-2.21$ & [-3.39, -1.17]\\*
+SemV & $0.00$ & [-0.39, 0.39]\\*
+SemR & $-2.08$ & [-3.12, -1.17]\\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\textbf{Qwen3 run~3 / full-history}}\\*
+StrictEM & $0.00$ & [-0.65, 0.65]\\*
+SemV & $-1.43$ & [-2.73, -0.26]\\*
+SemR & $-0.13$ & [-0.78, 0.52]\\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\textbf{Qwen3 run~5 / explicit-state}}\\*
+StrictEM & $-2.47$ & [-3.65, -1.43]\\*
+SemV & $-0.26$ & [-0.78, 0.26]\\*
+SemR & $-1.95$ & [-3.12, -0.91]\\
+\addlinespace[4pt]\multicolumn{3}{@{}l}{\textbf{Qwen3 run~5 / full-history}}\\*
+StrictEM & $+3.39$ & [1.95, 4.95]\\*
+SemV & $+0.39$ & [-1.04, 1.82]\\*
+SemR & $+2.47$ & [0.91, 4.17]\\
+\end{longtable}
+\endgroup
+
+Diagnostic contributions and complete-output effects need not rank interventions in the same order. For Qwen3 run~5 on the explicit-state task, target-off StrictEM is 642/768, while disabling the layer-13 control gives 641/768. The primary claim of an excess over controls therefore refers specifically to $D$ relative to the mean of three fixed control effects, not the largest deterioration in every generation metric. For Qwen3 run~5 on the full-history task, StrictEM rises from 156/768 to 182/768 and SemR from 181/768 to 200/768 while $D$ falls from 0.7536 to 0.6771, a decrease of 0.0765. Candidate discrimination and complete generation can move in different directions.
+
+Prediction-level verification of all 18,432 responses reproduces the condition-level scores and four primary intervals. Secondary intervals use the specified analysis procedure. Full-precision results, the analysis plan, runtime configuration, and verification code support numerical reproduction beyond the rounded values shown here.
+
+\Needspace{14\baselineskip}
+\section{Exploratory original-task backtest}
+\label{sec:e3-supplement}
+\Needspace{6\baselineskip}\subsection{Design, scoring, and uncertainty}
+The original-task backtest examines the same nineteenth-layer output-projection LoRA update on the original protocol task, using the two fixed Qwen3-8B checkpoints, Qwen3 run~3 and Qwen3 run~5. Clean retains the update; target off sets its scale to zero while retaining the base projection and all other updates. The intervention covers all prompt and cached decoding positions. Both conditions use the original chat template, thinking disabled, greedy generation, a 1,024-token input budget, and at most 256 new tokens. Inputs above the budget are not silently truncated.
+
+Test-ID contains 360 inputs from 30 protocols and Family OOD contains 1,200 inputs from 100 protocols, each balanced between valid and invalid traces. Length contains 220 inputs from 52 protocols and is an exact subset of Family OOD. Its scores are derived without additional inference. Two checkpoints, two conditions, and 1,560 distinct generated inputs yield 6,240 outputs; 144 preliminary runtime-check outputs are excluded.
+
+StrictEM requires the specified typed schema, internal consistency, and complete reference equality. SemV and SemR use the predefined compatibility mappings for validity and state records without repairing predictions from reference answers. Unscorable outputs remain in their applicable denominators. FR uses all reference-valid inputs; FA and first-invalid-step accuracy use all reference-invalid inputs. Pair accuracy requires both members of each complete valid--invalid pair to satisfy StrictEM.
+
+Differences are target off minus clean. Within each split, 20,000 bootstrap replicates resample whole protocols with replacement, retaining all inputs and both conditions within each sampled protocol. Rates pool sampled inputs or pairs rather than averaging protocol accuracies. Random seeds are 2026111203 plus the split index. The exploratory 95\% percentile intervals are conditional on the fixed checkpoints and benchmark inputs. The inputs are not rule-by-history quartets, so $D$ and Q4 are not applied.
+
+\Needspace{6\baselineskip}\subsection{Complete results and paired transitions}
+Table~\ref{tab:e3-all-metrics} reports the complete set of metrics and denominators. Unscored validity, unusable records, correct records with unscored validity, and generation-budget hits are all zero in every reported condition. These checks do not imply that every response satisfies the complete strict schema. Zero-width intervals at ceiling scores do not establish population equivalence.
+\begingroup
+\fontsize{10.2}{12.6}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}rrr@{}}
+\caption{Complete original-task backtest metrics. Conditions show numerator/denominator (percent); changes are target off minus clean in percentage points, with exploratory 95\% protocol-cluster bootstrap intervals. Identical Test-ID results are shared by both checkpoints.}\label{tab:e3-all-metrics}\\
+\toprule\rowcolor{headfill}Metric & Clean & Target off & Change [95\% interval]\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Metric & Clean & Target off & Change [95\% interval]\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Both checkpoints: Test-ID (each $N=360$, 30 protocols)}}\\*
+StrictEM & 360/360 (100.00) & 360/360 (100.00) & $0.00\;[0.00, 0.00]$\\*
+SemV & 360/360 (100.00) & 360/360 (100.00) & $0.00\;[0.00, 0.00]$\\*
+SemR & 360/360 (100.00) & 360/360 (100.00) & $0.00\;[0.00, 0.00]$\\
+FR & 0/180 (0.00) & 0/180 (0.00) & $0.00\;[0.00, 0.00]$\\
+FA & 0/180 (0.00) & 0/180 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unscored validity & 0/360 (0.00) & 0/360 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unusable records & 0/360 (0.00) & 0/360 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, wrong judgment & 0/360 (0.00) & 0/360 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, unscored judgment & 0/360 (0.00) & 0/360 (0.00) & $0.00\;[0.00, 0.00]$\\
+First-invalid-step accuracy & 180/180 (100.00) & 180/180 (100.00) & $0.00\;[0.00, 0.00]$\\
+PairAcc & 180/180 (100.00) & 180/180 (100.00) & $0.00\;[0.00, 0.00]$\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~3: Family OOD ($N=1{,}200$, 100 protocols)}}\\*
+StrictEM & 952/1200 (79.33) & 863/1200 (71.92) & $-7.42\;[-9.75, -5.25]$\\*
+SemV & 1010/1200 (84.17) & 926/1200 (77.17) & $-7.00\;[-9.17, -4.92]$\\*
+SemR & 1071/1200 (89.25) & 1055/1200 (87.92) & $-1.33\;[-2.08, -0.67]$\\
+FR & 190/600 (31.67) & 274/600 (45.67) & $+14.00\;[+9.83, +18.33]$\\
+FA & 0/600 (0.00) & 0/600 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unscored validity & 0/1200 (0.00) & 0/1200 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unusable records & 0/1200 (0.00) & 0/1200 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, wrong judgment & 116/1200 (9.67) & 189/1200 (15.75) & $+6.08\;[+4.08, +8.25]$\\
+Correct records, unscored judgment & 0/1200 (0.00) & 0/1200 (0.00) & $0.00\;[0.00, 0.00]$\\
+First-invalid-step accuracy & 569/600 (94.83) & 568/600 (94.67) & $-0.17\;[-0.50, 0.00]$\\
+PairAcc & 379/600 (63.17) & 295/600 (49.17) & $-14.00\;[-18.33, -9.83]$\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~3: Length ($N=220$, 52 protocols)}}\\*
+StrictEM & 141/220 (64.09) & 140/220 (63.64) & $-0.45\;[-2.08, +0.94]$\\*
+SemV & 166/220 (75.45) & 166/220 (75.45) & $0.00\;[-1.34, +1.34]$\\*
+SemR & 172/220 (78.18) & 168/220 (76.36) & $-1.82\;[-4.02, 0.00]$\\
+FR & 54/110 (49.09) & 54/110 (49.09) & $0.00\;[-2.68, +2.68]$\\
+FA & 0/110 (0.00) & 0/110 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unscored validity & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unusable records & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, wrong judgment & 28/220 (12.73) & 25/220 (11.36) & $-1.36\;[-2.94, 0.00]$\\
+Correct records, unscored judgment & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+% QA-CONTEXT-BEGIN
+\pagebreak[4]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~3: Length (continued)}}\\*
+% QA-CONTEXT-END
+First-invalid-step accuracy & 96/110 (87.27) & 95/110 (86.36) & $-0.91\;[-3.00, 0.00]$\\
+PairAcc & 47/110 (42.73) & 47/110 (42.73) & $0.00\;[-2.68, +2.68]$\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~5: Family OOD ($N=1{,}200$, 100 protocols)}}\\*
+StrictEM & 779/1200 (64.92) & 722/1200 (60.17) & $-4.75\;[-6.17, -3.33]$\\*
+SemV & 979/1200 (81.58) & 962/1200 (80.17) & $-1.42\;[-2.33, -0.58]$\\*
+SemR & 790/1200 (65.83) & 728/1200 (60.67) & $-5.17\;[-6.50, -3.83]$\\
+FR & 209/600 (34.83) & 231/600 (38.50) & $+3.67\;[+2.33, +5.17]$\\
+FA & 12/600 (2.00) & 7/600 (1.17) & $-0.83\;[-1.67, -0.17]$\\
+Unscored validity & 0/1200 (0.00) & 0/1200 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unusable records & 0/1200 (0.00) & 0/1200 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, wrong judgment & 9/1200 (0.75) & 6/1200 (0.50) & $-0.25\;[-0.75, +0.17]$\\
+Correct records, unscored judgment & 0/1200 (0.00) & 0/1200 (0.00) & $0.00\;[0.00, 0.00]$\\
+First-invalid-step accuracy & 517/600 (86.17) & 515/600 (85.83) & $-0.33\;[-1.83, +1.17]$\\
+PairAcc & 275/600 (45.83) & 233/600 (38.83) & $-7.00\;[-9.17, -4.83]$\\
+\addlinespace[4pt]\multicolumn{4}{@{}l}{\textbf{Qwen3 run~5: Length ($N=220$, 52 protocols)}}\\*
+StrictEM & 153/220 (69.55) & 134/220 (60.91) & $-8.64\;[-13.39, -4.50]$\\*
+SemV & 218/220 (99.09) & 219/220 (99.55) & $+0.45\;[0.00, +1.43]$\\*
+SemR & 155/220 (70.45) & 134/220 (60.91) & $-9.55\;[-14.15, -5.77]$\\
+FR & 0/110 (0.00) & 0/110 (0.00) & $0.00\;[0.00, 0.00]$\\
+FA & 2/110 (1.82) & 1/110 (0.91) & $-0.91\;[-2.86, 0.00]$\\
+Unscored validity & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+Unusable records & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, wrong judgment & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+Correct records, unscored judgment & 0/220 (0.00) & 0/220 (0.00) & $0.00\;[0.00, 0.00]$\\
+First-invalid-step accuracy & 94/110 (85.45) & 89/110 (80.91) & $-4.55\;[-9.76, 0.00]$\\
+PairAcc & 62/110 (56.36) & 48/110 (43.64) & $-12.73\;[-19.44, -6.86]$\\
+\end{longtable}\endgroup
+Table~\ref{tab:e3-transitions} decomposes changes on the same inputs. On Family OOD, Qwen3 run~3 has 90 complete predictions change from correct to wrong and one recover; Qwen3 run~5 has 66 degrade and nine recover. Correct records with wrong validity judgments increase from 116 to 189 for Qwen3 run~3, a net increase of 73; this difference does not identify a unique pathway by which errors arise. For Qwen3 run~5 in Length, 21 state records regress and none are repaired, whereas validity has no regressions and one repair.
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Paired transitions from clean to target off. C denotes correct and W scorable but wrong. All transitions involving an unscorable output (U) are zero under the metric-specific definitions. Length is nested within Family OOD.}\label{tab:e3-transitions}\\
+\toprule\rowcolor{headfill}Checkpoint / split & Metric & C$\to$C & C$\to$W & W$\to$C & W$\to$W\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Checkpoint / split & Metric & C$\to$C & C$\to$W & W$\to$C & W$\to$W\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Qwen3 run~3 / Test-ID & StrictEM & 360 & 0 & 0 & 0\\*
+Qwen3 run~3 / Test-ID & SemV & 360 & 0 & 0 & 0\\*
+Qwen3 run~3 / Test-ID & SemR & 360 & 0 & 0 & 0\\
+\addlinespace[3pt]
+Qwen3 run~3 / Family OOD & StrictEM & 862 & 90 & 1 & 247\\*
+Qwen3 run~3 / Family OOD & SemV & 925 & 85 & 1 & 189\\*
+Qwen3 run~3 / Family OOD & SemR & 1054 & 17 & 1 & 128\\
+\addlinespace[3pt]
+Qwen3 run~3 / Length & StrictEM & 139 & 2 & 1 & 78\\*
+Qwen3 run~3 / Length & SemV & 165 & 1 & 1 & 53\\*
+Qwen3 run~3 / Length & SemR & 167 & 5 & 1 & 47\\
+\addlinespace[3pt]
+Qwen3 run~5 / Test-ID & StrictEM & 360 & 0 & 0 & 0\\*
+Qwen3 run~5 / Test-ID & SemV & 360 & 0 & 0 & 0\\*
+Qwen3 run~5 / Test-ID & SemR & 360 & 0 & 0 & 0\\
+\addlinespace[3pt]
+Qwen3 run~5 / Family OOD & StrictEM & 713 & 66 & 9 & 412\\*
+Qwen3 run~5 / Family OOD & SemV & 957 & 22 & 5 & 216\\*
+Qwen3 run~5 / Family OOD & SemR & 725 & 65 & 3 & 407\\
+\addlinespace[3pt]
+Qwen3 run~5 / Length & StrictEM & 132 & 21 & 2 & 65\\*
+Qwen3 run~5 / Length & SemV & 218 & 0 & 1 & 1\\*
+Qwen3 run~5 / Length & SemR & 134 & 21 & 0 & 65\\
+\addlinespace[3pt]
+\end{longtable}\endgroup
+\Needspace{6\baselineskip}\subsection{ACK and other descriptive strata}
+ACK appears in 573 of the 600 reference-valid Family OOD inputs (95.5\%). The 27 inputs without ACK all consist of OPEN followed by three to five RETRY events and finish outside a terminal state. Thus, ACK presence is confounded with protocol structure, and an input containing ACK need not be rejected at ACK. The 82 additional Qwen3 run~3 false rejections in the ACK group and two in the non-ACK group, and the 22 additional Qwen3 run~5 false rejections in the ACK group, describe where the additional errors occur; they do not establish ACK-specific selectivity.
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrr@{}}
+\caption{False rejections among reference-valid Family OOD inputs by ACK presence. Parentheses give percentages.}\label{tab:e3-ack}\\
+\toprule\rowcolor{headfill}Checkpoint & ACK & Clean & Target off & Net increase\\\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Checkpoint & ACK & Clean & Target off & Net increase\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Qwen3 run~3 & Present & 170/573 (29.67) & 252/573 (43.98) & 82\\
+Qwen3 run~3 & Absent & 20/27 (74.07) & 22/27 (81.48) & 2\\
+Qwen3 run~5 & Present & 209/573 (36.47) & 231/573 (40.31) & 22\\
+Qwen3 run~5 & Absent & 0/27 (0.00) & 0/27 (0.00) & 0\\
+\end{longtable}\endgroup
+Table~\ref{tab:e3-strata} reports every ACK, self-loop, and trace-length stratum in the Test-ID and Family OOD analysis. Dimensions overlap and cannot be added together. These comparisons are descriptive: small strata and structural differences limit comparisons, and subgroup-interaction inference is outside their scope. The accompanying results specify each metric and its applicable denominator.
+\begingroup
+\fontsize{10}{12.4}\selectfont
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Results by event type and sequence length. Entries are clean $\to$ target-off percentages. $n$ counts all inputs in length strata and reference-valid inputs in ACK or self-loop strata. FR always uses reference-valid inputs. Dimensions overlap; only point estimates are reported. Identical Test-ID strata are shared by both checkpoints.}\label{tab:e3-strata}\\
+\toprule\rowcolor{headfill}Stratum & $n$ & StrictEM & SemV & SemR & FR\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Stratum & $n$ & StrictEM & SemV & SemR & FR\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+\addlinespace[4pt]\multicolumn{6}{@{}l}{\textbf{Both checkpoints: Test-ID}}\\*
+Valid, ACK absent & 180 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Valid, loops 0 & 180 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Length 3 & 72 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Length 4 & 178 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Length 5 & 46 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Length 6 & 52 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Length 7 & 12 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+\addlinespace[4pt]\multicolumn{6}{@{}l}{\textbf{Qwen3 run~3: Family OOD}}\\*
+Valid, ACK absent & 27 & $25.93\to18.52$ & $25.93\to18.52$ & $25.93\to18.52$ & $74.07\to81.48$\\
+Valid, ACK present & 573 & $66.49\to51.66$ & $70.33\to56.02$ & $86.74\to84.64$ & $29.67\to43.98$\\
+Valid, loops 0 & 299 & $72.58\to48.16$ & $72.58\to48.16$ & $100.00\to99.67$ & $27.42\to51.84$\\
+Valid, loops 1 & 147 & $91.84\to88.44$ & $91.84\to88.44$ & $92.52\to91.84$ & $8.16\to11.56$\\
+Valid, loops 2 & 68 & $41.18\to32.35$ & $41.18\to36.76$ & $72.06\to63.24$ & $58.82\to63.24$\\
+Valid, loops 3 & 52 & $5.77\to0.00$ & $34.62\to28.85$ & $25.00\to15.38$ & $65.38\to71.15$\\
+Valid, loops 4 & 19 & $21.05\to21.05$ & $42.11\to42.11$ & $26.32\to26.32$ & $57.89\to57.89$\\
+Valid, loops 5 & 12 & $8.33\to8.33$ & $16.67\to16.67$ & $16.67\to8.33$ & $83.33\to83.33$\\
+Valid, loops 6 & 1 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Valid, loops 8 & 1 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Valid, loops 10 & 1 & $0.00\to0.00$ & $0.00\to0.00$ & $0.00\to0.00$ & $100.00\to100.00$\\
+Length 3 & 178 & $82.58\to53.93$ & $82.58\to53.93$ & $100.00\to100.00$ & $34.83\to92.13$\\
+Length 4 & 304 & $88.16\to85.53$ & $89.47\to86.84$ & $91.12\to88.82$ & $21.05\to26.32$\\
+Length 5 & 282 & $77.30\to69.86$ & $80.50\to73.05$ & $92.20\to91.84$ & $39.01\to53.90$\\
+Length 6 & 216 & $82.41\to78.70$ & $91.67\to89.81$ & $85.19\to83.33$ & $16.67\to20.37$\\
+Length 7 & 110 & $82.73\to81.82$ & $90.91\to90.91$ & $91.82\to90.91$ & $18.18\to18.18$\\
+Length 8 & 72 & $50.00\to50.00$ & $61.11\to61.11$ & $75.00\to72.22$ & $77.78\to77.78$\\
+Length 9 & 20 & $40.00\to40.00$ & $60.00\to60.00$ & $50.00\to50.00$ & $80.00\to80.00$\\
+Length 10 & 6 & $33.33\to33.33$ & $50.00\to50.00$ & $33.33\to33.33$ & $100.00\to100.00$\\
+Length 11 & 6 & $33.33\to33.33$ & $66.67\to66.67$ & $33.33\to33.33$ & $66.67\to66.67$\\
+Length 12 & 4 & $25.00\to25.00$ & $50.00\to50.00$ & $50.00\to25.00$ & $100.00\to100.00$\\
+Length 16 & 2 & $50.00\to50.00$ & $50.00\to50.00$ & $50.00\to50.00$ & $100.00\to100.00$\\
+\addlinespace[4pt]\multicolumn{6}{@{}l}{\textbf{Qwen3 run~5: Family OOD}}\\*
+Valid, ACK absent & 27 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Valid, ACK present & 573 & $54.80\to46.77$ & $63.53\to59.69$ & $54.80\to47.12$ & $36.47\to40.31$\\
+% QA-CONTEXT-BEGIN
+\pagebreak[4]\multicolumn{6}{@{}l}{\textbf{Qwen3 run~5: Family OOD (continued)}}\\*
+% QA-CONTEXT-END
+Valid, loops 0 & 299 & $30.43\to23.08$ & $30.43\to23.08$ & $30.43\to23.75$ & $69.57\to76.92$\\
+Valid, loops 1 & 147 & $100.00\to100.00$ & $100.00\to100.00$ & $100.00\to100.00$ & $0.00\to0.00$\\
+Valid, loops 2 & 68 & $85.29\to66.18$ & $100.00\to100.00$ & $85.29\to66.18$ & $0.00\to0.00$\\
+Valid, loops 3 & 52 & $19.23\to11.54$ & $100.00\to100.00$ & $19.23\to11.54$ & $0.00\to0.00$\\
+Valid, loops 4 & 19 & $31.58\to0.00$ & $94.74\to94.74$ & $31.58\to0.00$ & $5.26\to5.26$\\
+Valid, loops 5 & 12 & $16.67\to8.33$ & $100.00\to100.00$ & $16.67\to8.33$ & $0.00\to0.00$\\
+Valid, loops 6 & 1 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Valid, loops 8 & 1 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Valid, loops 10 & 1 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Length 3 & 178 & $41.57\to41.57$ & $50.00\to50.00$ & $41.57\to41.57$ & $100.00\to100.00$\\
+Length 4 & 304 & $63.16\to60.20$ & $79.61\to76.97$ & $64.80\to61.51$ & $37.50\to44.74$\\
+Length 5 & 282 & $63.12\to62.06$ & $76.60\to76.95$ & $64.18\to62.77$ & $43.97\to43.97$\\
+Length 6 & 216 & $84.26\to72.22$ & $99.07\to93.98$ & $84.72\to72.22$ & $0.93\to11.11$\\
+Length 7 & 110 & $82.73\to68.18$ & $100.00\to100.00$ & $82.73\to68.18$ & $0.00\to0.00$\\
+Length 8 & 72 & $75.00\to70.83$ & $100.00\to100.00$ & $77.78\to70.83$ & $0.00\to0.00$\\
+Length 9 & 20 & $30.00\to30.00$ & $95.00\to95.00$ & $30.00\to30.00$ & $0.00\to0.00$\\
+Length 10 & 6 & $0.00\to0.00$ & $83.33\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+Length 11 & 6 & $16.67\to16.67$ & $100.00\to100.00$ & $16.67\to16.67$ & $0.00\to0.00$\\
+Length 12 & 4 & $25.00\to25.00$ & $100.00\to100.00$ & $25.00\to25.00$ & $0.00\to0.00$\\
+Length 16 & 2 & $0.00\to0.00$ & $100.00\to100.00$ & $0.00\to0.00$ & $0.00\to0.00$\\
+\end{longtable}\endgroup
+\Needspace{6\baselineskip}\subsection{Illustrative paired cases}
+\textbf{Correct records, changed judgment.} For Qwen3 run~3, \path{v2_p_0006_pair_002_valid} is the lexicographically first of 76 reference-valid Family OOD inputs with correct records in both conditions and validity changing from correct to wrong. Its five events are OPEN, ACK, and STEP\_1 through STEP\_3. The reference follows $S0\to S1\to S2\to S3\to S4\to S5$; the sequence is valid although the protocol terminal state is $S7$. Target off preserves every record but rejects a nonexistent sixth event.
+\textbf{Correct judgment, degraded records.} For Qwen3 run~5, \path{v2_p_0027_pair_004_invalid} is the lexicographically first of 21 Length candidates with correct validity in both conditions and records changing from correct to wrong. Its events are OPEN, ACK, STEP\_1, STEP\_2, STEP\_3, ACK, and STEP\_5. The first five events follow the same state path; ACK at position six is illegal from $S5$. Both predictions identify this position correctly, but target off retains only the first transition instead of the five legal-prefix records.
+\begin{table}[!htbp]
+\centering
+\caption{Selected cases. Record correctness is determined by complete equality, not count alone.}\label{tab:e3-cases}
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Output & \multicolumn{3}{c}{Qwen3 run~3 / Family OOD} & \multicolumn{3}{c}{Qwen3 run~5 / Length}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & Validity & \shortstack{First-invalid\\position} & \shortstack{Record\\count} & Validity & \shortstack{First-invalid\\position} & \shortstack{Record\\count}\\
+\midrule
+Reference & Valid & None & 5 & Invalid & 6 & 5\\
+Clean & Valid & None & 5 & Invalid & 6 & 5\\
+Target off & Invalid & 6 & 5 & Invalid & 6 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+These examples are selected retrospectively by explicit rules and illustrate observed transitions rather than estimate their prevalence. Complete rules, inputs, references, and raw predictions are traceable by these identifiers in \path{changed_and_error_cases.json}.
+\Needspace{6\baselineskip}\subsection{Reproducibility and relation to controlled confirmation}
+Repeated clean generation reproduces the benchmark outputs for both checkpoints: 360/360 on Test-ID and 1,200/1,200 on Family OOD, including all 220 Length outputs. Runtime checks cover five base-weight files, input tokenization, repeatability, identity at target scale one, removal at scale zero, and restoration. Reproduction materials include the analysis plan, runtime configuration, outputs and checksums, analysis script, and selected cases. Repeating generation also requires the model weights and external dependencies.
+
+The Length subset receives exploratory 95\% paired protocol-bootstrap intervals using the same implementation as the full split. Other descriptive strata have point estimates only. Projection confirmation instead uses adjusted 98.75\% intervals for four primary contrasts. Its target effect is $D_{\mathrm{clean}}-D_{\mathrm{off}}$ in diagnostic-score units, whereas the backtest reports target off minus clean in percentage points.
+
+The backtest analysis, plan, runtime configuration, and verification code are provided in \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/tree/main/code/e3_backtest}{\nolinkurl{code/e3_backtest/}}. Complete predictions are provided in \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/data/raw/a5_e3_results.tar.gz}{\nolinkurl{data/raw/a5_e3_results.tar.gz}}, with file checksums listed below. This comparison uses two fixed checkpoints and tests target removal against clean generation; it includes neither control-update removal on the original task nor an independent confirmation set.
+
+\Needspace{7\baselineskip}\subsubsection*{Result-file checksums (SHA-256)}
+\begingroup
+\renewcommand{\baselinestretch}{1}\fontsize{10.5}{12}\selectfont
+\noindent\begin{tabular}{@{}l@{}}
+\textbf{E3 prediction package}\\
+\path{8c9022cd8454290871ea90fb5a46e4ffa86667c15687ad6a17ce378bb93cccb5}\\[2pt]
+\textbf{E3 preparation plan}\\
+\path{9639a355bce819bf05e701fca3744ca6fbb83beca778bf5ec04c229735faed08}\\[2pt]
+\textbf{E3 run configuration}\\
+\path{e3b1f0aab02ac2573901c4ae760a0d8c98f680e759ef015f202d7d1e0f29be63}\\[2pt]
+\textbf{E2 confirmation plan}\\
+\path{01c054c93282d32ebc6742a5bcc55e3a42b35faff7643bcc7df721b65d164aa8}\\[2pt]
+\end{tabular}\par\endgroup
+
+\section{Executable scoring and reproducibility}
+\label{sec:ext-tech-specification}
+\subsection{Reference execution from the presented rules}
+The reference is reconstructed from the protocol and event sequence actually presented to the model. Before replay, the preparation program checks that each state--event pair has a unique successor, all transition symbols are declared, the trace starts from the declared initial state, and its event indices are consecutive. Within a protocol identifier, the rendered rule table must also be identical across its examples. These checks bind the reference to the supplied task rather than to a separately inferred interpretation of the protocol.
+
+\Needspace{12\baselineskip}
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\hrule\vspace{4pt}
+\textbf{Reference replay procedure}\par
+\textit{Input:} partial transition map $\delta$, initial state $c_0$, events $(e_1,\ldots,e_n)$.\par
+\textit{Output:} validity $v$, ordered records $R$, first-invalid position $k$.\par
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}X@{}}
+1 & Set $c\leftarrow c_0$, $R\leftarrow[\ ]$, and $k\leftarrow\mathrm{null}$.\\
+2 & For $i=1,\ldots,n$, in the supplied order:\\
+3 & \hspace{1em}If $\delta(c,e_i)$ is undefined, set $k\leftarrow i$ and stop.\\
+4 & \hspace{1em}Otherwise set $c'\leftarrow\delta(c,e_i)$.\\
+5 & \hspace{1em}Append $(i,c,c')$ to $R$, including when $c'=c$.\\
+6 & \hspace{1em}Set $c\leftarrow c'$ and continue.\\
+7 & Return $v=\mathbf{1}[k=\mathrm{null}]$, $R$, and $k$.\\
+\end{tabularx}
+\vspace{4pt}\hrule
+\end{minipage}
+\end{center}
+
+The first illegal event is excluded from the executed prefix, as are all subsequent events. An illegal first event therefore produces an empty record list and position one. A legal self-loop contributes a record even though the state does not change. Successful execution does not require reaching a terminal state: validity asks whether every supplied event can be executed. The preparation program compares the replay result with the dataset reference before scoring any condition.
+
+\subsection{Typed structure, consistency, and correctness}
+The stricter scoring procedure distinguishes output syntax, typed structure, internal agreement, and agreement with replay. Table~\ref{tab:ext-tech-contract} spells out the executable checks behind these distinctions. Internal agreement is an output-only property: a self-consistent but incorrect execution can pass it. Exact reference equality is a separate requirement for StrictEM.
+
+\Needspace{26\baselineskip}
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\caption{Checks for typed structure, internal consistency, and complete correctness. No sorting, type coercion, or reference-guided repair is applied.}\label{tab:ext-tech-contract}\\
+\toprule\rowcolor{headfill}Check & Operational requirement\\\midrule\endfirsthead
+\multicolumn{2}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Check & Operational requirement\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+JSON syntax & Parse the complete raw response as JSON; reject non-finite constants such as NaN. A missing response or prose outside the JSON fails parsing.\\
+Unambiguous object & Require a JSON object with no duplicate keys. Duplicate-key text may be syntactically parseable, but receives no field credit.\\
+Top-level schema & Require exactly \path{is_valid}, \path{state_changes}, and \path{first_invalid_step}. The first field must be Boolean; the last must be null or a positive integer.\\
+Record types & Each list item has exactly \path{step}, \path{from}, and \path{to}. Steps are positive integers excluding Booleans; state names are nonempty strings. An empty list is allowed.\\
+Record order & For $m$ records, steps equal $1,\ldots,m$ in their generated order. Consecutive records satisfy $\mathrm{to}_i=\mathrm{from}_{i+1}$.\\
+Decision--prefix agreement & A valid prediction has null first-invalid position. An invalid prediction has position $k=m+1$, immediately after its recorded prefix.\\
+Complete correctness & The typed object passes internal agreement and equals the entire reference object, including all records, validity, and the error position.\\
+\end{longtable}
+\endgroup
+
+Semantic scoring reads the decision and record fields independently. For validity, the accepted keys are \path{is_valid} and \path{valid}; every present value must be Boolean and all present aliases must agree. For records, a present \path{state_changes} field has priority. If that field is malformed, the scorer does not fall back to another representation. Only when it is absent can \path{trajectory} or \path{state_trajectory} be used. Each present trajectory must be a nonempty list of nonempty state names, aliases must agree, and the first state must equal the supplied initial state. Adjacent states then map to consecutive records, retaining repeated states. A final-state field alone cannot reconstruct a missing trajectory.
+
+Let $P_i$ indicate an unambiguous parsed object, $T_i$ typed-schema validity, and $C_i$ internal agreement. With reference object $z_i$, prediction $\hat z_i$, and the predefined compatible decision and record mappings $\hat v_i$ and $\hat R_i$, the per-input scores are
+\begin{align}
+s_i^{\mathrm{StrictEM}}&=\mathbf{1}[P_i\land T_i\land C_i\land(\hat z_i=z_i)],\label{eq:ext-tech-strict}\\
+s_i^{\mathrm{SemV}}&=\mathbf{1}[\hat v_i\text{ is readable and }\hat v_i=v_i],\\
+s_i^{\mathrm{SemR}}&=\mathbf{1}[\hat R_i\text{ is readable and }\hat R_i=R_i].
+\end{align}
+A readable correct field can receive credit when a different field is wrong, without making the complete prediction correct. Malformed or missing fields remain in the relevant accuracy denominator. Unscorable decisions are recorded separately from explicit false rejections or false acceptances, rather than assigned to either error direction.
+
+\subsection{A raw-output example of the scoring distinction}
+The Qwen3 run~5 Length case \path{v2_p_0027_pair_004_invalid}, introduced in the paired-case analysis, provides a compact example. Both conditions correctly identify the illegal event at position six. Replay and clean generation contain five preceding transitions, $S0\to S1\to S2\to S3\to S4\to S5$. The target-off response below contains only the first transition. Its whitespace is reformatted for readability; every key and value is unchanged.
+
+\Needspace{11\baselineskip}
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\hrule\vspace{4pt}
+\textbf{Target-off output, Qwen3 run~5}\par
+\begingroup\fontsize{10.5}{12.5}\selectfont
+\begin{verbatim}
+{
+  "is_valid": false,
+  "state_changes": [
+    {"step": 1, "from": "S0", "to": "S1"}
+  ],
+  "first_invalid_step": 6
+}
+\end{verbatim}
+\endgroup
+\vspace{2pt}\hrule
+\end{minipage}
+\end{center}
+
+This object passes the typed schema, but its error position is inconsistent with the length of its recorded legal prefix: $6\ne1+1$. SemV and the first-invalid-step check pass; SemR and StrictEM fail. By contrast, the Qwen3 run~3 target-off example \path{v2_p_0006_pair_002_valid} preserves all five correct records and reports position six. It is internally consistent because $6=5+1$, yet rejects a legal five-event input. It passes SemR while failing SemV and StrictEM. Table~\ref{tab:ext-tech-case-checks} exposes the different checks rather than collapsing both examples into one accuracy value.
+
+\begin{table}[!htbp]
+\caption{Scoring outcomes for the two paired examples. Both clean predictions pass every applicable check. Error-position scoring is defined only for reference-invalid inputs.}\label{tab:ext-tech-case-checks}
+\centering\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
+\toprule\rowcolor{headfill}Check & Qwen3 run~3 target off & Qwen3 run~5 target off\\\midrule
+Typed schema & Pass & Pass\\
+Internal agreement & Pass & Fail\\
+Semantic validity & Incorrect & Correct\\
+Semantic records & Correct & Incorrect\\
+First-invalid-step check & Not applicable & Correct\\
+Complete output & Incorrect & Incorrect\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{12\baselineskip}
+\subsection{Rate identities and paired uncertainty}
+Several algebraic checks help detect denominator or aggregation mistakes. Let $N_+$ and $N_-$ be the counts of reference-valid and reference-invalid inputs, $N=N_++N_-$, and $U$ the number of unscorable validity decisions. With SemV, FR, and FA expressed as percentages, their exact relationship is
+\begin{equation}
+\mathrm{SemV}=100-\frac{N_+}{N}\mathrm{FR}-\frac{N_-}{N}\mathrm{FA}-100\frac{U}{N}.
+\label{eq:ext-tech-direction-identity}
+\end{equation}
+For balanced labels and no unscorable decisions, this reduces to $\mathrm{SemV}=100-(\mathrm{FR}+\mathrm{FA})/2$. It does not connect validity to record accuracy: the latter is a separate comparison with replay. On the same complete set of valid--invalid pairs, the scoring definitions also imply
+\begin{align}
+\max(0,2\mathrm{StrictEM}-100)&\le\mathrm{PairAcc}\le\mathrm{StrictEM},\label{eq:ext-tech-pair-bounds}\\
+\mathrm{StrictEM}&\le\min(\mathrm{SemV},\mathrm{SemR}).
+\end{align}
+The pair bounds follow by counting zero, one, or two correct complete outputs in each pair; they require no independence assumption about the two predictions. These identities hold for the full-precision backtest aggregates in every checkpoint, split, and condition; displayed rounding can introduce small apparent differences.
+
+For a reported rate, let $a_{gc}$ and $b_g$ be the numerator and applicable denominator contributed by protocol $g$ under condition $c$. The denominator is determined by the reference subset: all inputs for accuracy, valid inputs for FR, invalid inputs for FA, or complete pairs for pair accuracy. The pooled estimator and the target-off change are
+\begin{equation}
+\widehat p_c=100\frac{\sum_{g=1}^{G}a_{gc}}{\sum_{g=1}^{G}b_g},\qquad
+\widehat\Delta=\widehat p_{\mathrm{off}}-\widehat p_{\mathrm{clean}}.
+\label{eq:ext-tech-pooled}
+\end{equation}
+Each bootstrap replicate draws $G$ protocol indices with replacement and uses that same draw for both conditions. Equivalently, with resampling multiplicities $(w_1^{(b)},\ldots,w_G^{(b)})$, the paired replicate is
+\begin{equation}
+\Delta^{(b)}=100\left[
+\frac{\sum_g w_g^{(b)}a_{g,\mathrm{off}}}{\sum_g w_g^{(b)}b_g}
+-\frac{\sum_g w_g^{(b)}a_{g,\mathrm{clean}}}{\sum_g w_g^{(b)}b_g}
+\right].
+\label{eq:ext-tech-bootstrap}
+\end{equation}
+Protocol contributions are summed before division; protocols with different numbers of applicable inputs therefore do not receive equal weight in the point estimate. Reusing the same draw preserves clean--off pairing and within-protocol dependence. The backtest implementation rejects any replicate with a zero applicable denominator rather than discarding it. Its 95\% interval uses the 0.025 and 0.975 empirical quantiles of 20,000 replicates. An interval containing zero does not establish equivalence; that claim would require a specified tolerance and corresponding analysis. Different zero-crossing patterns across checkpoints are likewise not a test of the difference between their effects.
+
+\subsection{Reproducing scoring and statistical analysis}
+Scoring and statistical analyses can be reproduced from model predictions on a CPU. Table~\ref{tab:ext-tech-reproduction} specifies the required inputs and checks at each stage. The \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/tree/main/data/raw}{raw-output collection} provides the projection-confirmation and backtest predictions with checksums. Repeating model generation additionally requires the weights, adapters, tokenizer, and dependencies specified in the runtime configuration. Figure generation uses aggregate results and does not rerun the models.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\caption{Inputs and checks for reproducing the evaluation, statistical analysis, and figures.}\label{tab:ext-tech-reproduction}\\
+\toprule\rowcolor{headfill}Layer & Required material & Observable check\\\midrule\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Layer & Required material & Observable check\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Input identity & Input/reference rows, protocol and pair identifiers & Unique keys, complementary pairs, identical rules within a protocol, and exact nesting of Length within Family OOD.\\
+Reference execution & Rendered rules, numbered events, dataset reference & Rule execution reproduces validity, legal-prefix records, and the first-invalid position.\\
+Output scoring & Raw response and evaluation code & Per-input syntax, schema, consistency, field scores, and complete equality reproduce the reported scores.\\
+Aggregation & Per-input scores, reference labels, pair/protocol keys & Numerators, denominators, error directions, and paired transitions reproduce aggregate values.\\
+Uncertainty & Protocol-level count arrays and recorded random seed & Matched protocol resampling reproduces intervals without running a model.\\
+Rendering & Full-precision aggregate JSON and figure generator & Plot positions and endpoints match the source values; typography and colors are presentation choices.\\
+\end{longtable}
+\endgroup
+
+For the backtest, \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/code/e3_backtest/verify.py}{\nolinkurl{code/e3_backtest/verify.py}} checks the hashes of 6,240 prediction files and 158 runtime-check files, rescores the responses, and reproduces all 66 intervals. The projection-confirmation verifier, \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/code/e2_confirmation/verify.py}{\nolinkurl{code/e2_confirmation/verify.py}}, reads the \href{https://github.com/reveurmichael/protocol_state_tracking_structural_shift/blob/main/data/raw/a5_e2_paper_materials.zip}{projection-confirmation data package}, checks 18,432 generated responses, and reproduces the four primary adjusted intervals. These procedures test numerical reproducibility from the supplied predictions; model generation is a separate step.
+
+\clearpage
+\section{Joint record and decision errors across training runs}
+\label{sec:supp-joint-errors}
+\Needspace{9\baselineskip}
+\subsection{Joint categories and denominators}
+The five-run joint-error analysis complements the false-rejection analysis in Section~\ref{sec:supp-identifiers}. Let $R$ denote the complete required state record and $V$ the validity decision. For each field, C denotes correct, W denotes scorable but wrong, and U denotes unscorable. A correct record paired with a wrong decision is $(R,V)=(\mathrm{C},\mathrm{W})$; the reverse disagreement is $(\mathrm{W},\mathrm{C})$. Both rates use every input in the indicated split as their denominator. They do not use false rejections, rejected inputs, or scorable outputs alone as the denominator.
+
+Tables~\ref{tab:supp-joint-family} and~\ref{tab:supp-joint-slices} report the joint categories available in the five-run evaluation summary. These aggregate results do not support additional joint categories, protocol-concentration estimates, or class-conditional breakdowns. Run identifiers are defined in Section~\ref{sec:supp-runtime}, and all five checkpoints use the same inputs.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrr@{}}
+\caption{Family OOD joint disagreements. EM is complete-output accuracy (\%); joint cells give count/denominator and percentage in parentheses. The two joint cells do not partition all errors.}\label{tab:supp-joint-family}\\
+\toprule\rowcolor{headfill}Qwen3 run & EM & $R=\mathrm{C},V=\mathrm{W}$ & $R=\mathrm{W},V=\mathrm{C}$\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Qwen3 run & EM & $R=\mathrm{C},V=\mathrm{W}$ & $R=\mathrm{W},V=\mathrm{C}$\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 93.42 & 3/1200 (0.25) & 69/1200 (5.75)\\
+2 & 95.17 & 5/1200 (0.42) & 38/1200 (3.17)\\
+3 & 79.33 & 116/1200 (9.67) & 55/1200 (4.58)\\
+4 & 89.33 & 6/1200 (0.50) & 98/1200 (8.17)\\
+5 & 64.92 & 9/1200 (0.75) & 198/1200 (16.50)\\
+\end{longtable}
+\endgroup
+
+Both directions occur in every checkpoint on Family OOD. The mean $(\mathrm{C},\mathrm{W})$ rate is 2.32\%, with sample SD 4.11 percentage points across the five fixed runs and range 0.25\%--9.67\%. The reverse rate has mean 7.63\%, sample SD 5.28 points, and range 3.17\%--16.50\%. Run~3 contributes 116 of the 139 $(\mathrm{C},\mathrm{W})$ checkpoint--input observations. This concentration describes the observed runs; the 139 observations are not 139 distinct independent inputs.
+
+\clearpage
+\subsection{ID, the nested Length subset, and unscorable fields}
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrr@{}}
+\caption{Joint disagreements outside the Family aggregate. ID and Length cells retain their full split denominators. Length is contained in Family OOD.}\label{tab:supp-joint-slices}\\
+\toprule\rowcolor{headfill}Qwen3 run & ID C/W & ID W/C & Length C/W & Length W/C\\\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Qwen3 run & ID C/W & ID W/C & Length C/W & Length W/C\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 2/360 & 0/360 & 1/220 & 27/220\\
+2 & 2/360 & 0/360 & 1/220 & 17/220\\
+3 & 0/360 & 0/360 & 28/220 & 22/220\\
+4 & 1/360 & 0/360 & 3/220 & 49/220\\
+5 & 0/360 & 0/360 & 0/220 & 63/220\\
+\end{longtable}
+\endgroup
+
+On ID inputs, record accuracy is 100\% for every run; the mean C/W rate is 0.28\% with sample SD 0.28 points. On Length, C/W has mean 3.00\% and sample SD 5.46 points; W/C has mean 16.18\% and sample SD 8.90 points. Only four runs show C/W on Length. Run~4 has one U/C output in Family OOD, also present in its nested Length slice. This is one underlying output, remains in both relevant denominators, and is not counted as W/C. All recorded C/U counts are zero. These joint-output observations establish neither the order of internal computation nor that the generated record caused the decision.
+
+\section{Direct paired comparisons of metric responses}
+\label{sec:supp-metric-response}
+\Needspace{9\baselineskip}
+\subsection{Estimand and shared protocol resampling}
+The metric-response analysis uses the original-task backtest predictions in Section~\ref{sec:e3-supplement}. For each input $i$, let $r_i^c$ and $v_i^c$ indicate record and validity correctness under condition $c$. We first calculate the paired difference for each input and then average over the $N$ inputs in the split:
+\begin{equation}
+d_i=(r_i^{\rm off}-r_i^{\rm clean})-(v_i^{\rm off}-v_i^{\rm clean}),
+\qquad \Delta R-\Delta V=\frac{100}{N}\sum_{i=1}^{N}d_i.
+\label{eq:supp-metric-gap}
+\end{equation}
+The gap is measured in percentage points. A negative gap means record accuracy changes less favorably than validity accuracy. Unscorable fields count as incorrect. Every field in these backtest conditions was scorable.
+
+We use 20,000 paired protocol-cluster bootstrap draws per split. A draw is shared across clean and target-off conditions, both metrics, and both fixed checkpoints. The random seeds for ID, Family OOD, and Length are 2026111802, 2026111803, and 2026111804. Intervals are exploratory 95\% percentile intervals without multiplicity adjustment. They are computed from paired input contributions, not by subtracting independently estimated interval endpoints.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Original-task changes in record accuracy ($\Delta R$) and validity accuracy ($\Delta V$). The gap is $\Delta R-\Delta V$. All changes are target-off minus clean, in percentage points. Protocol counts are 30 for ID, 100 for Family OOD, and 52 for its nested Length subset.}\label{tab:supp-metric-gaps}\\
+\toprule\rowcolor{headfill}Run & Split & $\Delta R$ & $\Delta V$ & Gap & 95\% interval for gap\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Split & $\Delta R$ & $\Delta V$ & Gap & 95\% interval for gap\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+3 & ID & $0.00$ & $0.00$ & $0.00$ & $[0.00, 0.00]$\\
+5 & ID & $0.00$ & $0.00$ & $0.00$ & $[0.00, 0.00]$\\
+3 & Family & $-1.33$ & $-7.00$ & $+5.67$ & $[+3.75, +7.83]$\\
+5 & Family & $-5.17$ & $-1.42$ & $-3.75$ & $[-5.08, -2.42]$\\
+3 & Length & $-1.82$ & $0.00$ & $-1.82$ & $[-3.70, -0.43]$\\
+5 & Length & $-9.55$ & $+0.45$ & $-10.00$ & $[-14.50, -6.19]$\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrr@{}}
+\caption{Difference in the record--validity gap between the two fixed checkpoints (run~5 minus run~3), in percentage points. Both checkpoints use the same protocol draws.}\label{tab:supp-metric-interaction}\\
+\toprule\rowcolor{headfill}Split & Run~5 minus run~3 & Exploratory 95\% interval\\\midrule\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Split & Run~5 minus run~3 & Exploratory 95\% interval\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+ID & $0.00$ & $[0.00,0.00]$\\
+Family OOD & $-9.42$ & $[-12.00,-7.00]$\\
+Length & $-8.18$ & $[-12.75,-4.31]$\\
+\end{longtable}
+\endgroup
+
+The Family contrast directly quantifies the different metric responses of the two fixed checkpoints. On the nested Length subset, the $-10.00$-point gap for run~5 combines a 9.55-point record decline with a 0.45-point validity increase. Family and Length intervals are calculated separately and share underlying inputs; they are not independent replications or a formal contrast between distributions. ID has zero observed change in both metrics, but its degenerate empirical interval does not establish population equivalence. These direct gap estimates complement the individual-metric intervals in Section~\ref{sec:e3-supplement}; each analysis uses its specified random seed.
+
+\section{Structural extension and the scope of intervention effects}
+\label{sec:supp-structural-extension}
+\Needspace{9\baselineskip}
+\subsection{Shared protocol set and distinct analysis scopes}
+The structural-extension set contains 96 protocol groups, each with eight states, eleven rules, and eight inputs. Each protocol supplies two valid--invalid pairs at length four and two at length eight: 768 inputs, 384 pairs, and 384 inputs of each validity class in total. Three prespecified violation-position allocation strata contain 32 protocol groups each. They are allocation strata, not three protocol families.
+
+The structural-extension intervention study evaluates runs~3 and~5 with all updates active, the selected LoRA update removed, or each of three controls removed separately. The five-run performance evaluation uses unmodified checkpoints and shares the clean outputs for runs~3 and~5 with the intervention study. It combines 2,304 outputs from runs~1, 2, and~4 with those 1,536 shared outputs, giving 3,840 checkpoint--input evaluations on the same 768 inputs. Only runs~3 and~5 receive interventions. Output-text equality and agreement on 84 aggregate quantities verify the shared observations.
+
+All conditions use the scoring rules in Section~\ref{sec:ext-tech-specification}, without repairing predictions using reference answers. Complete-output accuracy (StrictEM) requires the prescribed typed structure, internal consistency, and complete reference equality. Tables abbreviate it as EM within this experiment; it remains distinct from the primary benchmark EM. V and R denote validity and record accuracy (SemV and SemR). Their joint correctness score, SemJ, need not equal StrictEM because it does not impose every complete-output check. Pair accuracy (PairAcc) requires both complete predictions to be correct. FR and FA use all 384 valid and all 384 invalid inputs, respectively.
+
+\Needspace{9\baselineskip}
+\subsection{Five-run clean performance and output quality}
+The five-run analysis uses 20,000 shared protocol bootstrap samples within the three allocation strata (random seed 2026111905). Each draw preserves all eight inputs per selected protocol, the valid--invalid pairs, both lengths, and all five checkpoints. The mean is an equal-weight average of checkpoint scores within each draw. Its descriptive 95\% interval reflects protocol variation for these five checkpoints. The sample SD across runs describes their dispersion and is not a standard error or a confidence interval for newly trained models.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Five-run clean structural-extension results (\%). Each checkpoint uses the same 768 inputs and 384 pairs. V is validity and R is record accuracy; the final row gives the equal-weight mean across checkpoints.}\label{tab:supp-n2-full}\\
+\toprule\rowcolor{headfill}Qwen3 run & EM & V & R & PairAcc & FR & FA\\\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Qwen3 run & EM & V & R & PairAcc & FR & FA\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 29.43 & 53.78 & 29.56 & 4.69 & 85.68 & 6.77\\
+2 & 26.04 & 51.95 & 26.04 & 1.56 & 94.53 & 1.56\\
+3 & 22.92 & 50.78 & 23.31 & 0.78 & 97.40 & 1.04\\
+4 & 30.60 & 55.73 & 30.73 & 7.55 & 78.39 & 10.16\\
+5 & 24.35 & 52.08 & 24.87 & 1.82 & 90.62 & 5.21\\
+\midrule
+\rowcolor{headfill}
+Mean & 26.67 & 52.86 & 26.90 & 3.28 & 89.32 & 4.95\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrr@{}}
+\caption{Five-run means and their descriptive uncertainty. Means and protocol intervals are percentages; sample SDs are percentage points.}\label{tab:supp-n2-intervals}\\
+\toprule\rowcolor{headfill}Metric & Mean & Run SD & Protocol 95\% interval\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Metric & Mean & Run SD & Protocol 95\% interval\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Complete output & 26.67 & 3.28 & 25.36--27.99\\
+Validity & 52.86 & 1.92 & 51.85--53.93\\
+Records & 26.90 & 3.14 & 25.55--28.28\\
+Complete pair & 3.28 & 2.81 & 2.19--4.43\\
+False rejection & 89.32 & 7.53 & 86.51--91.88\\
+False acceptance & 4.95 & 3.78 & 3.39--6.67\\
+\end{longtable}
+\endgroup
+
+Every clean output satisfies the typed schema (3,840/3,840), and there are no unscorable decisions, unusable records, or generation-budget hits. Field-level internal consistency holds for 3,732/3,840 outputs (97.19\%), whereas complete correctness holds for 1,024/3,840 (26.67\%). Internal consistency here checks relations among output fields; it does not verify neural computation or agreement with replay. The low complete accuracy cannot be attributed to the checked syntax, typed-schema, unscorable-field, or generation-budget failures.
+
+The mean validity score of 52.86\% is 2.86 points above the 50\% obtained by always predicting invalid on this balanced set. Across runs, 92.19\% of decisions are invalid. This comparison documents rejection bias; it does not characterize the model as making random guesses.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Clean output consistency and joint field correctness. Joint cells are ordered record/decision. Each row totals 768 across the four joint cells; all five cells involving U are zero. The consistency column also has denominator 768.}\label{tab:supp-n2-joint}\\
+\toprule\rowcolor{headfill}Run & Consistent & C/C & C/W & W/C & W/W\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Consistent & C/C & C/W & W/C & W/W\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 757 & 226 & 1 & 187 & 354\\
+2 & 753 & 200 & 0 & 199 & 369\\
+3 & 735 & 178 & 1 & 212 & 377\\
+4 & 761 & 235 & 1 & 193 & 339\\
+5 & 726 & 187 & 4 & 213 & 364\\
+\end{longtable}
+\endgroup
+
+For run~3, 178 outputs have both semantic fields correct, but only 176 satisfy the complete strict output. Counting semantic agreement alone would therefore overstate strict correctness. Conversely, between 187 and 213 outputs per run have a wrong record despite a correct decision.
+
+\Needspace{9\baselineskip}
+\subsection{Length-conditioned clean results}
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrrrrr@{}}
+\caption{Clean performance by length (\%). Each run and length uses 384 inputs, 192 per class, and 192 pairs from the same 96 protocols.}\label{tab:supp-n2-length}\\
+\toprule\rowcolor{headfill}Run & Length & EM & V & R & PairAcc & FR & FA\\\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Length & EM & V & R & PairAcc & FR & FA\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 4 & 37.76 & 54.69 & 38.02 & 6.77 & 80.21 & 10.42\\
+1 & 8 & 21.09 & 52.86 & 21.09 & 2.60 & 91.15 & 3.12\\
+2 & 4 & 34.11 & 53.12 & 34.11 & 2.60 & 90.62 & 3.12\\
+2 & 8 & 17.97 & 50.78 & 17.97 & 0.52 & 98.44 & 0.00\\
+3 & 4 & 30.47 & 51.30 & 31.25 & 1.56 & 95.31 & 2.08\\
+3 & 8 & 15.36 & 50.26 & 15.36 & 0.00 & 99.48 & 0.00\\
+4 & 4 & 40.62 & 58.59 & 40.89 & 11.46 & 69.27 & 13.54\\
+4 & 8 & 20.57 & 52.86 & 20.57 & 3.65 & 87.50 & 6.77\\
+5 & 4 & 32.81 & 53.12 & 33.85 & 3.65 & 85.94 & 7.81\\
+5 & 8 & 15.89 & 51.04 & 15.89 & 0.00 & 95.31 & 2.60\\
+\end{longtable}
+\endgroup
+
+The mean complete-output scores are 35.16\% at length four and 18.18\% at length eight; every fixed run has the same direction of difference. Mean pair accuracy is 5.21\% and 1.35\%, respectively. Trace contents and violation positions also differ across the two conditions. These are length-conditioned comparisons within the extension design, not an isolated causal effect of adding events.
+
+\Needspace{9\baselineskip}
+\subsection{Two-checkpoint intervention and adjusted primary contrasts}
+The structural-extension intervention disables only the LoRA update in the attention output projection at layer~19. The three controls disable the corresponding updates at layers~13, 16, and~17 separately. Layer numbers count from one throughout the result tables; Section~\ref{sec:supp-runtime} gives the corresponding zero-based code identifiers. The base projections remain active. Intervention applies at both input and cached generation positions. Generation is deterministic, with at most 256 new tokens; inputs are not truncated and references are excluded from the prompt.
+
+The dataset and analysis plan were specified before model generation. Four primary comparisons were specified: target-off minus clean and target-off minus the equal-weight mean of three control-off conditions, separately for each checkpoint. Shared stratified protocol resampling uses 50,000 draws (random seed 2026111904) and yields Bonferroni-adjusted 98.75\% percentile intervals. These have approximate bootstrap coverage and form one four-comparison family. The five-run descriptive intervals address a different outcome and remain separate from these primary contrasts.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrr@{}}
+\caption{All four primary structural-extension contrasts in strict complete-output accuracy (percentage points). A negative value favors the comparison condition.}\label{tab:supp-n1-primary}\\
+\toprule\rowcolor{headfill}Run & Comparison & Change & Adjusted 98.75\% interval\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Comparison & Change & Adjusted 98.75\% interval\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+3 & Target off $-$ clean & $-0.52$ & $[-1.43, +0.39]$\\
+3 & Target off $-$ control mean & $-0.17$ & $[-1.13, +0.74]$\\
+5 & Target off $-$ clean & $+0.91$ & $[+0.26, +1.82]$\\
+5 & Target off $-$ control mean & $+0.13$ & $[-0.87, +1.09]$\\
+\end{longtable}
+\endgroup
+
+Target removal changes the complete-correct count from 176 to 172 for run~3 and from 187 to 194 for run~5. Both target-minus-control-mean intervals include zero. The results do not establish a common target-specific loss of complete-output performance in this distribution, nor equivalence between interventions. The seven additional correct outputs for run~5 do not establish a generally effective repair.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{All five intervention conditions in both checkpoints (\%). Each condition uses 768 inputs and 384 pairs. Control numbers count layers from one.}\label{tab:supp-n1-full}\\
+\toprule\rowcolor{headfill}Run & Condition & EM & V & R & PairAcc & FR & FA\\\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Condition & EM & V & R & PairAcc & FR & FA\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+3 & Clean & 22.92 & 50.78 & 23.31 & 0.78 & 97.40 & 1.04\\
+3 & Target off & 22.40 & 50.65 & 22.66 & 0.78 & 97.66 & 1.04\\
+3 & Control 13 off & 22.66 & 50.78 & 23.05 & 0.78 & 96.88 & 1.56\\
+3 & Control 16 off & 22.27 & 50.91 & 22.66 & 0.78 & 96.88 & 1.30\\
+3 & Control 17 off & 22.79 & 50.78 & 23.18 & 0.78 & 96.88 & 1.56\\
+5 & Clean & 24.35 & 52.08 & 24.87 & 1.82 & 90.62 & 5.21\\
+5 & Target off & 25.26 & 52.34 & 25.39 & 1.82 & 90.89 & 4.43\\
+5 & Control 13 off & 25.00 & 52.86 & 25.52 & 2.34 & 87.76 & 6.51\\
+5 & Control 16 off & 25.13 & 52.86 & 25.26 & 2.34 & 88.54 & 5.73\\
+5 & Control 17 off & 25.26 & 52.60 & 25.65 & 2.34 & 88.28 & 6.51\\
+\end{longtable}
+\endgroup
+
+All 7,680 outputs from the structural-extension intervention satisfy the typed schema and have scorable fields, with no generation-budget hits. The clean legal-input rejection counts are 374/384 for run~3 and 348/384 for run~5, so the small intervention differences occur within a distribution with severe rejection bias and low complete correctness. This context limits interpretation of the positive run~5 change.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Complete intervention results by length (\%). Each row uses 384 inputs, including 192 valid and 192 invalid inputs.}\label{tab:supp-n1-length}\\
+\toprule\rowcolor{headfill}Run & Condition & Length & EM & V & R & FR & FA\\\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Condition & Length & EM & V & R & FR & FA\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+3 & Clean & 4 & 30.47 & 51.30 & 31.25 & 95.31 & 2.08\\
+3 & Clean & 8 & 15.36 & 50.26 & 15.36 & 99.48 & 0.00\\
+3 & Target off & 4 & 29.69 & 51.04 & 30.21 & 95.83 & 2.08\\
+3 & Target off & 8 & 15.10 & 50.26 & 15.10 & 99.48 & 0.00\\
+3 & Control 13 off & 4 & 30.21 & 51.30 & 30.99 & 94.27 & 3.12\\
+3 & Control 13 off & 8 & 15.10 & 50.26 & 15.10 & 99.48 & 0.00\\
+3 & Control 16 off & 4 & 29.43 & 51.56 & 30.21 & 94.27 & 2.60\\
+3 & Control 16 off & 8 & 15.10 & 50.26 & 15.10 & 99.48 & 0.00\\
+3 & Control 17 off & 4 & 30.21 & 51.30 & 30.99 & 94.27 & 3.12\\
+3 & Control 17 off & 8 & 15.36 & 50.26 & 15.36 & 99.48 & 0.00\\
+5 & Clean & 4 & 32.81 & 53.12 & 33.85 & 85.94 & 7.81\\
+5 & Clean & 8 & 15.89 & 51.04 & 15.89 & 95.31 & 2.60\\
+5 & Target off & 4 & 33.85 & 53.39 & 34.11 & 86.46 & 6.77\\
+5 & Target off & 8 & 16.67 & 51.30 & 16.67 & 95.31 & 2.08\\
+5 & Control 13 off & 4 & 32.81 & 53.65 & 33.59 & 83.85 & 8.85\\
+5 & Control 13 off & 8 & 17.19 & 52.08 & 17.45 & 91.67 & 4.17\\
+5 & Control 16 off & 4 & 33.07 & 53.65 & 33.33 & 84.38 & 8.33\\
+5 & Control 16 off & 8 & 17.19 & 52.08 & 17.19 & 92.71 & 3.12\\
+5 & Control 17 off & 4 & 33.33 & 53.65 & 34.11 & 83.33 & 9.38\\
+5 & Control 17 off & 8 & 17.19 & 51.56 & 17.19 & 93.23 & 3.65\\
+\end{longtable}
+\endgroup
+
+\Needspace{9\baselineskip}
+\subsection{Paired changes, joint errors, and secondary contrasts}
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Paired clean-to-target-off correctness transitions on all 768 extension inputs. All transitions involving U are zero. Net is repairs minus regressions.}\label{tab:supp-n1-paired}\\
+\toprule\rowcolor{headfill}Run & Output & C$\to$C & C$\to$W & W$\to$C & W$\to$W & Net\\\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Output & C$\to$C & C$\to$W & W$\to$C & W$\to$W & Net\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+3 & Complete & 170 & 6 & 2 & 590 & -4\\
+3 & Validity & 389 & 1 & 0 & 378 & -1\\
+3 & Records & 173 & 6 & 1 & 588 & -5\\
+5 & Complete & 187 & 0 & 7 & 574 & 7\\
+5 & Validity & 398 & 2 & 4 & 364 & 2\\
+5 & Records & 189 & 2 & 6 & 571 & 4\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Joint record/decision cells and field consistency for all structural-extension intervention conditions. Denominator is 768 per row; all U cells are zero. C/C uses semantic field scoring and need not equal strict complete correctness.}\label{tab:supp-n1-joint}\\
+\toprule\rowcolor{headfill}Run & Condition & C/C & C/W & W/C & W/W & Consistent\\\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Run & Condition & C/C & C/W & W/C & W/W & Consistent\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+3 & Clean & 178 & 1 & 212 & 377 & 735\\
+3 & Target off & 173 & 1 & 216 & 378 & 741\\
+3 & Control 13 off & 177 & 0 & 213 & 378 & 735\\
+3 & Control 16 off & 174 & 0 & 217 & 377 & 732\\
+3 & Control 17 off & 177 & 1 & 213 & 377 & 737\\
+5 & Clean & 187 & 4 & 213 & 364 & 726\\
+5 & Target off & 194 & 1 & 208 & 365 & 734\\
+5 & Control 13 off & 192 & 4 & 214 & 358 & 727\\
+5 & Control 16 off & 193 & 1 & 213 & 361 & 727\\
+5 & Control 17 off & 194 & 3 & 210 & 361 & 724\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrr@{}}
+\caption{Prespecified secondary paired comparisons in the structural-extension intervention (percentage points). These descriptive 95\% intervals have no primary-family multiplicity adjustment.}\label{tab:supp-n1-secondary}\\
+\toprule\rowcolor{headfill}Comparison & Change & Descriptive 95\% interval\\\midrule\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Comparison & Change & Descriptive 95\% interval\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Run 5 effect $-$ run 3 effect & $+1.43$ & $[+0.52, +2.34]$\\
+Run 3 record $-$ validity change & $-0.52$ & $[-1.30, +0.13]$\\
+Run 5 record $-$ validity change & $+0.26$ & $[-0.52, +1.04]$\\
+\end{longtable}
+\endgroup
+
+The direct fixed-checkpoint effect contrast is positive, whereas the record-minus-validity gaps in both checkpoints include zero. Thus, the original-task metric-response gaps in Section~\ref{sec:supp-metric-response} do not recur as clearly separated metric effects on this structural-extension set. The two analyses concern different input distributions and retain their separate statistical roles. Duplicate-input checks cover only the specified comparison corpus; structure, rule count, and event allocation change together. These results do not isolate a topology-only effect, a training-seed population effect, or a unique attention-head circuit.
+
+\section{ID task overlap and weighting sensitivity}
+\label{sec:supp-id-sensitivity}
+\Needspace{9\baselineskip}
+\subsection{Task identity and coverage of retained subsets}
+The in-distribution sensitivity analysis scores 1,800 predictions from the five checkpoints under alternative weighting and inclusion policies. A named-task key combines the complete named rule table, initial state, and ordered event sequence. It excludes protocol identifiers, answers, and model outputs. Rule representations retain state and event names, normalize rule ordering, and include designated initial and terminal states. This definition does not identify structures related only by global renaming.
+
+The original 360 ID rows represent 127 distinct named tasks: 23 valid and 104 invalid. All nine named rule tables in ID also occur in the training data. Under the named-task key, 323 of 360 ID rows match a training task; 333 match either training or development. Exact original-prompt byte matches are zero, so the observed overlap concerns task content under the specified key, rather than identical full prompt strings. The key matches establish content overlap across the dataset splits, not the mechanism by which a model generated its answer.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Composition of ID subsets retained by the task-key filters. Counts describe inputs, distinct named tasks, validity classes, and complete valid--invalid pairs.}\label{tab:supp-n3-coverage}\\
+\toprule\rowcolor{headfill}Subset & Inputs & Tasks & Valid & Invalid & Pairs\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Subset & Inputs & Tasks & Valid & Invalid & Pairs\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Original ID & 360 & 127 & 180 & 180 & 180\\
+Exclude training keys & 37 & 32 & 6 & 31 & 6\\
+Exclude training and dev keys & 27 & 27 & 0 & 27 & 0\\
+\end{longtable}
+\endgroup
+
+After excluding training-key matches, 37 inputs remain: six valid and 31 invalid, with six complete valid--invalid pairs. Excluding development-key matches as well leaves 27 invalid inputs, with no valid example or complete pair. The remaining rule tables are still drawn from the training rule collection. The filtered slices therefore do not form a balanced, independent structural-generalization test. They also differ in label composition from the original ID set.
+
+\Needspace{9\baselineskip}
+\subsection{Weighting definitions and input-level results}
+For task-equal scoring, let $n_k$ be the number of ID rows with named-task key $k$. A row $i$ with key $k(i)$ receives weight $w_i=1/n_{k(i)}$, giving every distinct task equal total weight. This preserves all 360 predictions while changing their contribution to the aggregate. It gives valid and invalid tasks total weights 23 and 104, respectively. Class-balanced task weighting additionally gives each validity class half the total weight: $w_i=1/(2K_{y_i}n_{k(i)})$, where $K_y$ is the number of named tasks in class $y$. Weighted accuracy is $\sum_iw_i a_i/\sum_iw_i$, for the relevant correctness indicator $a_i$. Weighted denominators are weight masses, not new sample counts.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{ID complete-output accuracy (\%) under five descriptive policies. Balanced means class-balanced task weighting. Filtered columns refer to the 37- and 27-input subsets in Table~\ref{tab:supp-n3-coverage}.}\label{tab:supp-n3-weights}\\
+\toprule\rowcolor{headfill}Qwen3 run & Original & Task equal & Balanced & No train & No train/dev\\\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Qwen3 run & Original & Task equal & Balanced & No train & No train/dev\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 99.44 & 98.43 & 99.04 & 94.59 & 92.59\\
+2 & 99.44 & 98.43 & 99.04 & 94.59 & 92.59\\
+3 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00\\
+4 & 99.72 & 99.21 & 99.52 & 97.30 & 96.30\\
+5 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00\\
+\end{longtable}
+\endgroup
+
+Task-equal complete-output accuracy remains between 98.43\% and 100.00\%; class-balanced task weighting gives 99.04\%--100.00\%. Five-run means are 99.72\% for original rows, 99.21\% for task-equal weighting, and 99.52\% for class-balanced task weighting. These results describe stability under the specified weighting policies, which do not remove cross-split task overlap. Under every listed policy and checkpoint, validity and complete-output accuracy coincide and record accuracy is 100\%. The same values do not make these metrics interchangeable in the other experiments.
+
+The filtered five-run means are 97.30\% and 96.30\%, but their restricted and imbalanced input coverage prevents interpreting them as representative decontaminated ID or OOD scores. This descriptive analysis reports neither confidence intervals nor significance tests. It does not infer memorization, a causal training effect, or absence of other overlap beyond the specified task key.
+
+\Needspace{9\baselineskip}
+\subsection{Pair weighting and incomplete pairs}
+The original 180 pairs correspond to 104 distinct named-task pair keys. Pair-equal weighting assigns equal mass to these distinct pairs, sharing that mass among repeated occurrences. Filtering retains a pair for pair accuracy only if both its valid and invalid members remain. Inputs from broken pairs remain eligible for the input-level metrics above.
+
+\begingroup
+\fontsize{10.5}{13}\selectfont
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}lrrr@{}}
+\caption{ID complete-pair accuracy (\%). The original column uses 180 pairs; equal-key weighting uses 104 distinct pairs; excluding training-key matches leaves six complete pairs. No complete pair survives the additional development-key filter, so its pair accuracy is undefined.}\label{tab:supp-n3-pairs}\\
+\toprule\rowcolor{headfill}Qwen3 run & Original pairs & Equal pair keys & No training keys\\\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule\rowcolor{headfill}Qwen3 run & Original pairs & Equal pair keys & No training keys\\\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1 & 98.89 & 98.08 & 100.00\\
+2 & 98.89 & 98.08 & 100.00\\
+3 & 100.00 & 100.00 & 100.00\\
+4 & 99.44 & 99.04 & 100.00\\
+5 & 100.00 & 100.00 & 100.00\\
+\end{longtable}
+\endgroup
+
+The 25 remaining unpaired inputs after the training-key filter are included in its 37-input evaluation. After the additional development filter, FR and complete-pair accuracy have empty applicable denominators and are undefined, rather than zero. These coverage differences motivate treating the original ID scores as descriptive performance within the known rule distribution and assessing structural transfer through the separate extension protocols.
+
+\Needspace{9\baselineskip}
+\subsection{Shared observations and scope of inference}
+The analyses have distinct sources and share some observations. Joint-error counts use the five-run summaries; paired metric effects use the two-checkpoint backtest predictions. The structural-extension performance and intervention analyses share the same inputs and the clean outputs for runs~3 and~5. The in-distribution sensitivity analysis changes how the same predictions are weighted or selected. Checksums support file-integrity verification. Adjusted primary intervals, descriptive performance intervals, and exploratory paired intervals retain their separate inferential roles. Repeated evaluations of an input do not constitute independent tasks, and additional scoring does not add training replications.
+
+
+
+\section{Fine-tuned model and prompt comparisons}
+\label{sec:supp-additional-models}
+\subsection{Models and shared evaluation set}
+The local-model comparison evaluates Gemma-4-31B-it and a fixed third-party Qwen4-35B-A3B UD-IQ4\_XS GGUF base, together with three task-fine-tuned checkpoints per family (seeds 101--103). The exact parent BF16 revision for the Qwen4 GGUF was not established. The archived model-source record identifies the file as UD-IQ4\_XS from unsloth/Qwen4-35B-A3B-GGUF at commit 3260a77d6f04ad2a5b227b1915b6a1d148140fad. The larger Gemma4 and Qwen4 configurations use an RTX 5090 (32 GB), while Qwen3 and Llama use an RTX 4090 (24 GB). This allocation accommodates the larger models rather than standardizing hardware across families. The experiment-progress record also lists the RTX 5090 for the Gemma4 and Qwen4 evaluations; individual run-specific hardware receipts and supplemental software-version records were not preserved. Architecture, quantization, tokenizer, adapter implementation, and execution environment differ across the local-model experiments. The results support comparisons under the recorded model-specific settings, but do not isolate architecture or hardware effects. No matched cross-GPU evaluation is available, and the reported timing measurements describe their respective execution batches rather than a hardware-normalized efficiency ranking. Gemma4 fine-tuning used an NF4 base with BF16 computation, attention LoRA (rank 16, alpha 32, dropout 0), 1,626 examples, three epochs, and 612 optimizer updates per seed. The final third-epoch checkpoint was fixed by design; development loss was diagnostic only. The Qwen4 adapters were evaluated at fixed final checkpoints, with the same training-set size, epochs, and update count.
+
+Both families were tested on the same 768 eight-state structural-extension inputs (96 protocols, 384 valid--invalid pairs, and 384 inputs per class). The original prompt and an explicit-output prompt were evaluated separately; the latter adds field, type, and record-semantics instructions. Length-4 and length-8 groups each contain 384 inputs. These analyses reuse the structural-extension set and are not independent confirmation.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\caption{Strict complete-output accuracy (StrictEM, \%) by model, prompt, and fixed fine-tuning seed on the shared 768-input structural-extension set. SFT mean is the equal-weight mean of the three observed checkpoints.}\label{tab:supp-r1-prompt-strict}
+\begin{tabularx}{\linewidth}{@{}p{3cm}p{2.3cm}rrrrr@{}}\toprule
+\rowcolor{headfill}Model & Prompt & Base & Seed 101 & Seed 102 & Seed 103 & SFT mean\\\midrule
+Gemma-4-31B-it & Original & 0.00 & 70.83 & 69.66 & 74.48 & 71.66\\
+Gemma-4-31B-it & Explicit output & 50.65 & 43.88 & 44.66 & 50.13 & 46.22\\
+Qwen4-35B-A3B & Original & 0.00 & 40.49 & 38.54 & 29.95 & 36.33\\
+Qwen4-35B-A3B & Explicit output & 46.74 & 43.23 & 42.19 & 31.51 & 38.98\\\bottomrule
+\end{tabularx}\end{table}
+
+With the original prompt, the fine-tuned mean exceeds the base score for both families; with explicit output instructions, it is below the corresponding base score. These condition-specific contrasts do not establish a general fine-tuning benefit or penalty. Prompt wording changes the requested output contract and task instructions, so differences cannot be attributed to format alone. A zero base StrictEM under the original prompt also does not mean every semantic field is wrong.
+
+\subsection{Component scores and joint errors}
+For Qwen4 under the original prompt, all 768 base outputs were JSON-parseable but none met the required typed schema; the base attained 73.18\% semantic validity accuracy, 30.21\% record accuracy, and 25.26\% joint semantic accuracy. Across the three fine-tuned checkpoints, mean StrictEM was 36.33\%, SemV 65.28\%, SemR 37.76\%, SemJ 36.33\%, and typed-schema compliance 99.44\%.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\caption{Original-prompt component scores on the Qwen4 structural-extension comparison (\%). SFT is the equal-weight mean across seeds 101--103.}\label{tab:supp-qwen4-components}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\rowcolor{headfill}Condition & StrictEM & SemV & SemR & SemJ & Typed schema\\\midrule
+Base & 0.00 & 73.18 & 30.21 & 25.26 & 0.00\\
+SFT mean & 36.33 & 65.28 & 37.76 & 36.33 & 99.44\\\bottomrule
+\end{tabular}\end{table}
+
+Across the three Gemma4 fine-tuned checkpoints under the original prompt, 174/2,304 predictions had a correct validity judgment but incorrect records; 165/2,304 showed the reverse. The denominator is three fixed checkpoints on the same 768 inputs, not 2,304 independent tasks. These counts show that validity and record correctness can diverge; they do not identify an internal mechanism.
+
+\section{Qwen4 native-reasoning comparison and fixed-seed extension}
+\label{sec:supp-qwen4-reasoning}
+The OFF/HIGH comparison uses the same 192 explicit-output inputs from 24 protocols (96 valid--invalid pairs), with 96 length-4 and 96 length-8 inputs. It evaluates the Qwen4-35B-A3B UD-IQ4\_XS GGUF base and task-fine-tuned checkpoints from seeds 101--103. Native reasoning is toggled between OFF and HIGH; both modes use a shared 2,048-token generation cap, including reasoning and final-answer tokens. No weights were updated, and inputs were not truncated. The seed-102/103 extension followed the seed-101 pilot, so the estimates are conditional on these fixed checkpoints and are not independent confirmation.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.13}
+\caption{Strict complete-output accuracy under native reasoning OFF and HIGH on the 192 shared inputs.}\label{tab:supp-qwen4-high}
+\begin{tabular}{@{}lrrr@{}}\toprule
+\rowcolor{headfill}Checkpoint & OFF & HIGH & HIGH $-$ OFF (pp)\\\midrule
+Base & 78/192 (40.63\%) & 191/192 (99.48\%) & +58.85\\
+Seed 101 & 75/192 (39.06\%) & 191/192 (99.48\%) & +60.42\\
+Seed 102 & 75/192 (39.06\%) & 189/192 (98.44\%) & +59.38\\
+Seed 103 & 59/192 (30.73\%) & 186/192 (96.88\%) & +66.15\\
+SFT equal-weight mean & 36.28\% & 98.26\% & +61.98\\\bottomrule
+\end{tabular}\end{table}
+
+The three-seed mean HIGH-minus-OFF difference is +61.98 percentage points (descriptive 95\% protocol-bootstrap interval, +56.77 to +67.19; 50,000 draws over 24 shared protocols in three strata). Under HIGH, the SFT mean minus base is $-1.22$ points (interval $[-3.13,+0.52]$); this establishes neither an accuracy advantage nor equivalence. All remaining HIGH errors occur at length 8. All eight conditions have 100\% typed-schema compliance, no unscorable validity judgments, no missing final answers, and no generation-cap hits.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.13}
+\caption{Mean generated tokens and latency per input in the HIGH conditions.}\label{tab:supp-qwen4-cost}
+\begin{tabular}{@{}lrr@{}}\toprule
+\rowcolor{headfill}Checkpoint & Generated tokens & Seconds per input\\\midrule
+Base & 227.03 & 48.25\\
+Seed 101 & 146.29 & 32.77\\
+Seed 102 & 147.43 & 31.42\\
+Seed 103 & 157.95 & 33.46\\
+SFT equal-weight mean & 150.56 & 32.55\\\bottomrule
+\end{tabular}\end{table}
+
+The bootstrap resamples protocols, not 576 seed--input observations as independent samples. Token and latency differences describe this execution batch and are not equal-compute comparisons or general speed guarantees. HIGH changes native reasoning mode and realized computation; neither setting verifies hidden reasoning.
+
+\section{Generation-budget sensitivity and cloud API evaluations}
+\label{sec:supp-budget-hosted}
+\subsection{Gemma-4-31B-it generation budget}
+The Gemma4 comparison uses the same 384 inputs (48 protocols, 192 valid--invalid pairs) under native ON. Prompt, checkpoint, quantization, and decoding were held fixed as the total generation cap increased from 1,024 to 2,048 tokens. Both cap conditions include all 384 outputs; length-4 and length-8 groups each contain 192 inputs.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\caption{Gemma4 base strict accuracy and bounded outer-fence diagnostic by reasoning budget. The diagnostic removes only a complete outer code fence and does not alter formal StrictEM.}\label{tab:supp-gemma-budget}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+\rowcolor{headfill}Condition & All (384) & Length 4 (192) & Length 8 (192)\\\midrule
+ON, cap 1,024: StrictEM & 217 (56.51\%) & 174 (90.63\%) & 43 (22.40\%)\\
+ON, cap 2,048: StrictEM & 355 (92.45\%) & 191 (99.48\%) & 164 (85.42\%)\\
+ON, cap 2,048: fence diagnostic & 381 (99.22\%) & 192 (100.00\%) & 189 (98.44\%)\\\bottomrule
+\end{tabularx}\end{table}
+
+Increasing the cap raises StrictEM by 35.94 percentage points (descriptive 95\% paired protocol-bootstrap interval, +32.81 to +39.06; 50,000 draws). The original 217 correct outputs remain correct, 138 additional outputs become correct, and 29 still fail the formal criterion. The generated prefixes match across caps. Under the outer-fence-only diagnostic, 26 of those errors become complete matches; three length-8 outputs reach the cap without a clear final answer. The 99.22\% diagnostic does not replace the frozen StrictEM score of 92.45\%.
+
+Mean generated tokens rise from 919.48 to 1,071.43 per input and latency from 98.43 to 115.69 seconds. Although the cap doubles, average generation and latency rise by 16.53\% and 17.54\%. This post-hoc sensitivity analysis uses one base checkpoint and the studied inputs; no OFF-at-2,048 condition was run, so it does not isolate a reasoning-mode effect at equal budget.
+
+\subsection{Cloud API pilot on 48 shared inputs}
+Three models were accessed through Alibaba Cloud Bailian on 11 December 2026 using 48 structural-extension inputs (24 protocols and 24 valid--invalid pairs, with 24 inputs at each of lengths 4 and 8). The model identifiers recorded in the requests were \path{siliconflow/deepseek-v3.2}, \path{ZHIPU/GLM-5.4}, and \path{MiniMax/MiniMax-M4}. We refer to these as DeepSeek-v3.2, GLM-5.4, and MiniMax-M4 in the main text. The identifiers preserve the labels used in the requests and do not specify immutable checkpoints or independently establish the upstream serving infrastructure.
+
+The explicit output-schema prompt was used, references were withheld, and native service defaults retained. The output cap was 4,096 tokens. One failed DeepSeek request was not retried, and all formal scores use a denominator of 48. The 1,600-token input allowance was a client-side cost reservation, not a common tokenizer or truncation rule. Backend computation was not equalized.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\caption{Formal and bounded diagnostic scores for the cloud API pilot. Formal denominators retain the API failure. The diagnostic removes one complete outer plain-text or JSON code fence only.}\label{tab:supp-hosted-48}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}p{2.7cm}X p{2.6cm}@{}}\toprule
+\rowcolor{headfill}Service & Returned; StrictEM & SemV / SemR / SemJ & Fence diagnostic\\\midrule
+DeepSeek-v3.2 & 47/48; 3/48 (6.25\%) & 6/48; 3/48; 3/48 & 10/48 (20.83\%)\\
+GLM-5.4 & 48/48; 48/48 (100\%) & 48/48; 48/48; 48/48 & 48/48\\
+MiniMax-M4 & 48/48; 48/48 (100\%) & 48/48; 48/48; 48/48 & 48/48\\\bottomrule
+\end{tabularx}\end{table}
+
+Of 47 returned DeepSeek responses, 32 failed JSON parsing, 12 parsed but were not completely correct, and three met StrictEM; one planned request failed at the API. Removing one outer fence restores seven of the 32 parse failures, leaving 37 returned responses that still fail the complete-output criterion. The diagnostic leaves formal scores and denominators unchanged. This result is limited to the accessed service and settings; it cannot be generalized to the DeepSeek family or attributed to the provider.
+
+\subsection{96-input cloud API evaluation}
+An exploratory cohort contains 96 inputs from 12 protocols and 48 valid--invalid pairs, evaluated with the official DeepSeek Flash service and existing Gemma-4-31B-it ON-2,048 outputs. The service used a HIGH reasoning setting and a 4,096-token output cap. Ten trace identifiers overlap with the 48-input Bailian pilot. The cohorts differ in provider, service identifier, sample composition, and reasoning settings and are reported separately.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.13}
+\caption{Strict scores and bounded outer-fence diagnostic in the exploratory 96-input cohort.}\label{tab:supp-hosted-96}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+\rowcolor{headfill}Condition & StrictEM & Outer-fence diagnostic\\\midrule
+Official DeepSeek Flash & 96/96 (100.00\%) & 96/96 (100.00\%)\\
+Gemma-4-31B-it, ON, cap 2,048 & 88/96 (91.67\%) & 96/96 (100.00\%)\\\bottomrule
+\end{tabularx}\end{table}
+
+All eight Gemma4 errors in this cohort pass after removal of one complete outer fence. This diagnostic does not alter the formal score or establish a difference in reasoning ability. The cloud API cohorts are reported separately, without pooled totals, cross-provider ranking, or equal-compute interpretation.
+
+\section{Single-round self-review and deterministic rule feedback}
+\label{sec:supp-r5}
+\subsection{Paired design and scoring}
+This post-hoc study uses the same 192 explicit-output inputs from 24 previously studied structural-extension protocols (96 valid--invalid pairs), with 96 examples at each sequence length. The unadapted Qwen4-35B-A3B UD-IQ4\_XS GGUF base ran with native reasoning OFF. Both revision arms reused the same initial answers, including 78 correct and 114 incorrect outputs; examples were not selected by error status. Generation used greedy decoding, a 1,536-token input cap and a 1,024-token additional-generation cap, without truncation or new training.
+
+Self-review supplied no external error signal. In the rule-feedback arm, deterministic replay supplied an error category and, where applicable, the index of the first mismatching state record; it did not provide a full reference answer, correct state values, or hidden reasoning. References were reserved for offline scoring. Each arm performed one revision round; this is not a multi-agent system.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\caption{Strict accuracy and repair counts in the single-round revision study. Repairs and regressions are measured against the shared initial answers.}\label{tab:supp-r5-main}
+\begin{tabularx}{\linewidth}{@{}p{3cm}p{3cm}p{3.1cm}p{3.1cm}p{1.3cm}@{}}\toprule
+\rowcolor{headfill}Condition & StrictEM & Repairs / 114 errors & Regressions / 78 correct & Schema\\\midrule
+Direct & 78/192 (40.63\%) & -- & -- & 100\%\\
+Self-review & 82/192 (42.71\%) & 4/114 (3.51\%) & 0/78 & 100\%\\
+Rule feedback & 88/192 (45.83\%) & 10/114 (8.77\%) & 0/78 & 100\%\\\bottomrule
+\end{tabularx}\end{table}
+
+The prespecified feedback-minus-self-review difference is +3.125 percentage points (descriptive 95\% paired protocol-bootstrap interval, +1.042 to +5.729; 50,000 resamples of 24 whole protocols within three strata). Repair counts share a starting pool and do not imply that the four self-review repairs are a subset of the ten feedback repairs. No arm had unscorable validity, a missing final answer, a generation-cap hit, or a technical error. No regression was observed among the 78 initially correct examples; this is sample-specific.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.13}
+\caption{Strict complete-output accuracy by sequence length in the revision study.}\label{tab:supp-r5-length}
+\begin{tabular}{@{}lrrr@{}}\toprule
+\rowcolor{headfill}Subset & Direct & Self-review & Rule feedback\\\midrule
+Length 4 ($n=96$) & 44 (45.83\%) & 45 (46.88\%) & 49 (51.04\%)\\
+Length 8 ($n=96$) & 34 (35.42\%) & 37 (38.54\%) & 39 (40.63\%)\\\bottomrule
+\end{tabular}\end{table}
+
+For length 8, feedback minus self-review is +2.08 points (descriptive interval $[-2.08,+6.25]$). Across all inputs, SemV was 60.42\%, 60.94\%, and 61.46\% for direct, self-review, and feedback; SemR was 42.19\%, 43.23\%, and 53.65\%. False rejections were 66/96, 64/96, and 65/96; false acceptances were 10/96, 11/96, and 9/96. Schema compliance was 100\% in every arm, so StrictEM differences are not a schema-repair effect. Rule feedback still falsely rejected 65 of 96 valid inputs.
+
+\subsection{Generation costs, interpretation, and scope}
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\caption{Mean generation tokens and latency per input. Totals include the reused initial call plus one revision call, excluding CPU replay, tokenization, initialization, and deployment overhead.}\label{tab:supp-r5-cost}
+\begin{tabularx}{\linewidth}{@{}p{3cm}XX@{}}\toprule
+\rowcolor{headfill}Condition & Revision call: tokens (seconds) & Initial plus revision: tokens (seconds)\\\midrule
+Direct initial call & -- & 92.68 (19.73)\\
+Self-review & 92.16 (19.48) & 184.83 (39.21)\\
+Rule feedback & 93.05 (19.64) & 185.72 (39.36)\\\bottomrule
+\end{tabularx}\end{table}
+
+Mean revision-input lengths were 637.61 tokens for self-review and 648.42 for rule feedback. Similar output caps do not establish equal compute; timing describes this run. Feedback showed a modest descriptive gain over self-review but left 104/192 outputs below StrictEM; self-review left 110/192 below it. Since feedback supplies external task information, its effect describes a tool-assisted workflow rather than improved intrinsic model reasoning.
+
+The study was selected after near-ceiling HIGH results and reuses the studied structural-extension inputs. It involves one fixed quantized base and one revision round, not independent confirmation, training-seed uncertainty, or a population-level guarantee. The exact BF16 parent revision for the GGUF was not established. On the same inputs, the earlier native-HIGH base achieved 191/192 StrictEM (99.48\%), but used a different inference setting and budget; the feedback study is not an equal-compute comparison and does not show superiority to that configuration. Detection precision and recall, iterative convergence, and multi-agent behavior were not measured.
+
+\paragraph{Unevaluated comparisons.}
+We generated 48 Python programs but did not execute them. A comparison with direct generation would require running each program on matched inputs and checking its decision, ordered state records, and first-invalid position against replay. A program that fails to run or returns an unscorable result would have to remain in the denominator. We therefore report no execution accuracy or comparison between model generations for this task. We also did not evaluate a 70B/72B model or a matched higher-precision control.
+
+\end{document}
+
+
