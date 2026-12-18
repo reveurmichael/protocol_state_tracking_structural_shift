@@ -1,4 +1,8 @@
 # Preserve archived evidence and reproducibility hashes across platforms.
+/*.md text eol=lf
+/*.json text eol=lf
+code/** -text -whitespace
+supplement/** -text -whitespace
 data/** -text -whitespace
 code/benchmark/** -text -whitespace
 code/e1_followup/** -text -whitespace

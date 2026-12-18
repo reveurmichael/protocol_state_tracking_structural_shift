@@ -1,0 +1,216 @@
+{
+  "scope": "CPU replay and scoring of saved outputs; no new generation or API calls.",
+  "scorer_regression_tests": {
+    "passed": 13,
+    "total": 13,
+    "cases": [
+      "failed_rows_remain_in_denominators",
+      "syntax_is_distinct_from_schema",
+      "boolean_is_not_integer_step",
+      "missing_nested_key_rejected",
+      "string_invalid_step_rejected",
+      "type_valid_does_not_mean_consistent",
+      "correct_records_wrong_decision_retained",
+      "invalid_first_event_empty_prefix",
+      "self_loops_are_records",
+      "duplicate_keys_ambiguous",
+      "nonfinite_constant_not_json",
+      "missing_prediction_counts_as_failure",
+      "do_not_sort_to_repair_records"
+    ],
+    "fixture_metrics": {
+      "count": 4,
+      "gold_valid_count": 2,
+      "gold_invalid_count": 2,
+      "pair_count": 2,
+      "counts": {
+        "json_syntax_valid": 3,
+        "typed_schema_valid": 2,
+        "internally_consistent": 2,
+        "validity_correct": 2,
+        "records_correct": 2,
+        "invalid_step_correct": 1,
+        "complete_correct": 2,
+        "false_rejection": 0,
+        "false_acceptance": 0,
+        "correct_records_wrong_judgment": 0,
+        "correct_records_missing_judgment": 0,
+        "unscored_valid": 1,
+        "unscored_invalid": 1
+      },
+      "json_syntax_rate": 0.75,
+      "typed_schema_rate": 0.5,
+      "internal_consistency_rate": 0.5,
+      "validity_accuracy_all": 0.5,
+      "state_record_accuracy_all": 0.5,
+      "invalid_step_accuracy_all_invalid": 0.5,
+      "complete_output_accuracy_all": 0.5,
+      "pair_complete_accuracy": 0.5,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0,
+      "record_judgment_disagreement_rate_all": 0.0
+    }
+  },
+  "tokenizer_redecode": true,
+  "gemma_budget": {
+    "conditions": {
+      "1024": {
+        "all": {
+          "denominator": 384,
+          "StrictEM": 217,
+          "SemV": 217,
+          "SemR": 217,
+          "SemJ": 217,
+          "json_syntax": 217,
+          "typed_schema": 217,
+          "fence_diagnostic": 217
+        },
+        "length4": {
+          "denominator": 192,
+          "StrictEM": 174,
+          "SemV": 174,
+          "SemR": 174,
+          "SemJ": 174,
+          "json_syntax": 174,
+          "typed_schema": 174,
+          "fence_diagnostic": 174
+        },
+        "length8": {
+          "denominator": 192,
+          "StrictEM": 43,
+          "SemV": 43,
+          "SemR": 43,
+          "SemJ": 43,
+          "json_syntax": 43,
+          "typed_schema": 43,
+          "fence_diagnostic": 43
+        },
+        "mean_generated_tokens": 919.4791666666666,
+        "mean_latency_seconds": 98.42688889447648
+      },
+      "2048": {
+        "all": {
+          "denominator": 384,
+          "StrictEM": 355,
+          "SemV": 355,
+          "SemR": 355,
+          "SemJ": 355,
+          "json_syntax": 355,
+          "typed_schema": 355,
+          "fence_diagnostic": 381
+        },
+        "length4": {
+          "denominator": 192,
+          "StrictEM": 191,
+          "SemV": 191,
+          "SemR": 191,
+          "SemJ": 191,
+          "json_syntax": 191,
+          "typed_schema": 191,
+          "fence_diagnostic": 192
+        },
+        "length8": {
+          "denominator": 192,
+          "StrictEM": 164,
+          "SemV": 164,
+          "SemR": 164,
+          "SemJ": 164,
+          "json_syntax": 164,
+          "typed_schema": 164,
+          "fence_diagnostic": 189
+        },
+        "mean_generated_tokens": 1071.4270833333333,
+        "mean_latency_seconds": 115.69042682278814
+      }
+    },
+    "repairs": 138,
+    "regressions": 0,
+    "prefix_matches": 384,
+    "paired_bootstrap": {
+      "delta_pp": 35.9375,
+      "interval_95_pp": [
+        32.8125,
+        39.0625
+      ],
+      "draws": 50000,
+      "seed": 2026120801,
+      "unit": "protocol",
+      "stratified": true
+    }
+  },
+  "bailian48": {
+    "siliconflow/deepseek-v3.2": {
+      "denominator": 48,
+      "StrictEM": 3,
+      "SemV": 6,
+      "SemR": 3,
+      "SemJ": 3,
+      "json_syntax": 15,
+      "typed_schema": 15,
+      "fence_diagnostic": 10,
+      "returned": 47
+    },
+    "ZHIPU/GLM-5.4": {
+      "denominator": 48,
+      "StrictEM": 48,
+      "SemV": 48,
+      "SemR": 48,
+      "SemJ": 48,
+      "json_syntax": 48,
+      "typed_schema": 48,
+      "fence_diagnostic": 48,
+      "returned": 48
+    },
+    "MiniMax/MiniMax-M4": {
+      "denominator": 48,
+      "StrictEM": 48,
+      "SemV": 48,
+      "SemR": 48,
+      "SemJ": 48,
+      "json_syntax": 48,
+      "typed_schema": 48,
+      "fence_diagnostic": 48,
+      "returned": 48
+    }
+  },
+  "official96": {
+    "deepseek": {
+      "denominator": 96,
+      "StrictEM": 96,
+      "SemV": 96,
+      "SemR": 96,
+      "SemJ": 96,
+      "json_syntax": 96,
+      "typed_schema": 96,
+      "fence_diagnostic": 96
+    },
+    "gemma_on2048": {
+      "denominator": 96,
+      "StrictEM": 88,
+      "SemV": 88,
+      "SemR": 88,
+      "SemJ": 88,
+      "json_syntax": 88,
+      "typed_schema": 88,
+      "fence_diagnostic": 96
+    },
+    "overlap_with_bailian48": [
+      "n1probe_000002_len8_pair0_invalid",
+      "n1probe_000002_len8_pair0_valid",
+      "n1probe_000005_len4_pair0_invalid",
+      "n1probe_000005_len4_pair0_valid",
+      "n1probe_000055_len4_pair1_invalid",
+      "n1probe_000055_len4_pair1_valid",
+      "n1probe_000066_len4_pair0_invalid",
+      "n1probe_000066_len4_pair0_valid",
+      "n1probe_000090_len4_pair0_invalid",
+      "n1probe_000090_len4_pair0_valid"
+    ]
+  },
+  "status": "PASS",
+  "verification_environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.3",
+    "tokenizers": "0.22.1"
+  }
+}

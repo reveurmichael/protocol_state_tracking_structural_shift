@@ -1,0 +1,102 @@
+{
+  "model": {
+    "repository": "google/gemma-4-31B-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "adapter": null,
+    "condition_id": "gemma31b_unadapted",
+    "quantization": "NF4",
+    "compute_dtype": "bfloat16",
+    "runtime_policy": "Retain R0.12F strict deterministic math-SDPA policy; executable binding pending"
+  },
+  "conditions": [
+    {
+      "condition_id": "gemma31b_unadapted_thinking_on_budget1024",
+      "enable_thinking": true,
+      "max_new_tokens": 1024,
+      "origin": "Reused completed R2.04 ON native outputs only",
+      "native_outputs": 384,
+      "new_generation": false
+    },
+    {
+      "condition_id": "gemma31b_unadapted_thinking_on_budget2048",
+      "enable_thinking": true,
+      "max_new_tokens": 2048,
+      "origin": "Fresh generation from original prompt for all384 inputs",
+      "native_outputs": 384,
+      "new_generation": true
+    }
+  ],
+  "decoder": {
+    "batch_size": 1,
+    "input_cap": 512,
+    "max_new_tokens": 2048,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "prompt_plus_output_envelope": 2560,
+    "thinking_budget": "Thought + final + control/EOS tokens share total2048; no separate final allowance.",
+    "truncation": false,
+    "constrained_json_decoding": false
+  },
+  "boundary_policy": {
+    "version": "R2_NATIVE_THOUGHT_FINAL_V1",
+    "decode": {
+      "skip_special_tokens": false,
+      "clean_up_tokenization_spaces": false
+    },
+    "terminal": "Remove at most one last configured EOS; reject earlier EOS or tool-response termination.",
+    "on": "Either whole continuation is direct final, or exactly one leading <|channel>thought\n...<channel|> precedes final.",
+    "off": "Prompt already closes empty thought; continuation is whole final, no additional channels.",
+    "ambiguous": "Missing/multiple close, unknown channel, unexpected control token, empty final => unscorable.",
+    "final_text": "Exact decode of final token span. No strip, fence removal, JSON search, JSON selection or repair.",
+    "budget": "All generated IDs including thought/channel/EOS share1024; cap hits are retained even with usable final.",
+    "scope": "Observable native serialization, not a correctness claim about private or emitted reasoning."
+  },
+  "markers": {
+    "<|turn>": 105,
+    "<turn|>": 106,
+    "<|channel>": 100,
+    "<channel|>": 101,
+    "<|think|>": 98,
+    "<eos>": 1,
+    "<|tool_response>": 50
+  },
+  "eos_ids": [
+    1,
+    106,
+    50
+  ],
+  "special_tokens": {
+    "0": "<pad>",
+    "1": "<eos>",
+    "2": "<bos>",
+    "3": "<unk>",
+    "4": "<mask>",
+    "46": "<|tool>",
+    "47": "<tool|>",
+    "48": "<|tool_call>",
+    "49": "<tool_call|>",
+    "50": "<|tool_response>",
+    "51": "<tool_response|>",
+    "52": "<|\"|>",
+    "98": "<|think|>",
+    "100": "<|channel>",
+    "101": "<channel|>",
+    "105": "<|turn>",
+    "106": "<turn|>",
+    "255999": "<|image>",
+    "256000": "<|audio>",
+    "258880": "<|image|>",
+    "258881": "<|audio|>",
+    "258882": "<image|>",
+    "258883": "<audio|>",
+    "258884": "<|video|>"
+  },
+  "bootstrap": {
+    "draws": 50000,
+    "seed": 2026120801,
+    "unit": "protocol",
+    "stratified": true
+  },
+  "hardware_record": "RTX 5090 (32 GB) in phase-level experiment record; per-run receipts were not preserved."
+}

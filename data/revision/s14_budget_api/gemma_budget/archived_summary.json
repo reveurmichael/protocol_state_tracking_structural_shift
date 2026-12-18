@@ -1,0 +1,1624 @@
+{
+  "results": {
+    "on1024": {
+      "all": {
+        "inputs": 384,
+        "metrics": {
+          "FA": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "FR": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "SemJ": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "SemR": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "SemV": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "StrictEM": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "budget_hits": {
+            "numerator": 169,
+            "denominator": 384,
+            "percent": 44.010416666666664
+          },
+          "correct_records_unscored_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "correct_records_wrong_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "first_invalid_step_accuracy_on_invalid": {
+            "numerator": 132,
+            "denominator": 192,
+            "percent": 68.75
+          },
+          "internal_consistency": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "internally_consistent_but_not_StrictEM": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JC": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "joint_semantic/RC/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JU": {
+            "numerator": 167,
+            "denominator": 384,
+            "percent": 43.489583333333336
+          },
+          "joint_semantic/RU/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JC": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "joint_strict/RC/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JU": {
+            "numerator": 167,
+            "denominator": 384,
+            "percent": 43.489583333333336
+          },
+          "joint_strict/RU/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "json_syntax": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "missing_or_ambiguous_native_final": {
+            "numerator": 137,
+            "denominator": 384,
+            "percent": 35.677083333333336
+          },
+          "pair_complete_accuracy": {
+            "numerator": 78,
+            "denominator": 192,
+            "percent": 40.625
+          },
+          "semantic_Uvalid": {
+            "numerator": 167,
+            "denominator": 384,
+            "percent": 43.489583333333336
+          },
+          "strict_Uvalid": {
+            "numerator": 167,
+            "denominator": 384,
+            "percent": 43.489583333333336
+          },
+          "strict_unusable_records": {
+            "numerator": 167,
+            "denominator": 384,
+            "percent": 43.489583333333336
+          },
+          "technical_errors": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "thought_channel_present": {
+            "numerator": 384,
+            "denominator": 384,
+            "percent": 100.0
+          },
+          "typed_schema": {
+            "numerator": 217,
+            "denominator": 384,
+            "percent": 56.510416666666664
+          },
+          "unscored_judgment_on_invalid": {
+            "numerator": 60,
+            "denominator": 192,
+            "percent": 31.25
+          },
+          "unscored_judgment_on_valid": {
+            "numerator": 107,
+            "denominator": 192,
+            "percent": 55.729166666666664
+          },
+          "unusable_records": {
+            "numerator": 167,
+            "denominator": 384,
+            "percent": 43.489583333333336
+          },
+          "unusable_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "wrong_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          }
+        },
+        "cost": {
+          "total_generated_tokens": {
+            "sum": 353080,
+            "denominator": 384,
+            "mean": 919.4791666666666,
+            "median": 932.5,
+            "maximum": 1024
+          },
+          "final_answer_tokens": {
+            "sum": 16096,
+            "denominator": 384,
+            "mean": 41.916666666666664,
+            "median": 23.0,
+            "maximum": 102
+          },
+          "reasoning_prefix_tokens_including_framing": {
+            "sum": 197503,
+            "denominator": 384,
+            "mean": 514.3307291666666,
+            "median": 720.5,
+            "maximum": 1024
+          },
+          "latency_seconds": {
+            "sum": 37795.92533547897,
+            "denominator": 384,
+            "mean": 98.42688889447648,
+            "median": 100.49410318071023,
+            "maximum": 112.2618979010731
+          },
+          "definition": "Per successfully returned generation only; technical failures have unknown generated work and are excluded from cost means, never from accuracy denominators. Final token count is zero when no unambiguous final span exists. Framing count is observable emitted prefix, not hidden reasoning."
+        },
+        "boundary_errors": {
+          "missing_or_multiple_channel_boundary": 136,
+          "empty_final": 1
+        }
+      },
+      "length4": {
+        "inputs": 192,
+        "metrics": {
+          "FA": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "FR": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "SemJ": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "SemR": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "SemV": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "StrictEM": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "budget_hits": {
+            "numerator": 20,
+            "denominator": 192,
+            "percent": 10.416666666666666
+          },
+          "correct_records_unscored_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "correct_records_wrong_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "first_invalid_step_accuracy_on_invalid": {
+            "numerator": 89,
+            "denominator": 96,
+            "percent": 92.70833333333333
+          },
+          "internal_consistency": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "internally_consistent_but_not_StrictEM": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JC": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "joint_semantic/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JU": {
+            "numerator": 18,
+            "denominator": 192,
+            "percent": 9.375
+          },
+          "joint_semantic/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JC": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "joint_strict/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JU": {
+            "numerator": 18,
+            "denominator": 192,
+            "percent": 9.375
+          },
+          "joint_strict/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "json_syntax": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "missing_or_ambiguous_native_final": {
+            "numerator": 4,
+            "denominator": 192,
+            "percent": 2.0833333333333335
+          },
+          "pair_complete_accuracy": {
+            "numerator": 78,
+            "denominator": 96,
+            "percent": 81.25
+          },
+          "semantic_Uvalid": {
+            "numerator": 18,
+            "denominator": 192,
+            "percent": 9.375
+          },
+          "strict_Uvalid": {
+            "numerator": 18,
+            "denominator": 192,
+            "percent": 9.375
+          },
+          "strict_unusable_records": {
+            "numerator": 18,
+            "denominator": 192,
+            "percent": 9.375
+          },
+          "technical_errors": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "thought_channel_present": {
+            "numerator": 192,
+            "denominator": 192,
+            "percent": 100.0
+          },
+          "typed_schema": {
+            "numerator": 174,
+            "denominator": 192,
+            "percent": 90.625
+          },
+          "unscored_judgment_on_invalid": {
+            "numerator": 7,
+            "denominator": 96,
+            "percent": 7.291666666666667
+          },
+          "unscored_judgment_on_valid": {
+            "numerator": 11,
+            "denominator": 96,
+            "percent": 11.458333333333334
+          },
+          "unusable_records": {
+            "numerator": 18,
+            "denominator": 192,
+            "percent": 9.375
+          },
+          "unusable_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "wrong_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          }
+        },
+        "cost": {
+          "total_generated_tokens": {
+            "sum": 166306,
+            "denominator": 192,
+            "mean": 866.1770833333334,
+            "median": 910.5,
+            "maximum": 1024
+          },
+          "final_answer_tokens": {
+            "sum": 13578,
+            "denominator": 192,
+            "mean": 70.71875,
+            "median": 83.0,
+            "maximum": 102
+          },
+          "reasoning_prefix_tokens_including_framing": {
+            "sum": 148458,
+            "denominator": 192,
+            "mean": 773.21875,
+            "median": 807.5,
+            "maximum": 1013
+          },
+          "latency_seconds": {
+            "sum": 17802.530305502005,
+            "denominator": 192,
+            "mean": 92.72151200782294,
+            "median": 97.05580815952271,
+            "maximum": 112.11373132094741
+          },
+          "definition": "Per successfully returned generation only; technical failures have unknown generated work and are excluded from cost means, never from accuracy denominators. Final token count is zero when no unambiguous final span exists. Framing count is observable emitted prefix, not hidden reasoning."
+        },
+        "boundary_errors": {
+          "missing_or_multiple_channel_boundary": 4
+        }
+      },
+      "length8": {
+        "inputs": 192,
+        "metrics": {
+          "FA": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "FR": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "SemJ": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "SemR": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "SemV": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "StrictEM": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "budget_hits": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "correct_records_unscored_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "correct_records_wrong_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "first_invalid_step_accuracy_on_invalid": {
+            "numerator": 43,
+            "denominator": 96,
+            "percent": 44.791666666666664
+          },
+          "internal_consistency": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "internally_consistent_but_not_StrictEM": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JC": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "joint_semantic/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JU": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "joint_semantic/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JC": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "joint_strict/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JU": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "joint_strict/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "json_syntax": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "missing_or_ambiguous_native_final": {
+            "numerator": 133,
+            "denominator": 192,
+            "percent": 69.27083333333333
+          },
+          "pair_complete_accuracy": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "semantic_Uvalid": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "strict_Uvalid": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "strict_unusable_records": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "technical_errors": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "thought_channel_present": {
+            "numerator": 192,
+            "denominator": 192,
+            "percent": 100.0
+          },
+          "typed_schema": {
+            "numerator": 43,
+            "denominator": 192,
+            "percent": 22.395833333333332
+          },
+          "unscored_judgment_on_invalid": {
+            "numerator": 53,
+            "denominator": 96,
+            "percent": 55.208333333333336
+          },
+          "unscored_judgment_on_valid": {
+            "numerator": 96,
+            "denominator": 96,
+            "percent": 100.0
+          },
+          "unusable_records": {
+            "numerator": 149,
+            "denominator": 192,
+            "percent": 77.60416666666667
+          },
+          "unusable_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "wrong_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          }
+        },
+        "cost": {
+          "total_generated_tokens": {
+            "sum": 186774,
+            "denominator": 192,
+            "mean": 972.78125,
+            "median": 1024.0,
+            "maximum": 1024
+          },
+          "final_answer_tokens": {
+            "sum": 2518,
+            "denominator": 192,
+            "mean": 13.114583333333334,
+            "median": 0.0,
+            "maximum": 100
+          },
+          "reasoning_prefix_tokens_including_framing": {
+            "sum": 49045,
+            "denominator": 192,
+            "mean": 255.44270833333334,
+            "median": 0.0,
+            "maximum": 1024
+          },
+          "latency_seconds": {
+            "sum": 19993.395029976964,
+            "denominator": 192,
+            "mean": 104.13226578113002,
+            "median": 109.14699467318133,
+            "maximum": 112.2618979010731
+          },
+          "definition": "Per successfully returned generation only; technical failures have unknown generated work and are excluded from cost means, never from accuracy denominators. Final token count is zero when no unambiguous final span exists. Framing count is observable emitted prefix, not hidden reasoning."
+        },
+        "boundary_errors": {
+          "missing_or_multiple_channel_boundary": 132,
+          "empty_final": 1
+        }
+      }
+    },
+    "on2048": {
+      "all": {
+        "inputs": 384,
+        "metrics": {
+          "FA": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "FR": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "SemJ": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "SemR": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "SemV": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "StrictEM": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "budget_hits": {
+            "numerator": 3,
+            "denominator": 384,
+            "percent": 0.78125
+          },
+          "correct_records_unscored_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "correct_records_wrong_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "first_invalid_step_accuracy_on_invalid": {
+            "numerator": 168,
+            "denominator": 192,
+            "percent": 87.5
+          },
+          "internal_consistency": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "internally_consistent_but_not_StrictEM": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JC": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "joint_semantic/RC/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JU": {
+            "numerator": 29,
+            "denominator": 384,
+            "percent": 7.552083333333333
+          },
+          "joint_semantic/RU/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JC": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "joint_strict/RC/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JU": {
+            "numerator": 29,
+            "denominator": 384,
+            "percent": 7.552083333333333
+          },
+          "joint_strict/RU/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JC": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JU": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JW": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "json_syntax": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "missing_or_ambiguous_native_final": {
+            "numerator": 3,
+            "denominator": 384,
+            "percent": 0.78125
+          },
+          "pair_complete_accuracy": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "semantic_Uvalid": {
+            "numerator": 29,
+            "denominator": 384,
+            "percent": 7.552083333333333
+          },
+          "strict_Uvalid": {
+            "numerator": 29,
+            "denominator": 384,
+            "percent": 7.552083333333333
+          },
+          "strict_unusable_records": {
+            "numerator": 29,
+            "denominator": 384,
+            "percent": 7.552083333333333
+          },
+          "technical_errors": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "thought_channel_present": {
+            "numerator": 384,
+            "denominator": 384,
+            "percent": 100.0
+          },
+          "typed_schema": {
+            "numerator": 355,
+            "denominator": 384,
+            "percent": 92.44791666666667
+          },
+          "unscored_judgment_on_invalid": {
+            "numerator": 24,
+            "denominator": 192,
+            "percent": 12.5
+          },
+          "unscored_judgment_on_valid": {
+            "numerator": 5,
+            "denominator": 192,
+            "percent": 2.6041666666666665
+          },
+          "unusable_records": {
+            "numerator": 29,
+            "denominator": 384,
+            "percent": 7.552083333333333
+          },
+          "unusable_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          },
+          "wrong_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 384,
+            "percent": 0.0
+          }
+        },
+        "cost": {
+          "total_generated_tokens": {
+            "sum": 411428,
+            "denominator": 384,
+            "mean": 1071.4270833333333,
+            "median": 932.5,
+            "maximum": 2048
+          },
+          "final_answer_tokens": {
+            "sum": 42493,
+            "denominator": 384,
+            "mean": 110.65885416666667,
+            "median": 102.0,
+            "maximum": 294
+          },
+          "reasoning_prefix_tokens_including_framing": {
+            "sum": 362410,
+            "denominator": 384,
+            "mean": 943.7760416666666,
+            "median": 833.0,
+            "maximum": 1772
+          },
+          "latency_seconds": {
+            "sum": 44425.123899950646,
+            "denominator": 384,
+            "mean": 115.69042682278814,
+            "median": 101.19757844833657,
+            "maximum": 221.1374517539516
+          },
+          "definition": "Per successfully returned generation only; technical failures have unknown generated work and are excluded from cost means, never from accuracy denominators. Final token count is zero when no unambiguous final span exists. Framing count is observable emitted prefix, not hidden reasoning."
+        },
+        "boundary_errors": {
+          "missing_or_multiple_channel_boundary": 3
+        }
+      },
+      "length4": {
+        "inputs": 192,
+        "metrics": {
+          "FA": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "FR": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "SemJ": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "SemR": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "SemV": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "StrictEM": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "budget_hits": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "correct_records_unscored_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "correct_records_wrong_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "first_invalid_step_accuracy_on_invalid": {
+            "numerator": 95,
+            "denominator": 96,
+            "percent": 98.95833333333333
+          },
+          "internal_consistency": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "internally_consistent_but_not_StrictEM": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JC": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "joint_semantic/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JU": {
+            "numerator": 1,
+            "denominator": 192,
+            "percent": 0.5208333333333334
+          },
+          "joint_semantic/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JC": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "joint_strict/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JU": {
+            "numerator": 1,
+            "denominator": 192,
+            "percent": 0.5208333333333334
+          },
+          "joint_strict/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "json_syntax": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "missing_or_ambiguous_native_final": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "pair_complete_accuracy": {
+            "numerator": 95,
+            "denominator": 96,
+            "percent": 98.95833333333333
+          },
+          "semantic_Uvalid": {
+            "numerator": 1,
+            "denominator": 192,
+            "percent": 0.5208333333333334
+          },
+          "strict_Uvalid": {
+            "numerator": 1,
+            "denominator": 192,
+            "percent": 0.5208333333333334
+          },
+          "strict_unusable_records": {
+            "numerator": 1,
+            "denominator": 192,
+            "percent": 0.5208333333333334
+          },
+          "technical_errors": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "thought_channel_present": {
+            "numerator": 192,
+            "denominator": 192,
+            "percent": 100.0
+          },
+          "typed_schema": {
+            "numerator": 191,
+            "denominator": 192,
+            "percent": 99.47916666666667
+          },
+          "unscored_judgment_on_invalid": {
+            "numerator": 1,
+            "denominator": 96,
+            "percent": 1.0416666666666667
+          },
+          "unscored_judgment_on_valid": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "unusable_records": {
+            "numerator": 1,
+            "denominator": 192,
+            "percent": 0.5208333333333334
+          },
+          "unusable_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "wrong_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          }
+        },
+        "cost": {
+          "total_generated_tokens": {
+            "sum": 167693,
+            "denominator": 192,
+            "mean": 873.4010416666666,
+            "median": 910.5,
+            "maximum": 1225
+          },
+          "final_answer_tokens": {
+            "sum": 14588,
+            "denominator": 192,
+            "mean": 75.97916666666667,
+            "median": 92.5,
+            "maximum": 102
+          },
+          "reasoning_prefix_tokens_including_framing": {
+            "sum": 152913,
+            "denominator": 192,
+            "mean": 796.421875,
+            "median": 809.0,
+            "maximum": 1141
+          },
+          "latency_seconds": {
+            "sum": 18086.447765585966,
+            "denominator": 192,
+            "mean": 94.20024877909357,
+            "median": 97.7881535384804,
+            "maximum": 132.67102289386094
+          },
+          "definition": "Per successfully returned generation only; technical failures have unknown generated work and are excluded from cost means, never from accuracy denominators. Final token count is zero when no unambiguous final span exists. Framing count is observable emitted prefix, not hidden reasoning."
+        },
+        "boundary_errors": {}
+      },
+      "length8": {
+        "inputs": 192,
+        "metrics": {
+          "FA": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "FR": {
+            "numerator": 0,
+            "denominator": 96,
+            "percent": 0.0
+          },
+          "SemJ": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "SemR": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "SemV": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "StrictEM": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "budget_hits": {
+            "numerator": 3,
+            "denominator": 192,
+            "percent": 1.5625
+          },
+          "correct_records_unscored_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "correct_records_wrong_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "first_invalid_step_accuracy_on_invalid": {
+            "numerator": 73,
+            "denominator": 96,
+            "percent": 76.04166666666667
+          },
+          "internal_consistency": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "internally_consistent_but_not_StrictEM": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JC": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "joint_semantic/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RU/JU": {
+            "numerator": 28,
+            "denominator": 192,
+            "percent": 14.583333333333334
+          },
+          "joint_semantic/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_semantic/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JC": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "joint_strict/RC/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RC/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RU/JU": {
+            "numerator": 28,
+            "denominator": 192,
+            "percent": 14.583333333333334
+          },
+          "joint_strict/RU/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JC": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JU": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "joint_strict/RW/JW": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "json_syntax": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "missing_or_ambiguous_native_final": {
+            "numerator": 3,
+            "denominator": 192,
+            "percent": 1.5625
+          },
+          "pair_complete_accuracy": {
+            "numerator": 69,
+            "denominator": 96,
+            "percent": 71.875
+          },
+          "semantic_Uvalid": {
+            "numerator": 28,
+            "denominator": 192,
+            "percent": 14.583333333333334
+          },
+          "strict_Uvalid": {
+            "numerator": 28,
+            "denominator": 192,
+            "percent": 14.583333333333334
+          },
+          "strict_unusable_records": {
+            "numerator": 28,
+            "denominator": 192,
+            "percent": 14.583333333333334
+          },
+          "technical_errors": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "thought_channel_present": {
+            "numerator": 192,
+            "denominator": 192,
+            "percent": 100.0
+          },
+          "typed_schema": {
+            "numerator": 164,
+            "denominator": 192,
+            "percent": 85.41666666666667
+          },
+          "unscored_judgment_on_invalid": {
+            "numerator": 23,
+            "denominator": 96,
+            "percent": 23.958333333333332
+          },
+          "unscored_judgment_on_valid": {
+            "numerator": 5,
+            "denominator": 96,
+            "percent": 5.208333333333333
+          },
+          "unusable_records": {
+            "numerator": 28,
+            "denominator": 192,
+            "percent": 14.583333333333334
+          },
+          "unusable_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          },
+          "wrong_records_correct_judgment": {
+            "numerator": 0,
+            "denominator": 192,
+            "percent": 0.0
+          }
+        },
+        "cost": {
+          "total_generated_tokens": {
+            "sum": 243735,
+            "denominator": 192,
+            "mean": 1269.453125,
+            "median": 1349.0,
+            "maximum": 2048
+          },
+          "final_answer_tokens": {
+            "sum": 27905,
+            "denominator": 192,
+            "mean": 145.33854166666666,
+            "median": 182.0,
+            "maximum": 294
+          },
+          "reasoning_prefix_tokens_including_framing": {
+            "sum": 209497,
+            "denominator": 192,
+            "mean": 1091.1302083333333,
+            "median": 1147.5,
+            "maximum": 1772
+          },
+          "latency_seconds": {
+            "sum": 26338.67613436468,
+            "denominator": 192,
+            "mean": 137.1806048664827,
+            "median": 145.98596675228328,
+            "maximum": 221.1374517539516
+          },
+          "definition": "Per successfully returned generation only; technical failures have unknown generated work and are excluded from cost means, never from accuracy denominators. Final token count is zero when no unambiguous final span exists. Framing count is observable emitted prefix, not hidden reasoning."
+        },
+        "boundary_errors": {
+          "missing_or_multiple_channel_boundary": 3
+        }
+      }
+    }
+  },
+  "primary": {
+    "on1024_percent": 56.510416666666664,
+    "on2048_percent": 92.44791666666667,
+    "delta_pp": 35.93750000000001,
+    "interval_95_pp": [
+      32.81249999999999,
+      39.0625
+    ],
+    "descriptive_only": true,
+    "primary": true
+  },
+  "paired_transitions": {
+    "StrictEM": {
+      "C->C": 217,
+      "W->C": 138,
+      "W->W": 29
+    },
+    "SemV": {
+      "C->C": 217,
+      "U->C": 138,
+      "U->U": 29
+    },
+    "SemR": {
+      "C->C": 217,
+      "U->C": 138,
+      "U->U": 29
+    },
+    "SemJ": {
+      "C->C": 217,
+      "W->C": 138,
+      "W->W": 29
+    },
+    "typed_schema": {
+      "C->C": 217,
+      "W->C": 138,
+      "W->W": 29
+    },
+    "internal_consistency": {
+      "C->C": 217,
+      "W->C": 138,
+      "W->W": 29
+    }
+  },
+  "prefix_diagnostic": {
+    "rows": 384,
+    "comparable": 384,
+    "prefix_exact": 384,
+    "prefix_differences": 0,
+    "technical_error_uncompared": 0,
+    "policy": "All outcomes retained. Divergence is diagnostic, not a reason to replace a row or exclude an input."
+  },
+  "bootstrap": {
+    "draws": 50000,
+    "seed": 2026120801,
+    "strata": {
+      "L4_2-4__L8_4-8": 16,
+      "L4_1-4__L8_1-8": 16,
+      "L4_1-2__L8_1-4": 16
+    },
+    "shared_draws": true,
+    "interval": "descriptive approximate95 percentile"
+  }
+}

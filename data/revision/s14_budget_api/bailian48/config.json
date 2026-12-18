@@ -1,0 +1,28 @@
+{
+  "provider": "Alibaba Cloud Bailian",
+  "date": "2026-12-11",
+  "models": [
+    {
+      "cap_parameter": "max_tokens",
+      "id": "siliconflow/deepseek-v3.2"
+    },
+    {
+      "cap_parameter": "max_tokens",
+      "id": "ZHIPU/GLM-5.4"
+    },
+    {
+      "cap_parameter": "max_completion_tokens",
+      "id": "MiniMax/MiniMax-M4"
+    }
+  ],
+  "inputs": 48,
+  "protocols": 24,
+  "pairs": 24,
+  "output_token_cap": 4096,
+  "input_token_allowance": 1600,
+  "input_allowance_scope": "Client-side cost reservation, not truncation or a shared tokenizer.",
+  "native_defaults": true,
+  "automatic_retries": 0,
+  "gold_sent": false,
+  "interpretation": "Exploratory hosted-model comparison; not equal compute, not independent confirmation. Provider defaults and returned model IDs recorded. No reasoning text retained. Price-based cap is a client estimate, not a provider billing guarantee."
+}

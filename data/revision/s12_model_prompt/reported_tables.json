@@ -1,0 +1,440 @@
+{
+  "section": "S12",
+  "raw_outputs_rescored": 12288,
+  "conditions": {
+    "gemma/original/unadapted": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 0,
+        "SemV": 607,
+        "SemR": 490,
+        "SemJ": 486,
+        "typed_schema": 0,
+        "json_syntax": 691,
+        "correct_validity_wrong_records": 116,
+        "correct_validity_unusable_records": 5,
+        "correct_records_wrong_validity": 4
+      },
+      "percent": {
+        "StrictEM": 0.0,
+        "SemV": 79.03645833333333,
+        "SemR": 63.802083333333336,
+        "SemJ": 63.28125,
+        "typed_schema": 0.0,
+        "json_syntax": 89.97395833333333,
+        "correct_validity_wrong_records": 15.104166666666666,
+        "correct_validity_unusable_records": 0.6510416666666666,
+        "correct_records_wrong_validity": 0.5208333333333334
+      }
+    },
+    "gemma/original/sft_seed101": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 544,
+        "SemV": 613,
+        "SemR": 590,
+        "SemJ": 544,
+        "typed_schema": 768,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 69,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 46
+      },
+      "percent": {
+        "StrictEM": 70.83333333333333,
+        "SemV": 79.81770833333333,
+        "SemR": 76.82291666666667,
+        "SemJ": 70.83333333333333,
+        "typed_schema": 100.0,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 8.984375,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 5.989583333333333
+      }
+    },
+    "gemma/original/sft_seed102": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 535,
+        "SemV": 605,
+        "SemR": 593,
+        "SemJ": 535,
+        "typed_schema": 768,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 70,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 58
+      },
+      "percent": {
+        "StrictEM": 69.66145833333333,
+        "SemV": 78.77604166666667,
+        "SemR": 77.21354166666667,
+        "SemJ": 69.66145833333333,
+        "typed_schema": 100.0,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 9.114583333333334,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 7.552083333333333
+      }
+    },
+    "gemma/original/sft_seed103": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 572,
+        "SemV": 609,
+        "SemR": 633,
+        "SemJ": 572,
+        "typed_schema": 766,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 35,
+        "correct_validity_unusable_records": 2,
+        "correct_records_wrong_validity": 61
+      },
+      "percent": {
+        "StrictEM": 74.47916666666667,
+        "SemV": 79.296875,
+        "SemR": 82.421875,
+        "SemJ": 74.47916666666667,
+        "typed_schema": 99.73958333333333,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 4.557291666666667,
+        "correct_validity_unusable_records": 0.2604166666666667,
+        "correct_records_wrong_validity": 7.942708333333333
+      }
+    },
+    "gemma/explicit/unadapted": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 389,
+        "SemV": 436,
+        "SemR": 491,
+        "SemJ": 389,
+        "typed_schema": 724,
+        "json_syntax": 724,
+        "correct_validity_wrong_records": 47,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 102
+      },
+      "percent": {
+        "StrictEM": 50.651041666666664,
+        "SemV": 56.770833333333336,
+        "SemR": 63.932291666666664,
+        "SemJ": 50.651041666666664,
+        "typed_schema": 94.27083333333333,
+        "json_syntax": 94.27083333333333,
+        "correct_validity_wrong_records": 6.119791666666667,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 13.28125
+      }
+    },
+    "gemma/explicit/sft_seed101": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 337,
+        "SemV": 421,
+        "SemR": 429,
+        "SemJ": 337,
+        "typed_schema": 667,
+        "json_syntax": 667,
+        "correct_validity_wrong_records": 84,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 92
+      },
+      "percent": {
+        "StrictEM": 43.880208333333336,
+        "SemV": 54.817708333333336,
+        "SemR": 55.859375,
+        "SemJ": 43.880208333333336,
+        "typed_schema": 86.84895833333333,
+        "json_syntax": 86.84895833333333,
+        "correct_validity_wrong_records": 10.9375,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 11.979166666666666
+      }
+    },
+    "gemma/explicit/sft_seed102": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 343,
+        "SemV": 404,
+        "SemR": 444,
+        "SemJ": 344,
+        "typed_schema": 666,
+        "json_syntax": 666,
+        "correct_validity_wrong_records": 60,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 100
+      },
+      "percent": {
+        "StrictEM": 44.661458333333336,
+        "SemV": 52.604166666666664,
+        "SemR": 57.8125,
+        "SemJ": 44.791666666666664,
+        "typed_schema": 86.71875,
+        "json_syntax": 86.71875,
+        "correct_validity_wrong_records": 7.8125,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 13.020833333333334
+      }
+    },
+    "gemma/explicit/sft_seed103": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 385,
+        "SemV": 435,
+        "SemR": 496,
+        "SemJ": 386,
+        "typed_schema": 675,
+        "json_syntax": 675,
+        "correct_validity_wrong_records": 49,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 110
+      },
+      "percent": {
+        "StrictEM": 50.130208333333336,
+        "SemV": 56.640625,
+        "SemR": 64.58333333333333,
+        "SemJ": 50.260416666666664,
+        "typed_schema": 87.890625,
+        "json_syntax": 87.890625,
+        "correct_validity_wrong_records": 6.380208333333333,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 14.322916666666666
+      }
+    },
+    "qwen4/original/unadapted": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 0,
+        "SemV": 562,
+        "SemR": 232,
+        "SemJ": 194,
+        "typed_schema": 0,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 184,
+        "correct_validity_unusable_records": 184,
+        "correct_records_wrong_validity": 38
+      },
+      "percent": {
+        "StrictEM": 0.0,
+        "SemV": 73.17708333333333,
+        "SemR": 30.208333333333332,
+        "SemJ": 25.260416666666668,
+        "typed_schema": 0.0,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 23.958333333333332,
+        "correct_validity_unusable_records": 23.958333333333332,
+        "correct_records_wrong_validity": 4.947916666666667
+      }
+    },
+    "qwen4/original/sft_seed101": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 311,
+        "SemV": 532,
+        "SemR": 327,
+        "SemJ": 311,
+        "typed_schema": 763,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 219,
+        "correct_validity_unusable_records": 2,
+        "correct_records_wrong_validity": 16
+      },
+      "percent": {
+        "StrictEM": 40.494791666666664,
+        "SemV": 69.27083333333333,
+        "SemR": 42.578125,
+        "SemJ": 40.494791666666664,
+        "typed_schema": 99.34895833333333,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 28.515625,
+        "correct_validity_unusable_records": 0.2604166666666667,
+        "correct_records_wrong_validity": 2.0833333333333335
+      }
+    },
+    "qwen4/original/sft_seed102": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 296,
+        "SemV": 511,
+        "SemR": 307,
+        "SemJ": 296,
+        "typed_schema": 763,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 212,
+        "correct_validity_unusable_records": 3,
+        "correct_records_wrong_validity": 11
+      },
+      "percent": {
+        "StrictEM": 38.541666666666664,
+        "SemV": 66.53645833333333,
+        "SemR": 39.973958333333336,
+        "SemJ": 38.541666666666664,
+        "typed_schema": 99.34895833333333,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 27.604166666666668,
+        "correct_validity_unusable_records": 0.390625,
+        "correct_records_wrong_validity": 1.4322916666666667
+      }
+    },
+    "qwen4/original/sft_seed103": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 230,
+        "SemV": 461,
+        "SemR": 236,
+        "SemJ": 230,
+        "typed_schema": 765,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 230,
+        "correct_validity_unusable_records": 1,
+        "correct_records_wrong_validity": 6
+      },
+      "percent": {
+        "StrictEM": 29.947916666666668,
+        "SemV": 60.026041666666664,
+        "SemR": 30.729166666666668,
+        "SemJ": 29.947916666666668,
+        "typed_schema": 99.609375,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 29.947916666666668,
+        "correct_validity_unusable_records": 0.13020833333333334,
+        "correct_records_wrong_validity": 0.78125
+      }
+    },
+    "qwen4/explicit/unadapted": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 359,
+        "SemV": 519,
+        "SemR": 371,
+        "SemJ": 359,
+        "typed_schema": 767,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 159,
+        "correct_validity_unusable_records": 1,
+        "correct_records_wrong_validity": 12
+      },
+      "percent": {
+        "StrictEM": 46.744791666666664,
+        "SemV": 67.578125,
+        "SemR": 48.307291666666664,
+        "SemJ": 46.744791666666664,
+        "typed_schema": 99.86979166666667,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 20.703125,
+        "correct_validity_unusable_records": 0.13020833333333334,
+        "correct_records_wrong_validity": 1.5625
+      }
+    },
+    "qwen4/explicit/sft_seed101": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 332,
+        "SemV": 493,
+        "SemR": 344,
+        "SemJ": 332,
+        "typed_schema": 768,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 161,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 12
+      },
+      "percent": {
+        "StrictEM": 43.229166666666664,
+        "SemV": 64.19270833333333,
+        "SemR": 44.791666666666664,
+        "SemJ": 43.229166666666664,
+        "typed_schema": 100.0,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 20.963541666666668,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 1.5625
+      }
+    },
+    "qwen4/explicit/sft_seed102": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 324,
+        "SemV": 495,
+        "SemR": 347,
+        "SemJ": 324,
+        "typed_schema": 768,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 171,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 23
+      },
+      "percent": {
+        "StrictEM": 42.1875,
+        "SemV": 64.453125,
+        "SemR": 45.182291666666664,
+        "SemJ": 42.1875,
+        "typed_schema": 100.0,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 22.265625,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 2.9947916666666665
+      }
+    },
+    "qwen4/explicit/sft_seed103": {
+      "n": 768,
+      "counts": {
+        "StrictEM": 242,
+        "SemV": 430,
+        "SemR": 256,
+        "SemJ": 242,
+        "typed_schema": 768,
+        "json_syntax": 768,
+        "correct_validity_wrong_records": 188,
+        "correct_validity_unusable_records": 0,
+        "correct_records_wrong_validity": 14
+      },
+      "percent": {
+        "StrictEM": 31.510416666666668,
+        "SemV": 55.989583333333336,
+        "SemR": 33.333333333333336,
+        "SemJ": 31.510416666666668,
+        "typed_schema": 100.0,
+        "json_syntax": 100.0,
+        "correct_validity_wrong_records": 24.479166666666668,
+        "correct_validity_unusable_records": 0.0,
+        "correct_records_wrong_validity": 1.8229166666666667
+      }
+    }
+  },
+  "sft_equal_weight_means": {
+    "gemma/original": {
+      "StrictEM": 71.65798611111111,
+      "SemV": 79.296875,
+      "SemR": 78.81944444444444,
+      "SemJ": 71.65798611111111,
+      "typed_schema": 99.91319444444444
+    },
+    "gemma/explicit": {
+      "StrictEM": 46.223958333333336,
+      "SemV": 54.6875,
+      "SemR": 59.41840277777778,
+      "SemJ": 46.310763888888886,
+      "typed_schema": 87.15277777777777
+    },
+    "qwen4/original": {
+      "StrictEM": 36.328125,
+      "SemV": 65.27777777777777,
+      "SemR": 37.76041666666667,
+      "SemJ": 36.328125,
+      "typed_schema": 99.43576388888889
+    },
+    "qwen4/explicit": {
+      "StrictEM": 38.97569444444444,
+      "SemV": 61.545138888888886,
+      "SemR": 41.10243055555556,
+      "SemJ": 38.97569444444444,
+      "typed_schema": 100.0
+    }
+  },
+  "gemma_original_joint_errors_across_three_checkpoints": {
+    "correct_validity_wrong_records": 174,
+    "correct_records_wrong_validity": 165
+  }
+}

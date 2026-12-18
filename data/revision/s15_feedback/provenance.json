@@ -1,0 +1,101 @@
+{
+  "source_receipt_hashes_checked": true,
+  "files": [
+    {
+      "published_file": "data/revision/s15_feedback/references.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_01_review_plan_v1/references.json",
+      "source_sha256": "a221b9fc403b3751e3f0cc23af027702fdc3c7e40321735322dae6a89b60a22f",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/groups.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_01_review_plan_v1/groups.json",
+      "source_sha256": "f5f2d16a435629613a2335b428d1fb936c37d74d051a77f8488101c92fba91fc",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/plan.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_01_review_plan_v1/plan.json",
+      "source_sha256": "60375c196c3f548d6463aa0f04693113dd9d2033ead87c4a71a24225db3bbb12",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/feedback_audit.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_01_review_plan_v1/feedback_audit.json",
+      "source_sha256": "c900c044b66abe56c09956ff2dbd2ae4b3595c6e9c0d23ab20803008129b7c06",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/requests.json.gz",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/binding/requests.json",
+      "source_sha256": "4a745d572f6175e2395d1554c4d5aa90a1a2f6703087a8afd3dc79d5696a1ee4",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/raw/revisions.jsonl.gz",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/raw/raw_outputs.jsonl",
+      "source_sha256": "63ab4f11e34df8f340a4966ad5b510675a7d69c9fe6604647e9b54d8b54237e9",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/raw/direct.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/base_off/raw_outputs.jsonl",
+      "source_sha256": "9f651ad8158f4f0b37912698687d0f555edce65d332ebdcd5e38f40c88dd55c0",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/archived_analysis.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/analysis/analysis.json",
+      "source_sha256": "3bd1d0b0ed3bfcbe0577add151c3cfa940a9c5fe26328c5e25aeb833be00db43",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/archived_scores/direct.jsonl.gz",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/analysis/details_direct.jsonl",
+      "source_sha256": "c84e367fc1514db685632b023b0bb112c778fda434e241b4b9be28ebe37ac144",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/archived_scores/self_review.jsonl.gz",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/analysis/details_self_review.jsonl",
+      "source_sha256": "fcfe460f24a365d9c58ca74d0768b3a79e57d5dc375ee59a04c2c47dc78850fd",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/archived_scores/rule_feedback.jsonl.gz",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/analysis/details_rule_feedback.jsonl",
+      "source_sha256": "9351785a3220091ac3c190cc0185efb80124c618e56d921896502b7fd2f56918",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s15_feedback/binding.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/binding/binding.json",
+      "source_sha256": "93255e82f93582200fd5114d7e8d8586d5f0a9a7ef3f31f8042a2503e2de6af7",
+      "transformation": "Removed original machine root prefix from source_files_sha256 keys only; original binding SHA is used to validate raw outcomes."
+    },
+    {
+      "published_file": "code/revision/s15_feedback/recorded_generation/r5_02_runtime_excerpt.py",
+      "source_file": "r5_closeout_20261213/evidence/r5_02_package_v1/r5_02_runtime.py",
+      "source_sha256": "7d713d5e22ea4fb90bcbada1ebfb8beddb209a6f7d6206605130cb8545d28902",
+      "transformation": "Exact source excerpts: generate_ids; added reference-only module header/import."
+    },
+    {
+      "published_file": "code/revision/s15_feedback/recorded_generation/r5_03_worker_excerpt.py",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_package_v1/r5_03_worker.py",
+      "source_sha256": "23138b331a2b039b2357fe9889d35b7ddb02634e4f9772c9a461c73462d4022e",
+      "transformation": "Exact source excerpts: capture; added reference-only module header/import."
+    },
+    {
+      "published_file": "code/revision/s15_feedback/paired_statistics.py",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_package_v1/r5_03_statistics.py",
+      "source_sha256": "27a524b3fe23813e8baf088f5f4c2703410b9b02c762e0f8b3a955382ac65452",
+      "transformation": "Function bodies unchanged: stats, aggregate, statistics_report, compute_report; portable imports/helpers replace original server orchestration."
+    },
+    {
+      "published_file": "code/revision/s15_feedback/feedback.py",
+      "source_file": "r5_closeout_20261213/evidence/r5_01_package_v1/R5_01_prepare.py",
+      "source_sha256": "def522623101529ecb4dc6bf91ad751bf231fad07458e87a67717f692e3d6f64",
+      "transformation": "Function bodies unchanged: unique_json, feedback, revision_messages, self_test; portable imports/helpers replace original server orchestration."
+    }
+  ]
+}

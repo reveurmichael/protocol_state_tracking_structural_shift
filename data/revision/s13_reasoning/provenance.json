@@ -1,0 +1,251 @@
+{
+  "source_receipt_hashes_checked": true,
+  "files": [
+    {
+      "published_file": "data/revision/s13_reasoning/inputs.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/prepared/inputs.json",
+      "source_sha256": "409a7def8fa3080fc608efb49b9227f2fe2abdfc82f5df03f9a0c87325ebda8a",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/references.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/prepared/references.json",
+      "source_sha256": "a221b9fc403b3751e3f0cc23af027702fdc3c7e40321735322dae6a89b60a22f",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/groups.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/prepared/groups.json",
+      "source_sha256": "f5f2d16a435629613a2335b428d1fb936c37d74d051a77f8488101c92fba91fc",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/pilot_plan.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/prepared/plan.json",
+      "source_sha256": "120de27f22f66e8d1828e015b183351de6e67fb199d85621c420fcce69a29c73",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/pilot_prepare_receipt.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/prepared/prepare_complete.json",
+      "source_sha256": "a5f654573928f25203617a567a86bc4a31508c2c1f797db10dcf57a681d57341",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/extension_plan.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/prepared/plan.json",
+      "source_sha256": "7f82eb42fcbcffdf2fb9c36130b6e1072dfd67563ce74c97d189c884d33ecb13",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/extension_prepare_receipt.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/prepared/prepare_complete.json",
+      "source_sha256": "4890c82a30cd57d81a8f21c23d3e0643d52c5d550b3d06607d74ad55caf5f20d",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/base_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/base_off/raw_outputs.jsonl",
+      "source_sha256": "9f651ad8158f4f0b37912698687d0f555edce65d332ebdcd5e38f40c88dd55c0",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/base_off.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/base_off/complete.json",
+      "source_sha256": "f78e35fa47470b77dfb412990856a297a6993b883b5c51a58ba3b41d13851bbb",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/base_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_base_off.jsonl",
+      "source_sha256": "c2e2023d3fedfa1f79e11891b0cd08fe1384eebbb34a6a082d19db8c5882aa97",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/base_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/base_on/raw_outputs.jsonl",
+      "source_sha256": "05746cf9a2cfca78821454560e5c8e825f882eb8415dbe0d9a27a09f2ba3d8c3",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/base_on.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/base_on/complete.json",
+      "source_sha256": "3fa70ab7b3a6775aaef68311a4377a04c763519705ea476d6d8e07fd193ad114",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/base_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_base_on.jsonl",
+      "source_sha256": "5a338a264fc248e03147664707f0e36dd5c88c521f0a86261ca2a23e775e5d00",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/sft101_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/sft101_off/raw_outputs.jsonl",
+      "source_sha256": "aa9ce06ff57f5f6328746560e8ff8fc04370d31e78eab85e74f17f3e834a14ee",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/sft101_off.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/sft101_off/complete.json",
+      "source_sha256": "8e79336294a9c7f064496cfde0f53411ef6825e6eed1c5fb05a12a054218559d",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/sft101_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_sft101_off.jsonl",
+      "source_sha256": "addc1b8a98f8138be7cc09a415d97ccdf310fb12a076ac3b45596c80c3069385",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/sft101_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/sft101_on/raw_outputs.jsonl",
+      "source_sha256": "8cd46ee08352141cd77f1a958b3448c353cf136f6c6f43976fa87dc201f273bd",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/sft101_on.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_thinking_v1/raw/sft101_on/complete.json",
+      "source_sha256": "0c82d98ee2464ae9ed7fd14e8755d459ba468d7a8a744558ff080b8d8caa7095",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/sft101_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_sft101_on.jsonl",
+      "source_sha256": "aa35eed0589b083468dac8e3cf25ec1e54d702cabfef18d342425719818e0107",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/sft102_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft102_off/raw_outputs.jsonl",
+      "source_sha256": "46e57d260f01dfee2dc23f03045d5c1a8ef2595a480128a509b3e87a5d563e32",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/sft102_off.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft102_off/complete.json",
+      "source_sha256": "171d630a5eccf7684e51a708bc86066febcb1926bceabd2a43efd93c396b3588",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/sft102_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_sft102_off.jsonl",
+      "source_sha256": "dc9a01e73a8dfbe3c8fc43c275eefcc943470aca1d9b9c972c2e7ed661b5f138",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/sft102_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft102_on/raw_outputs.jsonl",
+      "source_sha256": "867fbb4d14444c994d2355792d7e241ade531fb89f2a9c205b1edca0c1b5de8d",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/sft102_on.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft102_on/complete.json",
+      "source_sha256": "17ccca50ad3c3f82736be47700b5a736cd3373e7dc51bef739abe8107774f2c2",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/sft102_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_sft102_on.jsonl",
+      "source_sha256": "86dfc1d7087d2dee1d11e68c7c7d0ff8c053aba04d58c4a52bcc4f70ef82529f",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/sft103_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft103_off/raw_outputs.jsonl",
+      "source_sha256": "25be4e5fe26994d40c565b53e7738145612dc1eeef74f77147ac8ce25acae861",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/sft103_off.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft103_off/complete.json",
+      "source_sha256": "9ef3432dea6b8e22c4c8a31bc405e2628492799d4feb82d5b7a28824dd2916ea",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/sft103_off.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_sft103_off.jsonl",
+      "source_sha256": "870c23aa4af46526ea91085f36de5397a70d3df34f9105914cb0d969602f93d5",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/raw/sft103_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft103_on/raw_outputs.jsonl",
+      "source_sha256": "fd5964157adf2ae840aa157f9e4466bb12780b159a4401ddadc38c649499c91c",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/receipts/sft103_on.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/raw/sft103_on/complete.json",
+      "source_sha256": "04c234d79cbf55825c8c0126975a1c926237db81a7c84b461fb91ffe039f2fc2",
+      "transformation": "Removed original model directory prefix from gguf_before.file; retained basename and all recorded hashes, sizes, timestamps, configuration, and results."
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_scores/sft103_on.jsonl.gz",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/details_sft103_on.jsonl",
+      "source_sha256": "30e702262c0dc4d0e8b55e99364d1ea167343a3c53b03f63263a51852f93b581",
+      "transformation": "lossless gzip, mtime=0"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/archived_analysis.json",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_seed_extension_v1/analysis/analysis.json",
+      "source_sha256": "837599d402b95f812d65f2a700ac5e6a76373a14c6a7b1fe9d703b0370388787",
+      "transformation": "none; byte-for-byte copy"
+    },
+    {
+      "published_file": "data/revision/s13_reasoning/prompts.json",
+      "source_file": "r5_closeout_20261213/evidence/r5_03_formal_v1/binding/requests.json",
+      "source_sha256": "4a745d572f6175e2395d1554c4d5aa90a1a2f6703087a8afd3dc79d5696a1ee4",
+      "transformation": "Original system/user message pair, keyed by trace ID; all 192 initial prompts, no revision or reference answer. Token arrays remain in inputs.json."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/recorded_generation/qwen08_worker_excerpt.py",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_package_v1/qwen08_worker.py",
+      "source_sha256": "a03459e7a24fd54c9555d615ca7a75e6f000915ed77368a0790c246be36484dd",
+      "transformation": "Exact source excerpts: capture, adapter_guard, check_guard; added reference-only module header/import."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/recorded_generation/qwen08_common_excerpt.py",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_package_v1/qwen08_common.py",
+      "source_sha256": "4177ff5907016fb156a08c800a26c28cec6835a18146dedadea3353949b945d9",
+      "transformation": "Exact source excerpts: native; added reference-only module header/import."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/recorded_generation/qwen08b_worker_excerpt.py",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_package_v1/qwen08b_worker.py",
+      "source_sha256": "64fc9ea5a95db412a5396abead97091b3b123b2c58d5bf08a8eef26ee7e29890",
+      "transformation": "Exact source excerpts: capture; added reference-only module header/import."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/strict_scoring.py",
+      "source_file": "R4_bailian_48_4096_20261211/scoring_package_v1/scorers/A5_E0_2b_score_audit.py",
+      "source_sha256": "d162cbaab61ef543ec53fc3485f4c3131eb9e272dcc0358c35b7c8ba777b0060",
+      "transformation": "Function bodies unchanged: strict_load, positive_int, records_typed, typed_schema, consistency_errors, score_one; portable imports/helpers replace original server orchestration."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/semantic_scoring.py",
+      "source_file": "R4_bailian_48_4096_20261211/scoring_package_v1/scorers/A5_E1_run_pilot_v2.py",
+      "source_sha256": "bc880a17bcef153bae777292244e8702a91eb292e0b9ceb0b3cb13749e596473",
+      "transformation": "Function bodies unchanged: semantic_fields; portable imports/helpers replace original server orchestration."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/recorded_scoring.py",
+      "source_file": "r5_closeout_20261213/evidence/qwen4_gguf_07_package_v1/qwen07_analyze.py",
+      "source_sha256": "91922e006a5a5b5a41e0d2f13e726a3566bb3cbec67ea4cb9b9b00919af4c484",
+      "transformation": "Function bodies unchanged: rate, score, flags, aggregate, transitions; portable imports/helpers replace original server orchestration."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/recorded_scoring.py",
+      "source_file": "revision_closeout_20261213/evidence/qwen08_package_v1/qwen08_common.py",
+      "source_sha256": "4177ff5907016fb156a08c800a26c28cec6835a18146dedadea3353949b945d9",
+      "transformation": "Function bodies unchanged: native; portable imports/helpers replace original server orchestration."
+    },
+    {
+      "published_file": "code/revision/s13_reasoning/paired_statistics.py",
+      "source_file": "revision_closeout_20261213/evidence/qwen08b_package_v1/qwen08b_statistics.py",
+      "source_sha256": "698568d57dbfa2f04bc7f01395e06e305975617b89831d2332657bf5a8043420",
+      "transformation": "Function bodies unchanged: intervals; portable imports/helpers replace original server orchestration."
+    }
+  ]
+}

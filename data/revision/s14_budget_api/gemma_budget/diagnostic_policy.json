@@ -1,0 +1,9 @@
+{
+  "scope": "Post-hoc CPU diagnostic, applied identically to all384 native finals in each budget condition.",
+  "rule": "Only one whole-answer outer fence: opening line exactly three backticks optionally followed by lowercase json, closing line exactly three backticks; horizontal whitespace on fence lines and exterior whitespace allowed; LF/CRLF allowed.",
+  "preserve_body": "Keep inner text bytes-as-decoded characters exactly; do not repair JSON, fields, labels, missing finals, prose or trajectories.",
+  "reject": "Any additional triple-backtick marker inside the candidate body; multiple blocks, prose outside, incomplete fence, other languages or uppercase tags.",
+  "boundary": "Only the existing unambiguous native final span. Never search thought text.",
+  "denominators": "All384 outputs per condition, including technical failures and unscorable answers.",
+  "interpretation": "Wrapper-normalized complete-output match is a separate diagnostic; it is NOT the frozen StrictEM, an independent test, or evidence of hidden reasoning correctness."
+}
